@@ -8,10 +8,13 @@ Nothing in the Liquid markup hardcodes Haritaki prices, images, or variant names
 
 ```
 shopify-product-page/
+  assets/lymphoria-ported.css
+  assets/lymphoria-buybox-extra.css
   assets/lymphoria-product.css
   assets/lymphoria-product.js
   sections/lymphoria-*.liquid
   snippets/lymphoria-stars.liquid
+  snippets/lymphoria-buy-commerce.liquid
   templates/product.lymphoria.json
   preview/                 # static HTML mock for visual QA
   config/ + layout/        # minimal stubs so `shopify theme check` can run on this folder
@@ -33,10 +36,13 @@ shopify-product-page/
 ## Install into any OS 2.0 theme
 
 1. Copy these into your theme (Dawn, Horizon, custom, etc.):
+   - `assets/lymphoria-ported.css`
+   - `assets/lymphoria-buybox-extra.css`
    - `assets/lymphoria-product.css`
    - `assets/lymphoria-product.js`
    - `sections/lymphoria-*.liquid`
    - `snippets/lymphoria-stars.liquid`
+   - `snippets/lymphoria-buy-commerce.liquid`
    - `templates/product.lymphoria.json`
 2. Push / upload the theme (`shopify theme push` or Admin → Online Store → Themes → Edit code / Upload).
 3. In **Admin → Products → [your product] → Theme template**, choose **lymphoria**.

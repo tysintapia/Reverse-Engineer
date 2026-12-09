@@ -39,34 +39,34 @@
   endif
 -%}
 
-{{ display_font | font_face: font_display: 'swap' }}
-{{ body_font | font_face: font_display: 'swap' }}
-{{ ui_font | font_face: font_display: 'swap' }}
-{%- assign _dfm = display_font | font_modify: 'weight', '500' -%}
-{%- if _dfm -%}{{ _dfm | font_face: font_display: 'swap' }}{%- endif -%}
-{%- assign _dfb = display_font | font_modify: 'weight', '700' -%}
-{%- if _dfb -%}{{ _dfb | font_face: font_display: 'swap' }}{%- endif -%}
-{%- assign _bfm = body_font | font_modify: 'weight', '500' -%}
-{%- if _bfm -%}{{ _bfm | font_face: font_display: 'swap' }}{%- endif -%}
-{%- assign _bfb = body_font | font_modify: 'weight', '700' -%}
-{%- if _bfb -%}{{ _bfb | font_face: font_display: 'swap' }}{%- endif -%}
-{%- assign _ufm = ui_font | font_modify: 'weight', '500' -%}
-{%- if _ufm -%}{{ _ufm | font_face: font_display: 'swap' }}{%- endif -%}
-{%- assign _ufb = ui_font | font_modify: 'weight', '600' -%}
-{%- if _ufb -%}{{ _ufb | font_face: font_display: 'swap' }}{%- endif -%}
+{% style %}
+  {{ display_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ ui_font | font_face: font_display: 'swap' }}
+  {%- assign _dfm = display_font | font_modify: 'weight', '500' -%}
+  {%- if _dfm -%}{{ _dfm | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- assign _dfb = display_font | font_modify: 'weight', '700' -%}
+  {%- if _dfb -%}{{ _dfb | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- assign _bfm = body_font | font_modify: 'weight', '500' -%}
+  {%- if _bfm -%}{{ _bfm | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- assign _bfb = body_font | font_modify: 'weight', '700' -%}
+  {%- if _bfb -%}{{ _bfb | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- assign _ufm = ui_font | font_modify: 'weight', '500' -%}
+  {%- if _ufm -%}{{ _ufm | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- assign _ufb = ui_font | font_modify: 'weight', '600' -%}
+  {%- if _ufb -%}{{ _ufb | font_face: font_display: 'swap' }}{%- endif -%}
 
-{{ 'lymphoria-ported.css' | asset_url | stylesheet_tag }}
-{{ 'lymphoria-buybox-extra.css' | asset_url | stylesheet_tag }}
-{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'lymphoria-product.js' | asset_url }}" defer></script>
-
-<style>
   #shopify-section-{{ section.id }} .lym-pdp {
     --lym-font-display: {{ display_font.family }}, {{ display_font.fallback_families }};
     --lym-font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
     --lym-font-ui: {{ ui_font.family }}, {{ ui_font.fallback_families }};
   }
-</style>
+{% endstyle %}
+
+{{ 'lymphoria-ported.css' | asset_url | stylesheet_tag }}
+{{ 'lymphoria-buybox-extra.css' | asset_url | stylesheet_tag }}
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lymphoria-product.js' | asset_url }}" defer></script>
 
 <div class="lym-pdp ninja-stock-on" data-lym-root id="LymphoriaProduct-{{ section.id }}">
   {%- if section.settings.show_announcement -%}
