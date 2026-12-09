@@ -8,10 +8,10 @@
       "also": "Clash Grotesk (paid; Fontshare has a free license variant), Inter/Cabin on some Intelligems variants"
     },
     "pack_standins": {
-      "display_font_picker": "castoro_n4 (Shopify) / Castoro Google in preview",
-      "body_font_picker": "assistant_n4",
-      "ui_font_picker": "assistant_n4 (Instrument Sans loaded in preview via Google Fonts)"
-    }
+      "display_font_picker": "playfair_display_n4 (Shopify font library)",
+      "body_font_picker": "assistant_n4 (Shopify font library / Dawn default)",
+      "ui_font_picker": "assistant_n4 (Shopify font library; preview may also load Instrument Sans via Google Fonts)"
+    }    }
   },
   "apps": [
     "Alia (popup)",
