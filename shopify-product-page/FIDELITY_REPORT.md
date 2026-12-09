@@ -31,7 +31,7 @@ Side-by-sides: `artifacts/compare-mobile-buy.png`, `compare-desktop-buy.png`, `c
 
 ### Reading the numbers
 
-- Raw diffs still include **photos → placeholders**, **Lymphoria copy/prices/Cyber Week chrome**, **paid fonts → Castoro / Instrument Sans / Assistant**, and desktop **Intelligems `ninja_compliant_pdp` ≠ mobile `product_lp`** structure.
+- Raw diffs still include **photos → placeholders**, **Lymphoria copy/prices/Cyber Week chrome**, **paid fonts → Playfair Display / Assistant stand-ins**, and desktop **Intelligems `ninja_compliant_pdp` ≠ mobile `product_lp`** structure.
 - Mobile buy % rose vs the prior incomplete buy-box crop because this pass adds the full below-ATC stack (toggle, gifts, tabs) while Lymphoria gift/review imagery still differs; desktop buy improved (**31.56% → 23.12%**).
 - Sticky regression check is behavioral (not in pixel %): mid-bundle overlay fixed.
 
@@ -44,4 +44,4 @@ Side-by-sides: `artifacts/compare-mobile-buy.png`, `compare-desktop-buy.png`, `c
 
 ## Fonts / apps
 
-Unchanged from prior report (Castoro / Instrument Sans / Assistant stand-ins; Alia, Intelligems, Yotpo, etc. on Lymphoria).
+Shopify `font_picker` defaults: `playfair_display_n4` (display), `assistant_n4` (body + UI). Preview may still load Google stand-ins for static QA.
