@@ -1,0 +1,59 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-ingredients">
+    <h2 class="lym-ingredients__title lym-display">{{ section.settings.title }}</h2>
+    <p class="lym-ingredients__sub">{{ section.settings.subtitle }}</p>
+    <div class="lym-ingredients__row">
+      {% for block in section.blocks %}
+        <button type="button" class="lym-flip" data-lym-flip aria-label="{{ block.settings.name | escape }}" {{ block.shopify_attributes }}>
+          <div class="lym-flip__inner">
+            <div class="lym-flip__face">
+              <div style="font-size:1.5rem;color:var(--lym-mint);margin-bottom:.5rem">{{ forloop.index }}</div>
+              <div style="color:var(--lym-mint);font-family:var(--lym-font-display);font-size:1.1rem">{{ block.settings.role }}</div>
+              <div style="font-size:12px;margin-top:.35rem;opacity:.85">{{ block.settings.name }}</div>
+            </div>
+            <div class="lym-flip__face lym-flip__back">
+              <div style="color:var(--lym-mint);font-family:var(--lym-font-display)">{{ block.settings.name }}</div>
+              <p style="font-size:12px;line-height:1.4;margin:.5rem 0 0;opacity:.9">{{ block.settings.body }}</p>
+            </div>
+          </div>
+        </button>
+      {% endfor %}
+    </div>
+    <div class="lym-ingredients__panel"></div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria ingredients",
+  "tag": "section",
+  "class": "lym-section-ingredients",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "What's Inside" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "A haritaki-led blend of three traditional fruits." }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "role", "label": "Role", "default": "Start" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Haritaki Fruit" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "Called the king of medicines in Tibetan and Ayurvedic tradition — haritaki starts the sweep.*" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lymphoria ingredients",
+      "blocks": [
+        { "type": "ingredient", "settings": { "role": "Start", "name": "Haritaki Fruit", "body": "Called the king of medicines in Tibetan and Ayurvedic tradition — haritaki starts the sweep.*" } },
+        { "type": "ingredient", "settings": { "role": "Steady", "name": "Bibhitaki Fruit", "body": "The astringent middle fruit — traditionally used to keep the sweep steady.*" } },
+        { "type": "ingredient", "settings": { "role": "Settle", "name": "Amla Fruit", "body": "The cooling, vitamin C–rich fruit that settles and balances the other two.*" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

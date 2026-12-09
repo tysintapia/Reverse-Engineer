@@ -1,0 +1,19 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Lymphoria Product Template Pack",
+    "theme_version": "1.0.0",
+    "theme_author": "Ayurvia / Reverse-Engineer",
+    "theme_documentation_url": "https://github.com/tysintapia/Reverse-Engineer",
+    "theme_support_url": "https://github.com/tysintapia/Reverse-Engineer/issues"
+  },
+  {
+    "name": "Lymphoria product pack",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "This folder is a drop-in Online Store 2.0 product template pack. Copy assets/, sections/, and templates/product.lymphoria.json into any OS 2.0 theme. Global settings are optional."
+      }
+    ]
+  }
+]

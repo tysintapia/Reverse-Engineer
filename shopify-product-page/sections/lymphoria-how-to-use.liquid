@@ -1,0 +1,56 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-section lym-section--cream">
+    <div class="lym-width">
+      <h2 class="lym-section__title lym-section__title--accent lym-display">{{ section.settings.title }}</h2>
+      <p class="lym-section__sub">{{ section.settings.subtitle }}</p>
+      <div class="lym-howto__steps">
+        {% for block in section.blocks %}
+          <div class="lym-step" {{ block.shopify_attributes }}>
+            <div class="lym-step__label">{{ block.settings.label | default: 'Step' }} {{ forloop.index }}</div>
+            <h3 class="lym-display">{{ block.settings.title }}</h3>
+            {% if block.settings.detail != blank %}
+              <p style="margin:.25rem 0 0;font-size:14px;font-weight:500;opacity:.8">{{ block.settings.detail }}</p>
+            {% endif %}
+            <p>{{ block.settings.body }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria how to use",
+  "tag": "section",
+  "class": "lym-section-howto",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "How to Use" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Two capsules. Consistency matters more than perfection." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Step" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Take two" },
+        { "type": "text", "id": "detail", "label": "Detail", "default": "With water" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "Take 2 capsules daily with water, preferably at a consistent time." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lymphoria how to use",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Take two", "detail": "With water", "body": "Take 2 capsules daily with water, preferably at a consistent time." } },
+        { "type": "step", "settings": { "title": "Stay consistent", "detail": "Morning or evening", "body": "Pick a slot that fits travel days and shift weeks so the habit sticks." } },
+        { "type": "step", "settings": { "title": "Give it time", "detail": "A few weeks", "body": "Works best as a daily habit. Results vary.*" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

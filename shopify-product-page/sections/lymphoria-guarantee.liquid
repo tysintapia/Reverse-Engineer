@@ -1,0 +1,32 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-section lym-section--cream-deep">
+    <div class="lym-width lym-width--narrow lym-guarantee">
+      {% if section.settings.eyebrow != blank %}
+        <p style="font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.7">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      <h2 class="lym-display lym-section__title" style="margin-top:.75rem">{{ section.settings.title }}</h2>
+      <p class="lym-section__sub">{{ section.settings.body }}</p>
+      {% if section.settings.button_label != blank %}
+        <a class="lym-btn" style="margin-top:1.5rem" href="{{ section.settings.button_link | default: '#lym-buy' }}">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria guarantee",
+  "tag": "section",
+  "class": "lym-section-guarantee",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "RISK-FREE" },
+    { "type": "text", "id": "title", "label": "Title", "default": "30-Day Money-Back Guarantee" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Try Ayurvia Sweep Capsules risk-free. If you’re not happy for any reason, contact us within 30 days of delivery for a full refund on your first order." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the offer" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Lymphoria guarantee" }]
+}
+{% endschema %}

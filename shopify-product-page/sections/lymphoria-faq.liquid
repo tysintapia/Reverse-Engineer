@@ -1,0 +1,78 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-faq-wrap" data-lym-faq>
+    <div class="lym-faq-panel">
+      <h2 class="lym-section__title lym-display">{{ section.settings.title }}</h2>
+      <p class="lym-section__sub">{{ section.settings.subtitle }}</p>
+      <div class="lym-faq-grid">
+        {% for block in section.blocks %}
+          <div class="lym-faq-item{% if forloop.first %} is-open{% endif %}" data-lym-faq-item {{ block.shopify_attributes }}>
+            <button type="button" class="lym-faq-item__q" data-lym-faq-toggle aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+              <span>{{ block.settings.question }}</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="lym-faq-item__a" data-lym-faq-answer {% unless forloop.first %}hidden{% endunless %}>{{ block.settings.answer }}</div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="lym-faq-cta">
+        {% if section.settings.cta_eyebrow != blank %}
+          <p class="lym-faq-cta__eyebrow">{{ section.settings.cta_eyebrow }}</p>
+        {% endif %}
+        <h3 class="lym-faq-cta__title lym-display">{{ section.settings.cta_title }}</h3>
+        <p class="lym-faq-cta__body">{{ section.settings.cta_body }}</p>
+        <div class="lym-faq-cta__actions">
+          <a class="lym-btn" href="{{ section.settings.cta_link | default: '#lym-buy' }}">{{ section.settings.cta_button }}</a>
+          {% if section.settings.cta_secondary != blank %}
+            <a class="lym-btn-link" href="{{ section.settings.cta_secondary_link | default: '#lym-buy' }}">{{ section.settings.cta_secondary }} →</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria FAQ",
+  "tag": "section",
+  "class": "lym-section-faq",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Your Daily Ritual" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Everything you need to know about adding Ayurvia to your routine." },
+    { "type": "text", "id": "cta_eyebrow", "label": "CTA eyebrow", "default": "NATURAL SUPPORT, EVERY DAY" },
+    { "type": "text", "id": "cta_title", "label": "CTA title", "default": "Ready to Restart the Sweep?" },
+    { "type": "textarea", "id": "cta_body", "label": "CTA body", "default": "Ayurvia’s three-fruit formula supports regularity and digestive comfort — so travel days and shift weeks don’t have to leave you feeling stuck.*" },
+    { "type": "text", "id": "cta_button", "label": "CTA button", "default": "Try Ayurvia" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+    { "type": "text", "id": "cta_secondary", "label": "Secondary CTA", "default": "Shop Now" },
+    { "type": "url", "id": "cta_secondary_link", "label": "Secondary link" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What is Ayurvia?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Ayurvia Sweep Capsules are a plant-based daily supplement with a haritaki-led blend of three traditional fruits — haritaki, bibhitaki, and amla.*" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lymphoria FAQ",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "What is Ayurvia?", "answer": "Ayurvia Sweep Capsules are a plant-based daily supplement with a haritaki-led blend of three traditional fruits — haritaki, bibhitaki, and amla.*" } },
+        { "type": "faq", "settings": { "question": "How do I take it?", "answer": "Take 2 capsules daily with water, preferably at a consistent time. Consistency matters more than perfection." } },
+        { "type": "faq", "settings": { "question": "Is it safe for daily use?", "answer": "Designed for daily use at the labeled dose. Talk to your healthcare provider if pregnant, nursing, or on medication. Not for pregnancy or breastfeeding." } },
+        { "type": "faq", "settings": { "question": "What if it doesn't work for me?", "answer": "Your first order is covered by our 30-Day Money-Back Guarantee. Contact support within 30 days of delivery for a full refund." } },
+        { "type": "faq", "settings": { "question": "Is Ayurvia easy to use?", "answer": "Yes. Two capsules — no droppers, no bitter liquid." } },
+        { "type": "faq", "settings": { "question": "What exactly does Ayurvia do?", "answer": "Supports regularity and digestive comfort with haritaki to start the sweep, bibhitaki to keep it steady, and amla to settle and balance.*" } },
+        { "type": "faq", "settings": { "question": "How fast will I see results?", "answer": "Works best as a daily habit. Give it a few weeks. Results vary.*" } },
+        { "type": "faq", "settings": { "question": "Where is it made?", "answer": "US-founded brand. Orders shipped within the US are made in the USA with globally sourced ingredients in GMP facilities.*" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

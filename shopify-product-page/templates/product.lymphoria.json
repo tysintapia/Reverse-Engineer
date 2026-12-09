@@ -1,0 +1,431 @@
+{
+  "sections": {
+    "main": {
+      "type": "lymphoria-product-main",
+      "settings": {
+        "title": "Ayurvia® Sweep Capsules*",
+        "subtitle": "The daily three-fruit ritual that supports your gut’s natural sweep.*",
+        "rating_text": "4.9 (128 reviews)",
+        "bundle_filter": true,
+        "badge_two": "Most Popular",
+        "badge_three": "Free Shipping",
+        "plan_onetime_title": "One-Time Purchase",
+        "plan_subscribe_title": "Subscribe & Save",
+        "atc_label": "Add to Cart",
+        "guarantee_line": "30-Day Money Back Guarantee",
+        "show_sticky_atc": true,
+        "show_gallery_rail": true
+      },
+      "blocks": {
+        "rail_1": { "type": "rail_label", "settings": { "label": "Daily\nSweep*" } },
+        "rail_2": { "type": "rail_label", "settings": { "label": "Three\nFruits" } },
+        "rail_3": { "type": "rail_label", "settings": { "label": "Easy\nCapsules" } },
+        "gift_1": { "type": "gift", "settings": { "title": "Sweep Habit Tracker" } },
+        "gift_2": { "type": "gift", "settings": { "title": "Morning Sweep Guide" } },
+        "gift_3": { "type": "gift", "settings": { "title": "Free Shipping" } },
+        "trust_1": { "type": "trust", "settings": { "text": "Plant-based formula" } },
+        "trust_2": { "type": "trust", "settings": { "text": "Made in the USA*" } },
+        "trust_3": { "type": "trust", "settings": { "text": "Third-party tested" } }
+      },
+      "block_order": [
+        "rail_1",
+        "rail_2",
+        "rail_3",
+        "gift_1",
+        "gift_2",
+        "gift_3",
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ]
+    },
+    "benefits": {
+      "type": "lymphoria-benefits",
+      "settings": {},
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Made with Care",
+            "body": "Haritaki, bibhitaki, and amla — sourced with care, tested for purity, encapsulated in a GMP-certified facility."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Nothing to Work Around",
+            "body": "Plant-based capsules. No sugar, no alcohol, nothing you’ll need to think twice about."
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "30-Day Money-Back Promise",
+            "body": "If Ayurvia isn’t right for you, contact us within 30 days of delivery and we’ll refund you in full."
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "title": "Easy to Stick With",
+            "body": "Two capsules with water. Morning or evening. Built for the day you already have."
+          }
+        }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"]
+    },
+    "ingredients": {
+      "type": "lymphoria-ingredients",
+      "settings": {},
+      "blocks": {
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Start",
+            "name": "Haritaki Fruit",
+            "body": "Called the king of medicines in Tibetan and Ayurvedic tradition — haritaki starts the sweep.*"
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Steady",
+            "name": "Bibhitaki Fruit",
+            "body": "The astringent middle fruit — traditionally used to keep the sweep steady.*"
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "role": "Settle",
+            "name": "Amla Fruit",
+            "body": "The cooling, vitamin C–rich fruit that settles and balances the other two.*"
+          }
+        }
+      },
+      "block_order": ["i1", "i2", "i3"]
+    },
+    "mechanism": {
+      "type": "lymphoria-mechanism",
+      "settings": {},
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Start",
+            "fruit": "Haritaki",
+            "body": "Starts the sweep — the lead fruit for getting things moving again.*"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Steady",
+            "fruit": "Bibhitaki",
+            "body": "Keeps the sweep steady — the astringent middle fruit of the classical trio.*"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Settle",
+            "fruit": "Amla",
+            "body": "Settles and balances — cooling support so the routine stays comfortable.*"
+          }
+        },
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "title": "No Bitter Drops",
+            "body": "Capsules instead of a taste you have to work around — haritaki is honest about being bitter, so we put it in a capsule."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Nothing Hidden",
+            "body": "Every fruit is named on the label, along with everything else in the bottle."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Made for Real Life",
+            "body": "Built for travel days, late shifts, and the weeks when your schedule breaks your gut’s rhythm."
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "title": "Care in Every Detail",
+            "body": "From how our fruits are sourced to how every batch is tested, we sweat the small stuff so you don’t have to."
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3", "b1", "b2", "b3", "b4"]
+    },
+    "how_to_use": {
+      "type": "lymphoria-how-to-use",
+      "settings": {},
+      "blocks": {
+        "h1": {
+          "type": "step",
+          "settings": {
+            "title": "Take two",
+            "detail": "With water",
+            "body": "Take 2 capsules daily with water, preferably at a consistent time."
+          }
+        },
+        "h2": {
+          "type": "step",
+          "settings": {
+            "title": "Stay consistent",
+            "detail": "Morning or evening",
+            "body": "Pick a slot that fits travel days and shift weeks so the habit sticks."
+          }
+        },
+        "h3": {
+          "type": "step",
+          "settings": {
+            "title": "Give it time",
+            "detail": "A few weeks",
+            "body": "Works best as a daily habit. Results vary.*"
+          }
+        }
+      },
+      "block_order": ["h1", "h2", "h3"]
+    },
+    "comparison": {
+      "type": "lymphoria-comparison",
+      "settings": {},
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "row": "Supports regularity*",
+            "a": "Sometimes",
+            "b": "Short-term",
+            "c": "Yes — daily ritual*"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "row": "Three-fruit balance",
+            "a": "No",
+            "b": "No",
+            "c": "Haritaki · Bibhitaki · Amla"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "row": "Built for travel / shifts",
+            "a": "No",
+            "b": "No",
+            "c": "Yes"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "row": "Capsule (no bitter taste)",
+            "a": "Varies",
+            "b": "Varies",
+            "c": "Yes"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "row": "Subscription is optional",
+            "a": "Varies",
+            "b": "Varies",
+            "c": "Clear opt-in"
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "row": "Money-back window",
+            "a": "Varies",
+            "b": "Varies",
+            "c": "30 days"
+          }
+        }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    "crafted": {
+      "type": "lymphoria-crafted",
+      "settings": {},
+      "blocks": {
+        "k1": { "type": "check", "settings": { "text": "Plant-Based Capsules" } },
+        "k2": { "type": "check", "settings": { "text": "Made in the USA*" } },
+        "k3": { "type": "check", "settings": { "text": "Heavy-Metal Tested" } },
+        "k4": { "type": "check", "settings": { "text": "Third-Party Tested" } }
+      },
+      "block_order": ["k1", "k2", "k3", "k4"]
+    },
+    "reviews": {
+      "type": "lymphoria-reviews",
+      "settings": {
+        "visible_count": 6
+      },
+      "blocks": {
+        "rv1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Travel used to wreck me",
+            "body": "After a long flight I usually feel stuck for days. Two capsules with breakfast and I’m back to my normal rhythm sooner.",
+            "name": "A. M."
+          }
+        },
+        "rv2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Simple habit",
+            "body": "No taste battle, just capsules. I take them after dinner on shift weeks and it keeps things more regular.",
+            "name": "Jordan K."
+          }
+        },
+        "rv3": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "title": "Less heavy after meals",
+            "body": "The bloated, heavy feeling after eating out is quieter. Still early, but I’m sticking with it.",
+            "name": "Priya S."
+          }
+        },
+        "rv4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Finally a gut story that made sense",
+            "body": "The stalled-sweep framing clicked. Three fruits, clear jobs.",
+            "name": "Chris L."
+          }
+        },
+        "rv5": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "title": "Week three update",
+            "body": "Week three and mornings feel more predictable.",
+            "name": "Sam R."
+          }
+        },
+        "rv6": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Will repurchase",
+            "body": "Solid quality feel, clear label, and the subscribe option is an opt-in I control.",
+            "name": "Elena V."
+          }
+        },
+        "rv7": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Shift work friendly",
+            "body": "Nights throw my gut off. Keeping the sweep capsules by my keys helps.",
+            "name": "Marcus T."
+          }
+        },
+        "rv8": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "title": "Gentle enough for daily",
+            "body": "At the labeled dose it’s been comfortable for daily use so far.",
+            "name": "Nina P."
+          }
+        }
+      },
+      "block_order": ["rv1", "rv2", "rv3", "rv4", "rv5", "rv6", "rv7", "rv8"]
+    },
+    "guarantee": {
+      "type": "lymphoria-guarantee",
+      "settings": {}
+    },
+    "faq": {
+      "type": "lymphoria-faq",
+      "settings": {},
+      "blocks": {
+        "f1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Ayurvia?",
+            "answer": "Ayurvia Sweep Capsules are a plant-based daily supplement with a haritaki-led blend of three traditional fruits — haritaki, bibhitaki, and amla.*"
+          }
+        },
+        "f2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I take it?",
+            "answer": "Take 2 capsules daily with water, preferably at a consistent time. Consistency matters more than perfection."
+          }
+        },
+        "f3": {
+          "type": "faq",
+          "settings": {
+            "question": "Is it safe for daily use?",
+            "answer": "Designed for daily use at the labeled dose. Talk to your healthcare provider if pregnant, nursing, or on medication. Not for pregnancy or breastfeeding."
+          }
+        },
+        "f4": {
+          "type": "faq",
+          "settings": {
+            "question": "What if it doesn't work for me?",
+            "answer": "Your first order is covered by our 30-Day Money-Back Guarantee. Contact support within 30 days of delivery for a full refund."
+          }
+        },
+        "f5": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Ayurvia easy to use?",
+            "answer": "Yes. Two capsules — no droppers, no bitter liquid."
+          }
+        },
+        "f6": {
+          "type": "faq",
+          "settings": {
+            "question": "What exactly does Ayurvia do?",
+            "answer": "Supports regularity and digestive comfort with haritaki to start the sweep, bibhitaki to keep it steady, and amla to settle and balance.*"
+          }
+        },
+        "f7": {
+          "type": "faq",
+          "settings": {
+            "question": "How fast will I see results?",
+            "answer": "Works best as a daily habit. Give it a few weeks. Results vary.*"
+          }
+        },
+        "f8": {
+          "type": "faq",
+          "settings": {
+            "question": "Where is it made?",
+            "answer": "US-founded brand. Orders shipped within the US are made in the USA with globally sourced ingredients in GMP facilities.*"
+          }
+        }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8"]
+    }
+  },
+  "order": [
+    "main",
+    "benefits",
+    "ingredients",
+    "mechanism",
+    "how_to_use",
+    "comparison",
+    "crafted",
+    "reviews",
+    "guarantee",
+    "faq"
+  ]
+}

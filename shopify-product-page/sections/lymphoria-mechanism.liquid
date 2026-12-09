@@ -1,0 +1,85 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-section lym-section--cream">
+    <div class="lym-width">
+      <h2 class="lym-section__title lym-section__title--accent lym-display">{{ section.settings.title }}</h2>
+      <p class="lym-section__sub">{{ section.settings.subtitle }}</p>
+      <div class="lym-howto__steps">
+        {% for block in section.blocks %}
+          {% if block.type == 'step' %}
+            <div class="lym-step" {{ block.shopify_attributes }}>
+              <div class="lym-step__label">Step {{ forloop.index }}</div>
+              <h3 class="lym-display">{{ block.settings.title }}</h3>
+              {% if block.settings.fruit != blank %}
+                <p style="margin:.25rem 0 0;font-size:14px;font-weight:500;opacity:.8">{{ block.settings.fruit }}</p>
+              {% endif %}
+              <p>{{ block.settings.body }}</p>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div style="display:grid;gap:1.5rem;margin-top:2.5rem;text-align:left">
+        <div style="display:grid;gap:1.5rem">
+          {% if section.blocks.size > 0 %}
+            <div style="display:grid;gap:1.5rem">
+              {% for block in section.blocks %}
+                {% if block.type == 'benefit' %}
+                  <div {{ block.shopify_attributes }}>
+                    <h4 class="lym-display" style="color:var(--lym-mint);font-size:1.15rem;margin:0">{{ block.settings.title }}</h4>
+                    <p style="font-size:13.5px;line-height:1.5;margin:.35rem 0 0;opacity:.85">{{ block.settings.body }}</p>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria mechanism",
+  "tag": "section",
+  "class": "lym-section-mechanism",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Three Fruits. Three Jobs." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Your gut runs a daily sweep after waking and after eating. When travel, shift work, or diet changes throw off its rhythm, the sweep stalls — and you feel backed up, bloated, and heavy. Ayurvia is built as a three-part answer.*" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Start" },
+        { "type": "text", "id": "fruit", "label": "Fruit / detail", "default": "Haritaki" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "Starts the sweep — the lead fruit for getting things moving again.*" }
+      ]
+    },
+    {
+      "type": "benefit",
+      "name": "Side benefit",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "No Bitter Drops" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "Capsules instead of a taste you have to work around." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lymphoria mechanism",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Start", "fruit": "Haritaki", "body": "Starts the sweep — the lead fruit for getting things moving again.*" } },
+        { "type": "step", "settings": { "title": "Steady", "fruit": "Bibhitaki", "body": "Keeps the sweep steady — the astringent middle fruit of the classical trio.*" } },
+        { "type": "step", "settings": { "title": "Settle", "fruit": "Amla", "body": "Settles and balances — cooling support so the routine stays comfortable.*" } },
+        { "type": "benefit", "settings": { "title": "No Bitter Drops", "body": "Capsules instead of a taste you have to work around — haritaki is honest about being bitter, so we put it in a capsule." } },
+        { "type": "benefit", "settings": { "title": "Nothing Hidden", "body": "Every fruit is named on the label, along with everything else in the bottle." } },
+        { "type": "benefit", "settings": { "title": "Made for Real Life", "body": "Built for travel days, late shifts, and the weeks when your schedule breaks your gut’s rhythm." } },
+        { "type": "benefit", "settings": { "title": "Care in Every Detail", "body": "From how our fruits are sourced to how every batch is tested, we sweat the small stuff so you don’t have to." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

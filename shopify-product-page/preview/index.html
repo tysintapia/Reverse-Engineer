@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayurvia Sweep Capsules — Lymphoria template preview</title>
+<style>
+/* Lymphoria-style universal product template — drop into any OS 2.0 theme */
+.lym-pdp {
+  --lym-forest: #12412b;
+  --lym-forest-mid: #154b32;
+  --lym-forest-deep: #075230;
+  --lym-mint: #4ed79b;
+  --lym-mint-soft: #47c08e;
+  --lym-mint-selected: #e3f7e8;
+  --lym-cream: #f8f4eb;
+  --lym-cream-deep: #faf4eb;
+  --lym-cream-card: #fcf9f2;
+  --lym-faq-closed: #f4f1e8;
+  --lym-faq-panel: #fcfcf7;
+  --lym-ink: #000;
+  --lym-muted: #5c5c5c;
+  --lym-danger: #b91414;
+  --lym-border: #a6a6a6;
+  --lym-radius-pill: 9999px;
+  --lym-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --lym-font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  box-sizing: border-box;
+  color: var(--lym-forest);
+  font-family: var(--lym-font-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+.lym-pdp *, .lym-pdp *::before, .lym-pdp *::after { box-sizing: border-box; }
+.lym-pdp img { max-width: 100%; height: auto; display: block; }
+.lym-pdp a { color: inherit; text-decoration: none; }
+.lym-pdp button { font: inherit; cursor: pointer; }
+.lym-pdp h1, .lym-pdp h2, .lym-pdp h3, .lym-pdp .lym-display {
+  font-family: var(--lym-font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.lym-pdp .lym-width { width: min(1100px, calc(100% - 2rem)); margin-inline: auto; }
+.lym-pdp .lym-width--narrow { width: min(720px, calc(100% - 2rem)); margin-inline: auto; }
+.lym-pdp .lym-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  background: var(--lym-forest); color: #faf5f0; font-weight: 600; font-size: .9375rem;
+  padding: .65rem 1.6rem; border-radius: var(--lym-radius-pill); border: 0;
+  transition: background .2s ease, transform .15s ease; text-align: center;
+}
+.lym-pdp .lym-btn:hover { background: var(--lym-forest-mid); }
+.lym-pdp .lym-btn--full { width: 100%; }
+.lym-pdp .lym-btn-link {
+  color: var(--lym-forest); font-weight: 500; text-decoration: underline;
+  text-underline-offset: 3px; background: none; border: 0; padding: 0;
+}
+.lym-pdp .lym-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Buy box */
+.lym-buy { background: var(--lym-cream); padding: .5rem 1rem 1rem; scroll-margin-top: 4rem; }
+.lym-buy__panel {
+  display: grid; gap: 2rem; padding: 2.5rem 0;
+  border-radius: 24px 24px 0 0;
+}
+@media (min-width: 900px) {
+  .lym-buy__panel { grid-template-columns: 1.05fr .95fr; gap: 2.5rem; }
+}
+.lym-buy__title { color: var(--lym-mint); font-size: clamp(1.65rem, 2.5vw, 1.9rem); line-height: 1.2; }
+.lym-buy__sub { margin-top: .5rem; font-size: 15px; color: var(--lym-ink); }
+.lym-buy__rating { margin-top: .5rem; font-size: 14px; }
+.lym-buy__rating .lym-stars { color: var(--lym-mint); letter-spacing: .05em; }
+
+.lym-gallery { min-width: 0; }
+.lym-gallery__main {
+  position: relative; overflow: hidden; border-radius: 12px;
+  border: 1px solid rgba(18,65,43,.15); background: var(--lym-cream-deep);
+}
+.lym-gallery__main img, .lym-gallery__main .lym-placeholder {
+  width: 100%; aspect-ratio: 1; object-fit: cover;
+}
+.lym-gallery__rail {
+  position: absolute; left: 0; top: 0; height: 100%; width: 3.5rem;
+  background: rgba(18,65,43,.9); color: #fff;
+  display: flex; flex-direction: column; justify-content: center; gap: .75rem;
+  text-align: center; font-size: 9px; line-height: 1.2; padding: 1rem 0;
+}
+.lym-gallery__thumbs {
+  display: flex; gap: .5rem; overflow-x: auto; margin-top: .75rem; padding-bottom: .25rem;
+}
+.lym-gallery__thumbs button {
+  width: 72px; height: 72px; flex-shrink: 0; border-radius: 4px;
+  border: 1.25px solid rgba(18,65,43,.3); background: var(--lym-cream); padding: 0; overflow: hidden;
+}
+.lym-gallery__thumbs button.is-active { border-color: var(--lym-forest); background: var(--lym-mint-selected); }
+.lym-gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+.lym-offers { display: grid; gap: .65rem; margin-top: 1.5rem; }
+.lym-offer {
+  position: relative; width: 100%; text-align: left; border-radius: 7.5px;
+  border: 1.25px solid var(--lym-border); background: var(--lym-cream-card); padding: .9rem 1rem;
+}
+.lym-offer.is-selected { border-color: var(--lym-forest); background: var(--lym-mint-selected); }
+.lym-offer__badge {
+  position: absolute; top: -10px; right: 12px; background: var(--lym-mint-soft); color: var(--lym-forest-mid);
+  border-radius: 999px; padding: 2px 12px; font-size: 10.5px; font-weight: 500;
+}
+.lym-offer__row { display: flex; justify-content: space-between; gap: .75rem; align-items: center; }
+.lym-offer__left { display: flex; gap: .75rem; align-items: center; }
+.lym-offer__radio {
+  width: 1rem; height: 1rem; border-radius: 50%; border: 1px solid rgba(18,65,43,.4);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.lym-offer.is-selected .lym-offer__radio { border-color: var(--lym-forest); background: var(--lym-forest); }
+.lym-offer.is-selected .lym-offer__radio::after {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lym-mint);
+}
+.lym-offer__name { font-size: 14px; font-weight: 700; }
+.lym-offer__meta { font-weight: 400; color: var(--lym-muted); display: block; font-size: 12px; }
+.lym-offer__price { font-size: 15px; font-weight: 700; text-align: right; }
+.lym-offer__compare { font-size: 12px; color: var(--lym-muted); text-decoration: line-through; display: block; }
+.lym-offer__save { font-size: 12px; color: var(--lym-forest); font-weight: 600; display: block; }
+.lym-offer__extras {
+  margin-top: .5rem; padding-top: .5rem; border-top: 1px solid rgba(18,65,43,.1);
+  font-size: 12px; color: var(--lym-muted);
+}
+.lym-offer__extras ul { list-style: none; padding: 0; margin: .35rem 0 0; }
+.lym-offer__extras li { margin: .2rem 0; }
+
+.lym-plans { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: 1rem; }
+.lym-plan {
+  text-align: left; border-radius: 7.5px; border: 1.25px solid var(--lym-border);
+  background: var(--lym-cream-card); padding: .9rem .75rem;
+}
+.lym-plan.is-selected { border-color: var(--lym-forest); background: var(--lym-mint-selected); }
+.lym-plan__title { font-size: 13px; font-weight: 600; }
+.lym-plan__price { font-size: 14px; font-weight: 700; }
+.lym-plan ul { list-style: none; padding: 0; margin: .5rem 0 0; font-size: 11px; }
+.lym-plan li.ok { color: var(--lym-forest); }
+.lym-plan li.bad { color: rgba(185,20,20,.8); }
+
+.lym-gifts {
+  position: relative; margin-top: 1rem; border: 1.25px solid var(--lym-forest);
+  border-radius: 7.5px; padding: 1rem; background: var(--lym-mint-selected);
+}
+.lym-gifts.is-locked { opacity: .45; filter: grayscale(.35); }
+.lym-gifts__label {
+  position: absolute; top: -10px; left: 12px; background: var(--lym-forest); color: var(--lym-mint);
+  border-radius: 999px; padding: 2px 10px; font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.lym-gifts__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem;
+  text-align: center; font-size: 11px; margin-top: .25rem;
+}
+.lym-gifts__free { color: var(--lym-danger); font-weight: 600; }
+
+.lym-buy__atc { margin-top: 1.25rem; }
+.lym-buy__atc .lym-btn {
+  flex-direction: column; padding: .9rem 1rem; font-size: 17px;
+  background: var(--lym-forest-mid); width: 100%;
+}
+.lym-buy__guarantee { font-size: 11px; font-weight: 500; color: var(--lym-mint); margin-top: 2px; }
+.lym-buy__fine { text-align: center; margin-top: .75rem; font-size: 12px; color: var(--lym-muted); }
+.lym-buy__fine a { text-decoration: underline; }
+.lym-buy__trust {
+  display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; justify-content: center;
+  margin-top: 1rem; font-size: 12px; color: var(--lym-forest);
+}
+.lym-buy__trust span { display: inline-flex; align-items: center; gap: .35rem; }
+
+/* Sticky ATC */
+.lym-sticky {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: rgba(248,244,235,.96); backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(18,65,43,.12); padding: .75rem 1rem;
+  transform: translateY(110%); transition: transform .25s ease;
+}
+.lym-sticky.is-visible { transform: translateY(0); }
+.lym-sticky__inner {
+  width: min(1100px, 100%); margin-inline: auto;
+  display: flex; gap: .75rem; align-items: center; justify-content: space-between;
+}
+.lym-sticky__info { font-size: 14px; }
+.lym-sticky__price { font-weight: 700; }
+
+/* Shared sections */
+.lym-section { padding: 4rem 0; }
+.lym-section--cream { background: var(--lym-cream); }
+.lym-section--cream-deep { background: #efe8d8; }
+.lym-section--forest { background: var(--lym-forest); color: #fff; }
+.lym-section__title { text-align: center; font-size: clamp(2rem, 3.5vw, 2.6rem); }
+.lym-section__title--accent { color: var(--lym-mint); }
+.lym-section__sub {
+  text-align: center; max-width: 40rem; margin: .75rem auto 0;
+  font-size: 15px; line-height: 1.55; opacity: .85;
+}
+
+/* Benefits / why cards */
+.lym-why { padding: 4rem 0; background: var(--lym-cream); }
+.lym-why__eyebrow {
+  text-align: center; font-size: 13px; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+}
+.lym-why__statement {
+  text-align: center; max-width: 820px; margin: 1.25rem auto 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem); line-height: 1.35;
+}
+.lym-why__grid { display: grid; gap: 2rem; margin-top: 3rem; align-items: center; }
+@media (min-width: 900px) { .lym-why__grid { grid-template-columns: 1fr 1.05fr; } }
+.lym-why__cards { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.lym-why-card {
+  background: var(--lym-forest); color: #fff; border-radius: 8px;
+  padding: 1.25rem 1rem; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+}
+.lym-why-card h3 { color: var(--lym-mint-soft); font-size: 1.1rem; margin: 0; }
+.lym-why-card p {
+  font-size: 12.5px; line-height: 1.5; margin: .5rem 0 0; color: rgba(248,244,235,.9);
+}
+
+/* Ingredients flip */
+.lym-ingredients {
+  background: linear-gradient(to bottom, #3a5646, #2a4035, var(--lym-cream));
+  padding: 4rem 1rem 0; text-align: center; color: #fff;
+}
+.lym-ingredients__title { color: var(--lym-mint); font-size: clamp(2rem, 4vw, 2.75rem); }
+.lym-ingredients__sub { margin-top: .5rem; font-size: 16px; }
+.lym-ingredients__row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem;
+}
+.lym-flip { width: 180px; height: 180px; perspective: 1000px; background: none; border: 0; padding: 0; }
+.lym-flip__inner {
+  position: relative; width: 100%; height: 100%; transition: transform .55s;
+  transform-style: preserve-3d;
+}
+.lym-flip:hover .lym-flip__inner, .lym-flip.is-flipped .lym-flip__inner { transform: rotateY(180deg); }
+.lym-flip__face {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 50%;
+  border: 1.25px dashed rgba(255,255,255,.8); background: var(--lym-forest);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.25rem; text-align: center;
+}
+.lym-flip__back { transform: rotateY(180deg); }
+.lym-ingredients__panel {
+  height: 2.5rem; margin-top: 3.5rem; border-radius: 24px 24px 0 0; background: var(--lym-cream);
+}
+
+/* How to use */
+.lym-howto__steps { display: grid; gap: 1rem; margin-top: 2.5rem; }
+@media (min-width: 768px) { .lym-howto__steps { grid-template-columns: repeat(3, 1fr); } }
+.lym-step {
+  border: 1px solid rgba(18,65,43,.15); background: rgba(255,255,255,.5);
+  border-radius: 12px; padding: 1.5rem 1rem; text-align: center;
+}
+.lym-step__label {
+  font-size: 11px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--lym-mint);
+}
+.lym-step h3 { font-size: 1.5rem; margin-top: .5rem; }
+.lym-step p { margin: .75rem 0 0; font-size: 13px; line-height: 1.5; opacity: .85; }
+
+/* Comparison */
+.lym-comparison { overflow-x: auto; margin-top: 2.5rem; border: 1px solid rgba(18,65,43,.15); border-radius: 12px; }
+.lym-comparison table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
+.lym-comparison th {
+  background: var(--lym-forest); color: #fff; padding: .75rem 1rem; text-align: left;
+  font-family: var(--lym-font-display); font-weight: 500;
+}
+.lym-comparison td { padding: .75rem 1rem; border-top: 1px solid rgba(18,65,43,.08); }
+.lym-comparison tr:nth-child(even) td { background: rgba(239,232,212,.5); }
+
+/* Crafted */
+.lym-crafted { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 768px) { .lym-crafted { grid-template-columns: 1fr 1fr; } }
+.lym-crafted__checks {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem;
+  list-style: none; padding: 0;
+}
+.lym-crafted__checks li { display: flex; gap: .5rem; align-items: flex-start; font-size: 13.5px; }
+.lym-crafted__check {
+  width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--lym-mint);
+  color: var(--lym-forest); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.lym-crafted__media {
+  min-height: 280px; border-radius: 8px;
+  background: linear-gradient(135deg, #4a6554, #1c3529); color: #fff; padding: 2rem;
+}
+
+/* Reviews */
+.lym-reviews-grid { display: grid; gap: 1rem; margin-top: 2.5rem; }
+@media (min-width: 640px) { .lym-reviews-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .lym-reviews-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.lym-review {
+  border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.15);
+  border-radius: 8px; padding: 1.25rem;
+}
+.lym-review__stars { font-size: 13px; }
+.lym-review h3 { font-size: 16px; font-weight: 500; margin-top: .5rem; font-family: inherit; }
+.lym-review p { font-size: 14px; font-weight: 300; line-height: 1.55; margin: .5rem 0 0; opacity: .9; }
+.lym-review__tag {
+  display: inline-flex; margin-top: 1rem; border: 1px solid rgba(255,255,255,.4);
+  border-radius: 4px; padding: .25rem .65rem; font-size: 12px;
+}
+.lym-reviews__more { text-align: center; margin-top: 2rem; }
+.lym-reviews__more button {
+  background: none; border: 0; color: #fff; text-decoration: underline; font-size: 18px;
+}
+
+/* FAQ */
+.lym-faq-wrap {
+  background: linear-gradient(to bottom, #3d5548, #2a3f35); padding: .5rem 1rem 5rem;
+}
+.lym-faq-panel {
+  background: var(--lym-faq-panel); border-radius: 24px 24px 0 0;
+  padding: 3rem 1rem; width: min(1000px, 100%); margin-inline: auto;
+}
+@media (min-width: 768px) { .lym-faq-panel { padding: 3.5rem 2.5rem; } }
+.lym-faq-grid { display: grid; gap: .75rem; margin-top: 2.5rem; }
+@media (min-width: 768px) { .lym-faq-grid { grid-template-columns: 1fr 1fr; } }
+.lym-faq-item { border-radius: 6px; overflow: hidden; background: var(--lym-faq-closed); }
+.lym-faq-item.is-open { background: var(--lym-forest); color: #fff; }
+.lym-faq-item__q {
+  width: 100%; display: flex; justify-content: space-between; gap: .75rem;
+  text-align: left; background: none; border: 0; padding: .9rem 1rem;
+  font-size: 14.5px; font-weight: 500; color: inherit;
+}
+.lym-faq-item__a {
+  padding: 0 1rem 1rem; font-size: 13.5px; line-height: 1.55; color: rgba(248,244,235,.9);
+}
+.lym-faq-cta { text-align: center; margin-top: 3.5rem; }
+.lym-faq-cta__eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7;
+}
+.lym-faq-cta__title { color: var(--lym-mint); font-size: clamp(2rem, 3vw, 2.4rem); margin-top: .75rem; }
+.lym-faq-cta__body { max-width: 36rem; margin: .75rem auto 0; font-size: 14.5px; opacity: .85; }
+.lym-faq-cta__actions {
+  margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem;
+  justify-content: center; align-items: center;
+}
+
+/* Guarantee */
+.lym-guarantee { text-align: center; }
+.lym-placeholder {
+  background: linear-gradient(135deg, #3d5a48, #1c3529); width: 100%; aspect-ratio: 1;
+  display: grid; place-items: center; color: rgba(248,244,235,.7);
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .lym-buy__panel { border-radius: 16px 16px 0 0; padding: 1.5rem 0; }
+  .lym-plans { grid-template-columns: 1fr 1fr; }
+  .lym-gifts__grid { grid-template-columns: 1fr; }
+}
+
+body { margin: 0; background: #f8f4eb; }
+.preview-banner {
+  background: #085431; color: #fff; text-align: center; padding: .65rem 1rem;
+  font: 600 14px/1.3 system-ui, sans-serif;
+}
+.lym-placeholder {
+  background: linear-gradient(135deg,#4a6554,#1c3529);
+  display:grid; place-items:center; color:rgba(248,244,235,.75);
+  letter-spacing:.12em; text-transform:uppercase; font-size:12px;
+}
+</style>
+<script>
+window.Shopify = { formatMoney: function(cents, format) {
+  return '$' + (cents/100).toFixed(2);
+}};
+window.themeMoneyFormat = '${{amount}}';
+// stub cart API for preview
+const _fetch = window.fetch.bind(window);
+window.fetch = function(url, opts) {
+  if (String(url).includes('/cart/add.js') || String(url).includes('/cart.js')) {
+    return Promise.resolve({ ok: true, json: () => Promise.resolve({ items: [] }) });
+  }
+  return _fetch(url, opts);
+};
+</script>
+</head>
+<body>
+<div class="preview-banner">STATIC PREVIEW — Ayurvia defaults · not a live Shopify store</div>
+<div class="lym-pdp" data-lym-root>
+  <section class="lym-buy" id="lym-buy" data-lym-buy>
+    <div class="lym-width lym-buy__panel">
+      <div class="lym-gallery">
+        <div class="lym-gallery__main" data-lym-gallery-main>
+          <div class="lym-placeholder" style="aspect-ratio:1">Sweep Capsules</div>
+          <div class="lym-gallery__rail" aria-hidden="true">
+            <div>Daily<br>Sweep*</div>
+            <div>Three<br>Fruits</div>
+            <div>Easy<br>Capsules</div>
+          </div>
+        </div>
+        <div class="lym-gallery__thumbs">
+          <button type="button" class="is-active" data-lym-thumb data-src="" aria-label="1"><div class="lym-placeholder" style="width:100%;height:100%;aspect-ratio:auto">1</div></button>
+          <button type="button" data-lym-thumb data-src="" aria-label="2"><div class="lym-placeholder" style="width:100%;height:100%">2</div></button>
+          <button type="button" data-lym-thumb data-src="" aria-label="3"><div class="lym-placeholder" style="width:100%;height:100%">3</div></button>
+        </div>
+      </div>
+      <div>
+        <h1 class="lym-buy__title lym-display">Ayurvia® Sweep Capsules*</h1>
+        <p class="lym-buy__sub">The daily three-fruit ritual that supports your gut’s natural sweep.*</p>
+        <p class="lym-buy__rating"><span class="lym-stars">★★★★★</span> 4.9 (128 reviews)</p>
+        <script type="application/json" data-lym-product-json>{"id": 1, "title": "Ayurvia\u00ae Sweep Capsules*", "variants": [{"id": 101, "title": "Buy One", "option1": "Buy One", "price": 3999, "compare_at_price": null, "available": true}, {"id": 102, "title": "Buy Two", "option1": "Buy Two", "price": 7999, "compare_at_price": null, "available": true}, {"id": 103, "title": "Buy Three", "option1": "Buy Three", "price": 9999, "compare_at_price": 11997, "available": true}], "selling_plan_groups": [{"id": 1, "name": "Subscribe", "selling_plans": [{"id": 201, "name": "Deliver every month", "price_adjustments": [{"value_type": "percentage", "value": 12}]}, {"id": 202, "name": "Deliver every 2 months", "price_adjustments": [{"value_type": "percentage", "value": 12}]}, {"id": 203, "name": "Deliver every 3 months", "price_adjustments": [{"value_type": "percentage", "value": 12}]}]}]}</script>
+        <div class="lym-offers" data-lym-offers>
+          <button type="button" class="lym-offer" data-option="Buy One" data-variant-id="101" data-index="0">
+            <div class="lym-offer__row">
+              <div class="lym-offer__left"><span class="lym-offer__radio"></span><div><div class="lym-offer__name">Buy One</div></div></div>
+              <div class="lym-offer__price">$39.99</div>
+            </div>
+          </button>
+          <button type="button" class="lym-offer is-selected" data-option="Buy Two" data-variant-id="102" data-index="1" data-default="true">
+            <span class="lym-offer__badge">Most Popular</span>
+            <div class="lym-offer__row">
+              <div class="lym-offer__left"><span class="lym-offer__radio"></span><div><div class="lym-offer__name">Buy Two</div></div></div>
+              <div class="lym-offer__price">$79.99</div>
+            </div>
+          </button>
+          <button type="button" class="lym-offer" data-option="Buy Three" data-variant-id="103" data-index="2">
+            <span class="lym-offer__badge">Free Shipping</span>
+            <div class="lym-offer__row">
+              <div class="lym-offer__left"><span class="lym-offer__radio"></span><div><div class="lym-offer__name">Buy Three</div></div></div>
+              <div class="lym-offer__price"><span class="lym-offer__compare">$119.97</span>$99.99<span class="lym-offer__save">You save $19.98</span></div>
+            </div>
+          </button>
+        </div>
+        <div class="lym-plans" data-lym-plans>
+          <button type="button" class="lym-plan is-selected" data-plan="onetime">
+            <div class="lym-offer__left"><span class="lym-offer__radio"></span><div>
+              <div class="lym-plan__title">One-Time Purchase</div>
+              <div class="lym-plan__price" data-lym-plan-price="onetime">$79.99</div>
+              <ul><li class="ok">✓ Free shipping on select packs</li><li class="bad">✗ No free gifts</li><li class="bad">✗ No member discount</li></ul>
+            </div></div>
+          </button>
+          <button type="button" class="lym-plan" data-plan="subscribe" data-lym-subscribe-only>
+            <div class="lym-offer__left"><span class="lym-offer__radio"></span><div>
+              <div class="lym-plan__title">Subscribe &amp; Save</div>
+              <div class="lym-plan__price" data-lym-plan-price="subscribe">—</div>
+              <ul><li class="ok">✓ Member pricing</li><li class="ok">✓ Cancel anytime</li></ul>
+            </div></div>
+          </button>
+        </div>
+        <div class="lym-gifts is-locked" data-lym-gifts data-lym-subscribe-only>
+          <span class="lym-gifts__label">Subscribe &amp; unlocked gifts</span>
+          <div class="lym-gifts__grid">
+            <div><div>▣</div><div>Sweep Habit Tracker</div><div class="lym-gifts__free">FREE</div></div>
+            <div><div>▣</div><div>Morning Sweep Guide</div><div class="lym-gifts__free">FREE</div></div>
+            <div><div>▣</div><div>Free Shipping</div><div class="lym-gifts__free">FREE</div></div>
+          </div>
+        </div>
+        <div class="lym-buy__atc">
+          <button type="button" class="lym-btn" data-lym-atc>Add to Cart<span class="lym-buy__guarantee">✓ 30-Day Money Back Guarantee</span></button>
+        </div>
+        <p class="lym-buy__fine" data-lym-fine data-onetime-copy="One-time order, no subscription" data-subscribe-copy="Subscription · cancel anytime" data-refund-label="Refund Terms" data-refund-url="#">One-time order, no subscription · <a href="#">Refund Terms</a></p>
+        <div class="lym-buy__trust"><span>✓ Plant-based formula</span><span>✓ Made in the USA*</span><span>✓ Third-party tested</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lym-why">
+    <div class="lym-width">
+      <p class="lym-why__eyebrow">WHY AYURVIA</p>
+      <p class="lym-why__statement lym-display">Long before wellness had trends, Ayurvedic practitioners trusted three fruits that work with the body’s own rhythm. We bottled that wisdom and called it Ayurvia.*</p>
+      <div class="lym-why__grid">
+        <div class="lym-why__cards">
+          <div class="lym-why-card"><h3>Made with Care</h3><p>Haritaki, bibhitaki, and amla — sourced with care, tested for purity.</p></div>
+          <div class="lym-why-card"><h3>Nothing to Work Around</h3><p>Plant-based capsules. No sugar, no alcohol.</p></div>
+          <div class="lym-why-card"><h3>30-Day Money-Back Promise</h3><p>Contact us within 30 days of delivery for a full refund.</p></div>
+          <div class="lym-why-card"><h3>Easy to Stick With</h3><p>Two capsules with water. Morning or evening.</p></div>
+        </div>
+        <div class="lym-placeholder" style="aspect-ratio:4/5;border-radius:12px">Product visual</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lym-ingredients">
+    <h2 class="lym-ingredients__title lym-display">What's Inside</h2>
+    <p class="lym-ingredients__sub">A haritaki-led blend of three traditional fruits.</p>
+    <div class="lym-ingredients__row">
+      <button type="button" class="lym-flip" data-lym-flip><div class="lym-flip__inner"><div class="lym-flip__face"><div style="color:var(--lym-mint);font-size:1.5rem">1</div><div style="color:var(--lym-mint);font-family:var(--lym-font-display)">Start</div><div style="font-size:12px;margin-top:.35rem">Haritaki Fruit</div></div><div class="lym-flip__face lym-flip__back"><div style="color:var(--lym-mint)">Haritaki Fruit</div><p style="font-size:12px;margin-top:.5rem">Starts the sweep.*</p></div></div></button>
+      <button type="button" class="lym-flip" data-lym-flip><div class="lym-flip__inner"><div class="lym-flip__face"><div style="color:var(--lym-mint);font-size:1.5rem">2</div><div style="color:var(--lym-mint);font-family:var(--lym-font-display)">Steady</div><div style="font-size:12px;margin-top:.35rem">Bibhitaki Fruit</div></div><div class="lym-flip__face lym-flip__back"><div style="color:var(--lym-mint)">Bibhitaki Fruit</div><p style="font-size:12px;margin-top:.5rem">Keeps the sweep steady.*</p></div></div></button>
+      <button type="button" class="lym-flip" data-lym-flip><div class="lym-flip__inner"><div class="lym-flip__face"><div style="color:var(--lym-mint);font-size:1.5rem">3</div><div style="color:var(--lym-mint);font-family:var(--lym-font-display)">Settle</div><div style="font-size:12px;margin-top:.35rem">Amla Fruit</div></div><div class="lym-flip__face lym-flip__back"><div style="color:var(--lym-mint)">Amla Fruit</div><p style="font-size:12px;margin-top:.5rem">Settles and balances.*</p></div></div></button>
+    </div>
+    <div class="lym-ingredients__panel"></div>
+  </section>
+
+  <section class="lym-section lym-section--cream">
+    <div class="lym-width">
+      <h2 class="lym-section__title lym-section__title--accent lym-display">How to Use</h2>
+      <p class="lym-section__sub">Two capsules. Consistency matters more than perfection.</p>
+      <div class="lym-howto__steps">
+        <div class="lym-step"><div class="lym-step__label">Step 1</div><h3 class="lym-display">Take two</h3><p>Take 2 capsules daily with water.</p></div>
+        <div class="lym-step"><div class="lym-step__label">Step 2</div><h3 class="lym-display">Stay consistent</h3><p>Morning or evening — pick a slot that sticks.</p></div>
+        <div class="lym-step"><div class="lym-step__label">Step 3</div><h3 class="lym-display">Give it time</h3><p>Works best as a daily habit. Results vary.*</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lym-section lym-section--cream">
+    <div class="lym-width">
+      <h2 class="lym-section__title lym-display">Why Not Just Any Fiber or Laxative?</h2>
+      <div class="lym-comparison"><table>
+        <thead><tr><th></th><th>Typical fiber</th><th>Harsh stimulant</th><th>Ayurvia Sweep</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Supports regularity*</strong></td><td>Sometimes</td><td>Short-term</td><td>Yes — daily ritual*</td></tr>
+          <tr><td><strong>Three-fruit balance</strong></td><td>No</td><td>No</td><td>Haritaki · Bibhitaki · Amla</td></tr>
+          <tr><td><strong>Built for travel / shifts</strong></td><td>No</td><td>No</td><td>Yes</td></tr>
+          <tr><td><strong>Money-back window</strong></td><td>Varies</td><td>Varies</td><td>30 days</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="lym-section lym-section--forest" data-lym-reviews>
+    <div class="lym-width">
+      <h2 class="lym-section__title lym-display" style="color:#fff">From Their Routine to Yours</h2>
+      <div class="lym-reviews-grid">
+        <article class="lym-review"><div class="lym-review__stars">★★★★★</div><h3>Travel used to wreck me</h3><p>After a long flight I usually feel stuck for days.</p><div class="lym-review__tag">-A. M. · Verified Customer</div></article>
+        <article class="lym-review"><div class="lym-review__stars">★★★★★</div><h3>Simple habit</h3><p>No taste battle, just capsules.</p><div class="lym-review__tag">-Jordan K. · Verified Customer</div></article>
+        <article class="lym-review"><div class="lym-review__stars">★★★★☆</div><h3>Less heavy after meals</h3><p>The bloated feeling after eating out is quieter.</p><div class="lym-review__tag">-Priya S. · Verified Customer</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lym-section lym-section--cream-deep">
+    <div class="lym-width lym-width--narrow lym-guarantee">
+      <p style="font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.7">RISK-FREE</p>
+      <h2 class="lym-display lym-section__title" style="margin-top:.75rem">30-Day Money-Back Guarantee</h2>
+      <p class="lym-section__sub">Try Ayurvia Sweep Capsules risk-free. If you’re not happy for any reason, contact us within 30 days of delivery for a full refund on your first order.</p>
+      <a class="lym-btn" style="margin-top:1.5rem" href="#lym-buy">Shop the offer</a>
+    </div>
+  </section>
+
+  <section class="lym-faq-wrap" data-lym-faq>
+    <div class="lym-faq-panel">
+      <h2 class="lym-section__title lym-display">Your Daily Ritual</h2>
+      <p class="lym-section__sub">Everything you need to know about adding Ayurvia to your routine.</p>
+      <div class="lym-faq-grid">
+        <div class="lym-faq-item is-open" data-lym-faq-item>
+          <button type="button" class="lym-faq-item__q" data-lym-faq-toggle><span>What is Ayurvia?</span><span>+</span></button>
+          <div class="lym-faq-item__a" data-lym-faq-answer>Ayurvia Sweep Capsules are a plant-based daily supplement with a haritaki-led blend of three traditional fruits.*</div>
+        </div>
+        <div class="lym-faq-item" data-lym-faq-item>
+          <button type="button" class="lym-faq-item__q" data-lym-faq-toggle><span>How do I take it?</span><span>+</span></button>
+          <div class="lym-faq-item__a" data-lym-faq-answer hidden>Take 2 capsules daily with water.</div>
+        </div>
+        <div class="lym-faq-item" data-lym-faq-item>
+          <button type="button" class="lym-faq-item__q" data-lym-faq-toggle><span>What if it doesn't work for me?</span><span>+</span></button>
+          <div class="lym-faq-item__a" data-lym-faq-answer hidden>30-Day Money-Back Guarantee on your first order.</div>
+        </div>
+        <div class="lym-faq-item" data-lym-faq-item>
+          <button type="button" class="lym-faq-item__q" data-lym-faq-toggle><span>Where is it made?</span><span>+</span></button>
+          <div class="lym-faq-item__a" data-lym-faq-answer hidden>US-founded brand. Made in the USA with globally sourced ingredients.*</div>
+        </div>
+      </div>
+      <div class="lym-faq-cta">
+        <p class="lym-faq-cta__eyebrow">NATURAL SUPPORT, EVERY DAY</p>
+        <h3 class="lym-faq-cta__title lym-display">Ready to Restart the Sweep?</h3>
+        <p class="lym-faq-cta__body">Ayurvia’s three-fruit formula supports regularity and digestive comfort.*</p>
+        <div class="lym-faq-cta__actions"><a class="lym-btn" href="#lym-buy">Try Ayurvia</a><a class="lym-btn-link" href="#lym-buy">Shop Now →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lym-sticky" data-lym-sticky>
+    <div class="lym-sticky__inner">
+      <div class="lym-sticky__info">
+        <div data-lym-sticky-title>Ayurvia® Sweep Capsules*</div>
+        <div class="lym-sticky__price" data-lym-sticky-price>$79.99</div>
+      </div>
+      <button type="button" class="lym-btn" data-lym-atc>Add to Cart</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  function qs(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+  function qsa(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+  function money(cents) {
+    try {
+      return Shopify.formatMoney
+        ? Shopify.formatMoney(cents, window.themeMoneyFormat || '${{amount}}')
+        : '$' + (cents / 100).toFixed(2);
+    } catch (e) {
+      return '$' + (cents / 100).toFixed(2);
+    }
+  }
+
+  function addToCart(payload) {
+    return fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload),
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.json().then(function (err) {
+          throw err;
+        });
+      }
+      return r.json();
+    });
+  }
+
+  function initGallery(root) {
+    var main = qs('[data-lym-gallery-main]', root);
+    var thumbs = qsa('[data-lym-thumb]', root);
+    if (!main || !thumbs.length) return;
+    thumbs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        thumbs.forEach(function (t) {
+          t.classList.remove('is-active');
+        });
+        btn.classList.add('is-active');
+        var src = btn.getAttribute('data-src');
+        var srcset = btn.getAttribute('data-srcset');
+        var img = qs('img', main);
+        if (img && src) {
+          img.src = src;
+          if (srcset) img.srcset = srcset;
+        }
+      });
+    });
+  }
+
+  function initBuyBox(root) {
+    var productJson = qs('[data-lym-product-json]', root);
+    if (!productJson) return;
+    var product = JSON.parse(productJson.textContent);
+    var variants = product.variants || [];
+    var sellingPlanGroups = product.selling_plan_groups || [];
+    var hasPlans = sellingPlanGroups.length > 0;
+
+    var selectedVariantId = null;
+    var planMode = 'onetime';
+    var selectedSellingPlanId = null;
+
+    var offerRoot = qs('[data-lym-offers]', root);
+    var planRoot = qs('[data-lym-plans]', root);
+    var giftsBox = qs('[data-lym-gifts]', root);
+    var atcButtons = qsa('[data-lym-atc]', root);
+    qsa('[data-lym-sticky] [data-lym-atc]').forEach(function (btn) {
+      if (atcButtons.indexOf(btn) === -1) atcButtons.push(btn);
+    });
+    var finePrint = qs('[data-lym-fine]', root);
+    var subscribeOnly = qsa('[data-lym-subscribe-only]', root);
+
+    if (!hasPlans) {
+      if (planRoot) planRoot.hidden = true;
+      if (giftsBox) giftsBox.hidden = true;
+      subscribeOnly.forEach(function (el) {
+        el.hidden = true;
+      });
+    }
+
+    function variantByOption(option1) {
+      return (
+        variants.find(function (v) {
+          return v.option1 === option1 && v.available !== false;
+        }) ||
+        variants.find(function (v) {
+          return v.option1 === option1;
+        })
+      );
+    }
+
+    function planPriceForVariant(variant) {
+      var price = variant.price;
+      if (!hasPlans || !sellingPlanGroups[0] || !sellingPlanGroups[0].selling_plans[0]) {
+        return price;
+      }
+      var plans = sellingPlanGroups[0].selling_plans;
+      var card = qs('.lym-offer.is-selected', root);
+      var idx = card ? parseInt(card.getAttribute('data-index') || '0', 10) : 0;
+      var plan = plans[Math.min(idx, plans.length - 1)] || plans[0];
+      var adj = plan.price_adjustments && plan.price_adjustments[0];
+      if (adj && adj.value_type === 'percentage') {
+        return Math.round(variant.price * (1 - adj.value / 100));
+      }
+      if (adj && adj.value_type === 'fixed_amount') {
+        return Math.max(0, variant.price - adj.value);
+      }
+      if (adj && adj.value_type === 'price') {
+        return adj.value;
+      }
+      return price;
+    }
+
+    function sync() {
+      var selectedCard = qs('.lym-offer.is-selected', root);
+      var optionName = selectedCard ? selectedCard.getAttribute('data-option') : null;
+      var variant = optionName ? variantByOption(optionName) : variants[0];
+      if (!variant) return;
+      selectedVariantId = variant.id;
+
+      if (hasPlans && planMode === 'subscribe') {
+        var group = sellingPlanGroups[0];
+        var plans = (group && group.selling_plans) || [];
+        var idx = selectedCard ? parseInt(selectedCard.getAttribute('data-index') || '0', 10) : 0;
+        var plan = plans[Math.min(idx, plans.length - 1)] || plans[0];
+        selectedSellingPlanId = plan ? plan.id : null;
+        if (giftsBox) giftsBox.classList.remove('is-locked');
+      } else {
+        selectedSellingPlanId = null;
+        if (giftsBox) giftsBox.classList.add('is-locked');
+      }
+
+      qsa('[data-lym-plan-price]', root).forEach(function (el) {
+        var mode = el.getAttribute('data-lym-plan-price');
+        if (mode === 'onetime') el.textContent = money(variant.price);
+        if (mode === 'subscribe') el.textContent = money(planPriceForVariant(variant));
+      });
+
+      if (finePrint) {
+        if (planMode === 'subscribe' && selectedSellingPlanId) {
+          finePrint.textContent = finePrint.getAttribute('data-subscribe-copy') || 'Subscription · cancel anytime';
+        } else if (planMode === 'subscribe' && !selectedSellingPlanId) {
+          finePrint.textContent =
+            finePrint.getAttribute('data-subscribe-fallback') ||
+            'Subscribe coming soon — adding as one-time for now';
+        } else {
+          var refundUrl = finePrint.getAttribute('data-refund-url') || '/policies/refund-policy';
+          var onetime = finePrint.getAttribute('data-onetime-copy') || 'One-time order, no subscription';
+          var refund = finePrint.getAttribute('data-refund-label') || 'Refund Terms';
+          finePrint.innerHTML =
+            onetime + ' · <a href="' + refundUrl + '">' + refund + '</a>';
+        }
+      }
+
+      var stickyPrice = qs('[data-lym-sticky-price]');
+      if (stickyPrice) {
+        stickyPrice.textContent =
+          planMode === 'subscribe' ? money(planPriceForVariant(variant)) : money(variant.price);
+      }
+      var stickyTitle = qs('[data-lym-sticky-title]');
+      if (stickyTitle) stickyTitle.textContent = product.title;
+    }
+
+    if (offerRoot) {
+      qsa('.lym-offer', offerRoot).forEach(function (card) {
+        card.addEventListener('click', function () {
+          qsa('.lym-offer', offerRoot).forEach(function (c) {
+            c.classList.remove('is-selected');
+          });
+          card.classList.add('is-selected');
+          sync();
+        });
+      });
+    }
+
+    if (planRoot && hasPlans) {
+      qsa('.lym-plan', planRoot).forEach(function (card) {
+        card.addEventListener('click', function () {
+          qsa('.lym-plan', planRoot).forEach(function (c) {
+            c.classList.remove('is-selected');
+          });
+          card.classList.add('is-selected');
+          planMode = card.getAttribute('data-plan') || 'onetime';
+          sync();
+        });
+      });
+    }
+
+    atcButtons.forEach(function (atcBtn) {
+      atcBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!selectedVariantId) sync();
+        if (!selectedVariantId) return;
+        atcBtn.disabled = true;
+        var payload = { items: [{ id: selectedVariantId, quantity: 1 }] };
+        if (selectedSellingPlanId) {
+          payload.items[0].selling_plan = selectedSellingPlanId;
+        }
+        addToCart(payload)
+          .then(function () {
+            document.dispatchEvent(new CustomEvent('lym:cart:added'));
+            // Prefer host theme cart drawer if present; otherwise go to cart.
+            if (window.theme && typeof window.theme.openCart === 'function') {
+              window.theme.openCart();
+            } else {
+              window.location.href = '/cart';
+            }
+          })
+          .catch(function (err) {
+            alert((err && err.description) || 'Could not add to cart');
+          })
+          .finally(function () {
+            atcBtn.disabled = false;
+          });
+      });
+    });
+
+    var defaultCard =
+      qs('.lym-offer[data-default="true"]', root) || qs('.lym-offer', root);
+    if (defaultCard) {
+      qsa('.lym-offer', root).forEach(function (c) {
+        c.classList.remove('is-selected');
+      });
+      defaultCard.classList.add('is-selected');
+    }
+    sync();
+  }
+
+  function initFaq(root) {
+    qsa('[data-lym-faq-item]', root).forEach(function (item) {
+      var btn = qs('[data-lym-faq-toggle]', item);
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var wasOpen = item.classList.contains('is-open');
+        qsa('[data-lym-faq-item]', root).forEach(function (i) {
+          i.classList.remove('is-open');
+          var a = qs('[data-lym-faq-answer]', i);
+          if (a) a.hidden = true;
+        });
+        if (!wasOpen) {
+          item.classList.add('is-open');
+          var ans = qs('[data-lym-faq-answer]', item);
+          if (ans) ans.hidden = false;
+        }
+      });
+    });
+  }
+
+  function initReviews(root) {
+    var btn = qs('[data-lym-reviews-more]', root);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      qsa('[data-lym-review-extra]', root).forEach(function (el) {
+        el.hidden = false;
+      });
+      btn.hidden = true;
+    });
+  }
+
+  function initFlips(root) {
+    qsa('[data-lym-flip]', root).forEach(function (card) {
+      card.addEventListener('click', function () {
+        card.classList.toggle('is-flipped');
+      });
+    });
+  }
+
+  function initSticky() {
+    var sticky = qs('[data-lym-sticky]');
+    var buyBox = qs('[data-lym-buy]');
+    if (!sticky || !buyBox || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          sticky.classList.toggle(
+            'is-visible',
+            !entry.isIntersecting && window.scrollY > 400
+          );
+        });
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(buyBox);
+  }
+
+  function boot(scope) {
+    var root = scope || document;
+    qsa('[data-lym-buy]', root).forEach(function (box) {
+      initGallery(box);
+      initBuyBox(box);
+    });
+    qsa('[data-lym-faq]', root).forEach(initFaq);
+    qsa('[data-lym-reviews]', root).forEach(initReviews);
+    qsa('[data-lym-flip]', root).forEach(function () {});
+    initFlips(root);
+    initSticky();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      boot();
+    });
+  } else {
+    boot();
+  }
+
+  document.addEventListener('shopify:section:load', function (e) {
+    boot(e.target);
+  });
+
+  window.LymphoriaProduct = { boot: boot, addToCart: addToCart };
+})();
+
+</script>
+</body>
+</html>

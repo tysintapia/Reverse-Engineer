@@ -1,0 +1,12 @@
+{% doc %}
+  Renders a simple star string for review cards.
+  @param {number} [rating] - Integer 1–5
+  @example
+  {% render 'lymphoria-stars', rating: 5 %}
+{% enddoc %}
+{%- assign rating = rating | default: 5 | plus: 0 -%}
+{%- if rating < 1 -%}{%- assign rating = 1 -%}{%- endif -%}
+{%- if rating > 5 -%}{%- assign rating = 5 -%}{%- endif -%}
+{%- for i in (1..5) -%}
+  {%- if i <= rating -%}★{%- else -%}☆{%- endif -%}
+{%- endfor -%}

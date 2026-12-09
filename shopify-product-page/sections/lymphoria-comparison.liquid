@@ -1,0 +1,72 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-section lym-section--cream">
+    <div class="lym-width">
+      <h2 class="lym-section__title lym-display">{{ section.settings.title }}</h2>
+      <p class="lym-section__sub">{{ section.settings.subtitle }}</p>
+      <div class="lym-comparison">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>{{ section.settings.col_a }}</th>
+              <th>{{ section.settings.col_b }}</th>
+              <th>{{ section.settings.col_c }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for block in section.blocks %}
+              <tr {{ block.shopify_attributes }}>
+                <td><strong>{{ block.settings.row }}</strong></td>
+                <td>{{ block.settings.a }}</td>
+                <td>{{ block.settings.b }}</td>
+                <td>{{ block.settings.c }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria comparison",
+  "tag": "section",
+  "class": "lym-section-comparison",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Why Not Just Any Fiber or Laxative?" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "A quick look at how Ayurvia fits a daily routine." },
+    { "type": "text", "id": "col_a", "label": "Column A", "default": "Typical fiber" },
+    { "type": "text", "id": "col_b", "label": "Column B", "default": "Harsh stimulant" },
+    { "type": "text", "id": "col_c", "label": "Column C", "default": "Ayurvia Sweep" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "row", "label": "Label", "default": "Supports regularity*" },
+        { "type": "text", "id": "a", "label": "A", "default": "Sometimes" },
+        { "type": "text", "id": "b", "label": "B", "default": "Short-term" },
+        { "type": "text", "id": "c", "label": "C", "default": "Yes — daily ritual*" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lymphoria comparison",
+      "blocks": [
+        { "type": "row", "settings": { "row": "Supports regularity*", "a": "Sometimes", "b": "Short-term", "c": "Yes — daily ritual*" } },
+        { "type": "row", "settings": { "row": "Three-fruit balance", "a": "No", "b": "No", "c": "Haritaki · Bibhitaki · Amla" } },
+        { "type": "row", "settings": { "row": "Built for travel / shifts", "a": "No", "b": "No", "c": "Yes" } },
+        { "type": "row", "settings": { "row": "Capsule (no bitter taste)", "a": "Varies", "b": "Varies", "c": "Yes" } },
+        { "type": "row", "settings": { "row": "Subscription is optional", "a": "Varies", "b": "Varies", "c": "Clear opt-in" } },
+        { "type": "row", "settings": { "row": "Money-back window", "a": "Varies", "b": "Varies", "c": "30 days" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

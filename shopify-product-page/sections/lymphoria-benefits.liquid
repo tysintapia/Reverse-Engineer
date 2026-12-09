@@ -1,0 +1,67 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-why">
+    <div class="lym-width">
+      {% if section.settings.eyebrow != blank %}
+        <p class="lym-why__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.statement != blank %}
+        <p class="lym-why__statement lym-display">{{ section.settings.statement }}</p>
+      {% endif %}
+      <div class="lym-why__grid">
+        <div class="lym-why__cards">
+          {% for block in section.blocks %}
+            <div class="lym-why-card" {{ block.shopify_attributes }}>
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.body }}</p>
+            </div>
+          {% endfor %}
+        </div>
+        <div>
+          {% if section.settings.image != blank %}
+            {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', style: 'border-radius:12px;width:100%;height:auto;' }}
+          {% elsif product.featured_image %}
+            {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', style: 'border-radius:12px;width:100%;height:auto;', alt: product.title }}
+          {% else %}
+            <div class="lym-placeholder" style="aspect-ratio:4/5;border-radius:12px;">Product visual</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria benefits",
+  "tag": "section",
+  "class": "lym-section-benefits",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "WHY AYURVIA" },
+    { "type": "textarea", "id": "statement", "label": "Statement", "default": "Long before wellness had trends, Ayurvedic practitioners trusted three fruits that work with the body’s own rhythm. We bottled that wisdom and called it Ayurvia — a path back to a sweep that moves.*" },
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Benefit card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Made with Care" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "Haritaki, bibhitaki, and amla — sourced with care, tested for purity, encapsulated in a GMP-certified facility." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lymphoria benefits",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Made with Care", "body": "Haritaki, bibhitaki, and amla — sourced with care, tested for purity, encapsulated in a GMP-certified facility." } },
+        { "type": "card", "settings": { "title": "Nothing to Work Around", "body": "Plant-based capsules. No sugar, no alcohol, nothing you’ll need to think twice about." } },
+        { "type": "card", "settings": { "title": "30-Day Money-Back Promise", "body": "If Ayurvia isn’t right for you, contact us within 30 days of delivery and we’ll refund you in full." } },
+        { "type": "card", "settings": { "title": "Easy to Stick With", "body": "Two capsules with water. Morning or evening. Built for the day you already have." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

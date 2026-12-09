@@ -1,0 +1,64 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-section lym-section--cream">
+    <div class="lym-width lym-crafted">
+      <div>
+        <h2 class="lym-display lym-section__title--accent" style="font-size:2rem;text-align:left">{{ section.settings.title }}</h2>
+        <p style="margin-top:.75rem;max-width:28rem;font-size:14.5px;line-height:1.55">{{ section.settings.body }}</p>
+        <ul class="lym-crafted__checks">
+          {% for block in section.blocks %}
+            <li {{ block.shopify_attributes }}><span class="lym-crafted__check" aria-hidden="true">✓</span>{{ block.settings.text }}</li>
+          {% endfor %}
+        </ul>
+        {% if section.settings.note != blank %}
+          <p style="margin-top:1rem;font-size:11px;color:var(--lym-muted)">{{ section.settings.note }}</p>
+        {% endif %}
+      </div>
+      <div class="lym-crafted__media">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', style: 'border-radius:8px;width:100%;height:100%;object-fit:cover;' }}
+        {% else %}
+          <p class="lym-display" style="font-size:1.5rem">{{ section.settings.placeholder_title }}</p>
+          <p style="margin-top:.75rem;max-width:20rem;font-size:14px;opacity:.85">{{ section.settings.placeholder_body }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria crafted",
+  "tag": "section",
+  "class": "lym-section-crafted",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Crafted With Purpose." },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "We obsess over the details — from how the fruits are sourced to how every batch is tested — so taking it becomes something you actually keep up with." },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "*Orders shipped within the US are made in the USA with globally sourced ingredients, in GMP-certified facilities." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "placeholder_title", "label": "Placeholder title", "default": "Daily ritual" },
+    { "type": "textarea", "id": "placeholder_body", "label": "Placeholder body", "default": "Placeholder lifestyle visual — swap for photography later." }
+  ],
+  "blocks": [
+    {
+      "type": "check",
+      "name": "Check",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Plant-Based Capsules" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lymphoria crafted",
+      "blocks": [
+        { "type": "check", "settings": { "text": "Plant-Based Capsules" } },
+        { "type": "check", "settings": { "text": "Made in the USA*" } },
+        { "type": "check", "settings": { "text": "Heavy-Metal Tested" } },
+        { "type": "check", "settings": { "text": "Third-Party Tested" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

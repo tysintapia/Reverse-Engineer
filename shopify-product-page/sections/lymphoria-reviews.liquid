@@ -1,0 +1,72 @@
+{{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
+
+<div class="lym-pdp">
+  <section class="lym-section lym-section--forest" data-lym-reviews>
+    <div class="lym-width">
+      <h2 class="lym-section__title lym-display" style="color:#fff">{{ section.settings.title }}</h2>
+      {% if section.settings.note != blank %}
+        <p class="lym-section__sub" style="opacity:.7">{{ section.settings.note }}</p>
+      {% endif %}
+      <div class="lym-reviews-grid">
+        {% for block in section.blocks %}
+          <article class="lym-review"{% if forloop.index > section.settings.visible_count %} data-lym-review-extra hidden{% endif %} {{ block.shopify_attributes }}>
+            <div class="lym-review__stars" aria-label="{{ block.settings.stars }} out of 5">
+              {% render 'lymphoria-stars', rating: block.settings.stars %}
+            </div>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.body }}</p>
+            <div class="lym-review__tag">-{{ block.settings.name }} {% if block.settings.verified %}· {{ section.settings.verified_label }}{% endif %}</div>
+          </article>
+        {% endfor %}
+      </div>
+      {% if section.blocks.size > section.settings.visible_count %}
+        <div class="lym-reviews__more">
+          <button type="button" data-lym-reviews-more>{{ section.settings.show_more_label }}</button>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Lymphoria reviews",
+  "tag": "section",
+  "class": "lym-section-reviews",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "From Their Routine to Yours" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Merchant-editable reviews — replace with UGC or a reviews app before launch." },
+    { "type": "range", "id": "visible_count", "min": 3, "max": 12, "step": 1, "label": "Visible before Show more", "default": 6 },
+    { "type": "text", "id": "show_more_label", "label": "Show more label", "default": "Show more" },
+    { "type": "text", "id": "verified_label", "label": "Verified label", "default": "Verified Customer" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "min": 1, "max": 5, "step": 1, "label": "Stars", "default": 5 },
+        { "type": "text", "id": "title", "label": "Title", "default": "Simple habit" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "No taste battle, just capsules. I take them after dinner on shift weeks." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Jordan K." },
+        { "type": "checkbox", "id": "verified", "label": "Show verified tag", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lymphoria reviews",
+      "blocks": [
+        { "type": "review", "settings": { "stars": 5, "title": "Travel used to wreck me", "body": "After a long flight I usually feel stuck for days. Two capsules with breakfast and I’m back to my normal rhythm sooner.", "name": "A. M." } },
+        { "type": "review", "settings": { "stars": 5, "title": "Simple habit", "body": "No taste battle, just capsules. I take them after dinner on shift weeks and it keeps things more regular.", "name": "Jordan K." } },
+        { "type": "review", "settings": { "stars": 4, "title": "Less heavy after meals", "body": "The bloated, heavy feeling after eating out is quieter. Still early, but I’m sticking with it.", "name": "Priya S." } },
+        { "type": "review", "settings": { "stars": 5, "title": "Finally a gut story that made sense", "body": "The stalled-sweep framing clicked. Three fruits, clear jobs.", "name": "Chris L." } },
+        { "type": "review", "settings": { "stars": 4, "title": "Week three update", "body": "Week three and mornings feel more predictable.", "name": "Sam R." } },
+        { "type": "review", "settings": { "stars": 5, "title": "Will repurchase", "body": "Solid quality feel, clear label, and the subscribe option is an opt-in I control.", "name": "Elena V." } },
+        { "type": "review", "settings": { "stars": 5, "title": "Shift work friendly", "body": "Nights throw my gut off. Keeping the sweep capsules by my keys helps.", "name": "Marcus T." } },
+        { "type": "review", "settings": { "stars": 4, "title": "Gentle enough for daily", "body": "At the labeled dose it’s been comfortable for daily use so far.", "name": "Nina P." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
