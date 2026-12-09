@@ -3,9 +3,8 @@
     "main": {
       "type": "lymphoria-product-main",
       "settings": {
-        "title": "Ayurvia® Sweep Capsules*",
-        "subtitle": "The daily three-fruit ritual that supports your gut’s natural sweep.*",
-        "rating_text": "4.9 (128 reviews)",
+        "title": "Ayurvia\u00ae Sweep Capsules*",
+        "subtitle": "The daily three-fruit ritual that supports your gut\u2019s natural sweep.*",
         "bundle_filter": true,
         "badge_two": "Most Popular",
         "badge_three": "Free Shipping",
@@ -14,23 +13,105 @@
         "atc_label": "Add to Cart",
         "guarantee_line": "30-Day Money Back Guarantee",
         "show_sticky_atc": true,
-        "show_gallery_rail": true
+        "show_gallery_rail": true,
+        "rating_value": "4.9",
+        "rating_adjective": "Excellent",
+        "rating_count": "128+ Reviews",
+        "show_announcement": true,
+        "announcement_text": "Limited offer \u2014 shop the ritual",
+        "countdown_hours": 2,
+        "show_save_overlay": true,
+        "show_sold_bar": true,
+        "sold_percent": 93,
+        "secondary_btn_label": "See Nutrition Info",
+        "font_display": "castoro_n4",
+        "font_body": "assistant_n4",
+        "font_ui": "assistant_n4"
       },
       "blocks": {
-        "rail_1": { "type": "rail_label", "settings": { "label": "Daily\nSweep*" } },
-        "rail_2": { "type": "rail_label", "settings": { "label": "Three\nFruits" } },
-        "rail_3": { "type": "rail_label", "settings": { "label": "Easy\nCapsules" } },
-        "gift_1": { "type": "gift", "settings": { "title": "Sweep Habit Tracker" } },
-        "gift_2": { "type": "gift", "settings": { "title": "Morning Sweep Guide" } },
-        "gift_3": { "type": "gift", "settings": { "title": "Free Shipping" } },
-        "trust_1": { "type": "trust", "settings": { "text": "Plant-based formula" } },
-        "trust_2": { "type": "trust", "settings": { "text": "Made in the USA*" } },
-        "trust_3": { "type": "trust", "settings": { "text": "Third-party tested" } }
+        "rail_1": {
+          "type": "rail_label",
+          "settings": {
+            "label": "Daily\nSweep*"
+          }
+        },
+        "rail_2": {
+          "type": "rail_label",
+          "settings": {
+            "label": "Three\nFruits"
+          }
+        },
+        "rail_3": {
+          "type": "rail_label",
+          "settings": {
+            "label": "Easy\nCapsules"
+          }
+        },
+        "gift_1": {
+          "type": "gift",
+          "settings": {
+            "title": "Sweep Habit Tracker"
+          }
+        },
+        "gift_2": {
+          "type": "gift",
+          "settings": {
+            "title": "Morning Sweep Guide"
+          }
+        },
+        "gift_3": {
+          "type": "gift",
+          "settings": {
+            "title": "Free Shipping"
+          }
+        },
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "text": "Plant-based formula"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "text": "Made in the USA*"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "text": "Third-party tested"
+          }
+        },
+        "ib1": {
+          "type": "icon_benefit",
+          "settings": {
+            "title": "Digestive flow support",
+            "subline": "Helps support your body\u2019s natural digestive rhythm.*"
+          }
+        },
+        "ib2": {
+          "type": "icon_benefit",
+          "settings": {
+            "title": "Everyday comfort",
+            "subline": "Built for travel days, late shifts, and stalled routines.*"
+          }
+        },
+        "ib3": {
+          "type": "icon_benefit",
+          "settings": {
+            "title": "Easy capsules",
+            "subline": "Two capsules with water \u2014 no bitter drops to work around."
+          }
+        }
       },
       "block_order": [
         "rail_1",
         "rail_2",
         "rail_3",
+        "ib1",
+        "ib2",
+        "ib3",
         "gift_1",
         "gift_2",
         "gift_3",
@@ -47,21 +128,21 @@
           "type": "card",
           "settings": {
             "title": "Made with Care",
-            "body": "Haritaki, bibhitaki, and amla — sourced with care, tested for purity, encapsulated in a GMP-certified facility."
+            "body": "Haritaki, bibhitaki, and amla \u2014 sourced with care, tested for purity, encapsulated in a GMP-certified facility."
           }
         },
         "c2": {
           "type": "card",
           "settings": {
             "title": "Nothing to Work Around",
-            "body": "Plant-based capsules. No sugar, no alcohol, nothing you’ll need to think twice about."
+            "body": "Plant-based capsules. No sugar, no alcohol, nothing you\u2019ll need to think twice about."
           }
         },
         "c3": {
           "type": "card",
           "settings": {
             "title": "30-Day Money-Back Promise",
-            "body": "If Ayurvia isn’t right for you, contact us within 30 days of delivery and we’ll refund you in full."
+            "body": "If Ayurvia isn\u2019t right for you, contact us within 30 days of delivery and we\u2019ll refund you in full."
           }
         },
         "c4": {
@@ -72,7 +153,12 @@
           }
         }
       },
-      "block_order": ["c1", "c2", "c3", "c4"]
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
     },
     "ingredients": {
       "type": "lymphoria-ingredients",
@@ -83,7 +169,7 @@
           "settings": {
             "role": "Start",
             "name": "Haritaki Fruit",
-            "body": "Called the king of medicines in Tibetan and Ayurvedic tradition — haritaki starts the sweep.*"
+            "body": "Called the king of medicines in Tibetan and Ayurvedic tradition \u2014 haritaki starts the sweep.*"
           }
         },
         "i2": {
@@ -91,7 +177,7 @@
           "settings": {
             "role": "Steady",
             "name": "Bibhitaki Fruit",
-            "body": "The astringent middle fruit — traditionally used to keep the sweep steady.*"
+            "body": "The astringent middle fruit \u2014 traditionally used to keep the sweep steady.*"
           }
         },
         "i3": {
@@ -99,11 +185,15 @@
           "settings": {
             "role": "Settle",
             "name": "Amla Fruit",
-            "body": "The cooling, vitamin C–rich fruit that settles and balances the other two.*"
+            "body": "The cooling, vitamin C\u2013rich fruit that settles and balances the other two.*"
           }
         }
       },
-      "block_order": ["i1", "i2", "i3"]
+      "block_order": [
+        "i1",
+        "i2",
+        "i3"
+      ]
     },
     "mechanism": {
       "type": "lymphoria-mechanism",
@@ -114,7 +204,7 @@
           "settings": {
             "title": "Start",
             "fruit": "Haritaki",
-            "body": "Starts the sweep — the lead fruit for getting things moving again.*"
+            "body": "Starts the sweep \u2014 the lead fruit for getting things moving again.*"
           }
         },
         "s2": {
@@ -122,7 +212,7 @@
           "settings": {
             "title": "Steady",
             "fruit": "Bibhitaki",
-            "body": "Keeps the sweep steady — the astringent middle fruit of the classical trio.*"
+            "body": "Keeps the sweep steady \u2014 the astringent middle fruit of the classical trio.*"
           }
         },
         "s3": {
@@ -130,14 +220,14 @@
           "settings": {
             "title": "Settle",
             "fruit": "Amla",
-            "body": "Settles and balances — cooling support so the routine stays comfortable.*"
+            "body": "Settles and balances \u2014 cooling support so the routine stays comfortable.*"
           }
         },
         "b1": {
           "type": "benefit",
           "settings": {
             "title": "No Bitter Drops",
-            "body": "Capsules instead of a taste you have to work around — haritaki is honest about being bitter, so we put it in a capsule."
+            "body": "Capsules instead of a taste you have to work around \u2014 haritaki is honest about being bitter, so we put it in a capsule."
           }
         },
         "b2": {
@@ -151,18 +241,26 @@
           "type": "benefit",
           "settings": {
             "title": "Made for Real Life",
-            "body": "Built for travel days, late shifts, and the weeks when your schedule breaks your gut’s rhythm."
+            "body": "Built for travel days, late shifts, and the weeks when your schedule breaks your gut\u2019s rhythm."
           }
         },
         "b4": {
           "type": "benefit",
           "settings": {
             "title": "Care in Every Detail",
-            "body": "From how our fruits are sourced to how every batch is tested, we sweat the small stuff so you don’t have to."
+            "body": "From how our fruits are sourced to how every batch is tested, we sweat the small stuff so you don\u2019t have to."
           }
         }
       },
-      "block_order": ["s1", "s2", "s3", "b1", "b2", "b3", "b4"]
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
     },
     "how_to_use": {
       "type": "lymphoria-how-to-use",
@@ -193,7 +291,11 @@
           }
         }
       },
-      "block_order": ["h1", "h2", "h3"]
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ]
     },
     "comparison": {
       "type": "lymphoria-comparison",
@@ -205,7 +307,7 @@
             "row": "Supports regularity*",
             "a": "Sometimes",
             "b": "Short-term",
-            "c": "Yes — daily ritual*"
+            "c": "Yes \u2014 daily ritual*"
           }
         },
         "r2": {
@@ -214,7 +316,7 @@
             "row": "Three-fruit balance",
             "a": "No",
             "b": "No",
-            "c": "Haritaki · Bibhitaki · Amla"
+            "c": "Haritaki \u00b7 Bibhitaki \u00b7 Amla"
           }
         },
         "r3": {
@@ -254,18 +356,50 @@
           }
         }
       },
-      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"]
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ]
     },
     "crafted": {
       "type": "lymphoria-crafted",
       "settings": {},
       "blocks": {
-        "k1": { "type": "check", "settings": { "text": "Plant-Based Capsules" } },
-        "k2": { "type": "check", "settings": { "text": "Made in the USA*" } },
-        "k3": { "type": "check", "settings": { "text": "Heavy-Metal Tested" } },
-        "k4": { "type": "check", "settings": { "text": "Third-Party Tested" } }
+        "k1": {
+          "type": "check",
+          "settings": {
+            "text": "Plant-Based Capsules"
+          }
+        },
+        "k2": {
+          "type": "check",
+          "settings": {
+            "text": "Made in the USA*"
+          }
+        },
+        "k3": {
+          "type": "check",
+          "settings": {
+            "text": "Heavy-Metal Tested"
+          }
+        },
+        "k4": {
+          "type": "check",
+          "settings": {
+            "text": "Third-Party Tested"
+          }
+        }
       },
-      "block_order": ["k1", "k2", "k3", "k4"]
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ]
     },
     "reviews": {
       "type": "lymphoria-reviews",
@@ -278,7 +412,7 @@
           "settings": {
             "stars": 5,
             "title": "Travel used to wreck me",
-            "body": "After a long flight I usually feel stuck for days. Two capsules with breakfast and I’m back to my normal rhythm sooner.",
+            "body": "After a long flight I usually feel stuck for days. Two capsules with breakfast and I\u2019m back to my normal rhythm sooner.",
             "name": "A. M."
           }
         },
@@ -296,7 +430,7 @@
           "settings": {
             "stars": 4,
             "title": "Less heavy after meals",
-            "body": "The bloated, heavy feeling after eating out is quieter. Still early, but I’m sticking with it.",
+            "body": "The bloated, heavy feeling after eating out is quieter. Still early, but I\u2019m sticking with it.",
             "name": "Priya S."
           }
         },
@@ -341,12 +475,21 @@
           "settings": {
             "stars": 4,
             "title": "Gentle enough for daily",
-            "body": "At the labeled dose it’s been comfortable for daily use so far.",
+            "body": "At the labeled dose it\u2019s been comfortable for daily use so far.",
             "name": "Nina P."
           }
         }
       },
-      "block_order": ["rv1", "rv2", "rv3", "rv4", "rv5", "rv6", "rv7", "rv8"]
+      "block_order": [
+        "rv1",
+        "rv2",
+        "rv3",
+        "rv4",
+        "rv5",
+        "rv6",
+        "rv7",
+        "rv8"
+      ]
     },
     "guarantee": {
       "type": "lymphoria-guarantee",
@@ -360,7 +503,7 @@
           "type": "faq",
           "settings": {
             "question": "What is Ayurvia?",
-            "answer": "Ayurvia Sweep Capsules are a plant-based daily supplement with a haritaki-led blend of three traditional fruits — haritaki, bibhitaki, and amla.*"
+            "answer": "Ayurvia Sweep Capsules are a plant-based daily supplement with a haritaki-led blend of three traditional fruits \u2014 haritaki, bibhitaki, and amla.*"
           }
         },
         "f2": {
@@ -388,7 +531,7 @@
           "type": "faq",
           "settings": {
             "question": "Is Ayurvia easy to use?",
-            "answer": "Yes. Two capsules — no droppers, no bitter liquid."
+            "answer": "Yes. Two capsules \u2014 no droppers, no bitter liquid."
           }
         },
         "f6": {
@@ -413,7 +556,16 @@
           }
         }
       },
-      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8"]
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8"
+      ]
     }
   },
   "order": [

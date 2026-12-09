@@ -101,7 +101,10 @@
         return price;
       }
       var plans = sellingPlanGroups[0].selling_plans;
-      var card = qs('.lym-offer.is-selected', root);
+      var card = qs(
+        '.lym-offer.is-selected, .ninja-offer__card.is-selected, .ninja-offer__card.is-active',
+        root
+      );
       var idx = card ? parseInt(card.getAttribute('data-index') || '0', 10) : 0;
       var plan = plans[Math.min(idx, plans.length - 1)] || plans[0];
       var adj = plan.price_adjustments && plan.price_adjustments[0];
@@ -118,7 +121,8 @@
     }
 
     function sync() {
-      var selectedCard = qs('.lym-offer.is-selected', root);
+      var selectedCard =
+        qs('.lym-offer.is-selected, .ninja-offer__card.is-selected, .ninja-offer__card.is-active', root);
       var optionName = selectedCard ? selectedCard.getAttribute('data-option') : null;
       var variant = optionName ? variantByOption(optionName) : variants[0];
       if (!variant) return;
@@ -167,14 +171,29 @@
       if (stickyTitle) stickyTitle.textContent = product.title;
     }
 
-    if (offerRoot) {
-      qsa('.lym-offer', offerRoot).forEach(function (card) {
-        card.addEventListener('click', function () {
-          qsa('.lym-offer', offerRoot).forEach(function (c) {
-            c.classList.remove('is-selected');
+    function offerCards() {
+      return qsa('.lym-offer, .ninja-offer__card', offerRoot || root);
+    }
+
+    if (offerRoot || root) {
+      offerCards().forEach(function (card) {
+        function selectCard() {
+          offerCards().forEach(function (c) {
+            c.classList.remove('is-selected', 'is-active');
+            c.setAttribute('aria-checked', 'false');
           });
-          card.classList.add('is-selected');
+          card.classList.add('is-selected', 'is-active');
+          card.setAttribute('aria-checked', 'true');
+          var wrap = qs('#ninja-offer-ninja_offer_main', root);
+          if (wrap) wrap.setAttribute('data-selected', card.getAttribute('data-index') || '');
           sync();
+        }
+        card.addEventListener('click', selectCard);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCard();
+          }
         });
       });
     }
@@ -222,12 +241,15 @@
     });
 
     var defaultCard =
-      qs('.lym-offer[data-default="true"]', root) || qs('.lym-offer', root);
+      qs('.lym-offer[data-default="true"], .ninja-offer__card[data-default="true"]', root) ||
+      qs('.lym-offer, .ninja-offer__card', root);
     if (defaultCard) {
-      qsa('.lym-offer', root).forEach(function (c) {
-        c.classList.remove('is-selected');
+      offerCards().forEach(function (c) {
+        c.classList.remove('is-selected', 'is-active');
+        c.setAttribute('aria-checked', 'false');
       });
-      defaultCard.classList.add('is-selected');
+      defaultCard.classList.add('is-selected', 'is-active');
+      defaultCard.setAttribute('aria-checked', 'true');
     }
     sync();
   }
@@ -289,15 +311,43 @@
     io.observe(buyBox);
   }
 
+  function initCountdown(root) {
+    var bar = qs('[data-lym-announce]', root);
+    if (!bar) return;
+    var hours = parseFloat(bar.getAttribute('data-lym-countdown-hours') || '0');
+    if (!hours || hours <= 0) return;
+    var end = Date.now() + hours * 3600 * 1000;
+    var hEl = qs('[data-lym-cd="h"]', bar);
+    var mEl = qs('[data-lym-cd="m"]', bar);
+    var sEl = qs('[data-lym-cd="s"]', bar);
+    if (!hEl || !mEl || !sEl) return;
+    function tick() {
+      var left = Math.max(0, end - Date.now());
+      var total = Math.floor(left / 1000);
+      var h = Math.floor(total / 3600);
+      var m = Math.floor((total % 3600) / 60);
+      var s = total % 60;
+      hEl.textContent = String(h).padStart(2, '0');
+      mEl.textContent = String(m).padStart(2, '0');
+      sEl.textContent = String(s).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
   function boot(scope) {
     var root = scope || document;
+    qsa('[data-lym-root]', root).forEach(function (box) {
+      initCountdown(box);
+    });
+    // Also allow announce outside buy when scoped to document
+    if (!scope) initCountdown(document);
     qsa('[data-lym-buy]', root).forEach(function (box) {
       initGallery(box);
       initBuyBox(box);
     });
     qsa('[data-lym-faq]', root).forEach(initFaq);
     qsa('[data-lym-reviews]', root).forEach(initReviews);
-    qsa('[data-lym-flip]', root).forEach(function () {});
     initFlips(root);
     initSticky();
   }

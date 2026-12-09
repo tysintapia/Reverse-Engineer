@@ -89,3 +89,8 @@ Side-by-side captures (Lymphoria live PDP vs static `preview/`):
 | Desktop 1440 | `artifacts/compare-desktop-1440.png` (also `/opt/cursor/artifacts/`) |
 | Mobile 390 | `artifacts/compare-mobile-390.png` |
 | Sources | `lymphoria-pdp-*.png`, `ayurvia-preview-*.png` |
+
+
+## Fidelity
+
+See [FIDELITY_REPORT.md](FIDELITY_REPORT.md) for DOM/CSS capture method, font licenses, third-party apps, and pixelmatch percentages.

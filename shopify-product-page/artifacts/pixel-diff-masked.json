@@ -1,0 +1,14 @@
+{
+  "mobile_buy_masked": {
+    "w": 390,
+    "h": 1117,
+    "mismatched": 64131,
+    "pct": 14.72
+  },
+  "desktop_buy_masked": {
+    "w": 1440,
+    "h": 1085,
+    "mismatched": 121978,
+    "pct": 7.81
+  }
+}

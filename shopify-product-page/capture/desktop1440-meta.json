@@ -1,0 +1,389 @@
+{
+  "title": "Lymphoria Drainage Drops: Herbal Support for your Lymphatic Health.",
+  "fonts": [
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-Light.woff\") format(\"woff\")",
+      "weight": "300",
+      "style": "normal"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-LightIta.woff\") format(\"woff\")",
+      "weight": "300",
+      "style": "italic"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-Regular.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "normal"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-RegIta.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "italic"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-Medium.woff\") format(\"woff\")",
+      "weight": "500",
+      "style": "normal"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-MedIta.woff\") format(\"woff\")",
+      "weight": "500",
+      "style": "italic"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-Bold.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "normal"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-BoldIta.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "italic"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-light.woff\") format(\"woff\")",
+      "weight": "300",
+      "style": "normal"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-light-italic.woff\") format(\"woff\")",
+      "weight": "300",
+      "style": "italic"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-regular.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "normal"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-italic.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "italic"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-medium.woff\") format(\"woff\")",
+      "weight": "500",
+      "style": "normal"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-medium-italic.woff\") format(\"woff\")",
+      "weight": "500",
+      "style": "italic"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-bold.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "normal"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-bold-italic.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "italic"
+    },
+    {
+      "family": "Clash Grotesk",
+      "src": "url(\"https://cdn.shopify.com/s/files/1/0688/5782/3371/files/ClashGrotesk-Medium_12891c96-5d08-42a7-b5a4-e927d9a48100.woff?v=1781510007\") format(\"woff\")",
+      "weight": "500",
+      "style": "normal"
+    }
+  ],
+  "computedFonts": [
+    {
+      "tag": "BODY",
+      "className": "pdp_body mac-os",
+      "fontFamily": "\"ABC Diatype\"",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "ninja-cd__title",
+      "fontFamily": "\"ABC Diatype\"",
+      "fontSize": "24px",
+      "fontWeight": "400",
+      "lineHeight": "31.2px",
+      "color": "rgb(247, 242, 232)"
+    },
+    {
+      "tag": "H1",
+      "className": "ncp-heading__title rich-text__heading h1",
+      "fontFamily": "\"Helvetica Now Display\"",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "lineHeight": "40px",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text_custom__heading  inline-richtext section3_heading h1",
+      "fontFamily": "\"Helvetica Now Display\"",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "lineHeight": "40px",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text__heading  inline-richtext h1 lp_heading",
+      "fontFamily": "\"Helvetica Now Display\"",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "lineHeight": "40px",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text_custom__heading  inline-richtext section5_heading lp_heading h1",
+      "fontFamily": "\"Helvetica Now Display\"",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "lineHeight": "40px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text_custom__heading  inline-richtext section3_newheading h1",
+      "fontFamily": "\"Helvetica Now Display\"",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "lineHeight": "40px",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text__heading  inline-richtext h1 lp_heading",
+      "fontFamily": "\"Helvetica Now Display\"",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "lineHeight": "40px",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text__heading  inline-richtext h1 two_layers_heading",
+      "fontFamily": "\"Helvetica Now Display\"",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "lineHeight": "40px",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text__heading  inline-richtext h1",
+      "fontFamily": "\"Helvetica Now Display\"",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "lineHeight": "40px",
+      "color": "rgb(255, 255, 255)"
+    }
+  ],
+  "scripts": [
+    "https://cdn.laireviews.com/js/frontend/version-14/reviews-scripttag.min.js?version=8",
+    "https://j.northbeam.io/vendor/nb-sp.min.js",
+    "https://scripts.clarity.ms/0.8.78/clarity.js",
+    "https://www.googletagmanager.com/gtag/js?id=GT-MRMWV9DM&cx=c&gtm=4e6c80",
+    "https://www.googletagmanager.com/gtag/js?id=AW-16613471636&cx=c&gtm=4e6c80",
+    "https://www.clarity.ms/tag/tnk6dlr0h2?ref=shopify",
+    "https://www.googletagmanager.com/gtag/js?id=G-4V4SJJ7423&cx=c&gtm=4e6c80",
+    "https://www.googletagmanager.com/gtm.js?id=GTM-MC3BRV46",
+    "https://lymphoria.co/cdn/shopifycloud/storefront/assets/storefront/autosizes-84416378.js",
+    "https://j.northbeam.io/ota-sp/c3479f17-427a-42c4-af01-437e20e62aa1.js",
+    "https://lymphoria.co/cdn/wpm/b517eed15w99d63b05pbbd1414fm5ce255ddm.js",
+    "https://lymphoria.co/web-pixels@517eed15w99d63b05pbbd1414fm5ce255dd/app/web-pixel-1601208459@a3321ca85cf5aaf6b57585fcd8d67b3a~2/pixel.modern.js",
+    "https://lymphoria.co/web-pixels@517eed15w99d63b05pbbd1414fm5ce255dd/app/web-pixel-1056538763@a6ce8061732bdfe2a46c8bf6249c8175~2/pixel.modern.js",
+    "https://lymphoria.co/cdn/shopifycloud/consent-tracking-api/v1.0/consent-tracking-api.js",
+    "https://backend.alia-prod.com/public/launcher/dxj0et-4p.myshopify.com.js",
+    "https://lymphoria.co/cdn/shopifycloud/storefront/assets/storefront/webmcp-698053e7.js",
+    "https://cdn.shopify.com/extensions/01a22e93-ac87-76a4-bc7e-01464189c495/applovin-shop-integration-105/assets/app-embed.js",
+    "https://static-tracking.klaviyo.com/onsite/js/fender_analytics.7879768d3c0f7.js?cb=2",
+    "https://static-tracking.klaviyo.com/onsite/js/static.9ccd7583a0f34.js?cb=2",
+    "https://static.klaviyo.com/onsite/js/runtime.f79fb23117d7e.js?cb=2",
+    "https://static.klaviyo.com/onsite/js/event_adapter.0d429ea74df0e.js?cb=2",
+    "https://static-tracking.klaviyo.com/onsite/js/post_identification_sync.060724981540b.js?cb=2",
+    "https://backend.alia-prod.com/public/app.js?tag=v4.1.74",
+    "https://backend.alia-prod.com/public/pick-a-card.js",
+    "https://lymphoria.co/cdn/shop/t/43/assets/components.js?v=170505488207854068321780652010",
+    "https://lymphoria.co/checkouts/internal/preloads.js?locale=en-US&default_configuration_id=8365703307",
+    "https://shop.app/checkouts/internal/preloads.js?locale=en-US&default_configuration_id=8365703307&shop_id=68857823371",
+    "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js",
+    "https://lymphoria.co/cdn/shopifycloud/theme-hot-reload/theme-hot-reload.js",
+    "https://lymphoria.co/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js",
+    "https://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-6af5f5e9.js",
+    "https://lymphoria.co/cdn/shopifycloud/privacy-banner/privacy-banner.js",
+    "https://lymphoria.co/cdn/shop/t/43/assets/components.js?v=170505488207854068321780652010",
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js",
+    "https://lymphoria.co/cdn/shop/t/43/assets/lp_pdp.js?v=153195892153402908871780652075",
+    "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js",
+    "https://cdn.intelligems.io/esm/a5154cd17968/bundle.js",
+    "https://cdn.shopify.com/extensions/01a2588b-3e2e-75b8-9f24-7bab9a4aa566/ryviu-221/assets/ryviu.min.js",
+    "https://cdn.shopify.com/extensions/01a25485-9ed0-7b86-9eb1-20dd1a74976b/powerful-form-builder-374/assets/globo.formbuilder.index.js",
+    "https://cdn.shopify.com/extensions/01a2588b-3e2e-75b8-9f24-7bab9a4aa566/ryviu-221/assets/reward-button.js",
+    "https://cdn.shopify.com/extensions/01a25af0-2591-72b7-82ba-c8bf3bbb438c/kaching-bundles-2553/assets/loader.js",
+    "https://static.klaviyo.com/onsite/js/XDdUYz/klaviyo.js?company_id=XDdUYz",
+    "https://cdn.shopify.com/extensions/01a25c6a-d336-7a8a-99be-727c9aa02fdb/aftersell-1445/assets/aftersell-utm-triggers.js",
+    "https://lymphoria.co/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.17.1.min.js",
+    "https://www.googletagmanager.com/gtag/js?id=G-4V4SJJ7423",
+    "https://www.googletagmanager.com/gtag/js?id=AW-16613471636",
+    "https://www.googletagmanager.com/gtag/js?id=GT-MRMWV9DM",
+    "https://lymphoria.co/cdn/shop/t/43/assets/custom_header.js?v=46644579981056004381780652012",
+    "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js",
+    "https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js",
+    "https://lymphoria.co/cdn/shop/t/43/assets/splide2.min.js?v=19699524928887460391780652111",
+    "https://insurance-widget.parcelwill.com/ins-theme-app.js",
+    "https://cdn.shopify.com/storefront/standard-actions.js"
+  ],
+  "apps": [
+    "Alia",
+    "Intelligems",
+    "Yotpo",
+    "Judge.me",
+    "Okendo",
+    "Klaviyo",
+    "Clarity",
+    "Google Analytics/GTM",
+    "Meta Pixel"
+  ],
+  "sections": [
+    {
+      "id": "shopify-section-sections--20711809712267__anouncment_timer_AXPiaM",
+      "className": "shopify-section shopify-section-group-header_group_lp section-countdown-banner",
+      "top": 0,
+      "height": 30,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-sections--20711809712267__icon_with_text_lp_GAGVFP",
+      "className": "shopify-section shopify-section-group-header_group_lp",
+      "top": 30,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-sections--20711809712267__custom_header_86e4YG",
+      "className": "shopify-section shopify-section-group-header_group_lp",
+      "top": 30,
+      "height": 48,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__icon_with_text_lp_GAGVFP",
+      "className": "shopify-section",
+      "top": 78,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__custom_liquid_PhtqDY",
+      "className": "shopify-section section",
+      "top": 78,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__ninja_compliant_pdp_fDX3ty",
+      "className": "shopify-section ninja-compliant-pdp-section",
+      "top": 78,
+      "height": 1395,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__richtext_lp_qxKqcJ",
+      "className": "shopify-section",
+      "top": 1473,
+      "height": 461,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__review_slider_lp_mDXM7m",
+      "className": "shopify-section",
+      "top": 1934,
+      "height": 439,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__richtext_lp_cEJPfG",
+      "className": "shopify-section",
+      "top": 2374,
+      "height": 264,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__richtext_lp_j9tgBk",
+      "className": "shopify-section",
+      "top": 2638,
+      "height": 627,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__column_slider_lp_Ajmc3h",
+      "className": "shopify-section",
+      "top": 3265,
+      "height": 548,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__two_layer_richtext_b8M6bD",
+      "className": "shopify-section",
+      "top": 3813,
+      "height": 554,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__faq_lp_eYUp6n",
+      "className": "shopify-section",
+      "top": 4367,
+      "height": 426,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__two_layer_richtext_3mfJRP",
+      "className": "shopify-section",
+      "top": 4793,
+      "height": 332,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__sticky_form_DVmBHG",
+      "className": "shopify-section",
+      "top": 5125,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--20711809187979__179571462161ab3303",
+      "className": "shopify-section section",
+      "top": 5125,
+      "height": 432,
+      "childClass": "page-width scroll-trigger animate--slide-in"
+    },
+    {
+      "id": "shopify-section-sections--20711809613963__ninja_ms_footer_ftfPLN",
+      "className": "shopify-section shopify-section-group-footer_group_lp",
+      "top": 5557,
+      "height": 796,
+      "childClass": ""
+    }
+  ],
+  "bodyClass": "pdp_body mac-os",
+  "htmlClass": "js wf-inter-n4-active wf-inter-n5-active wf-inter-n6-active wf-inter-n7-active wf-inter-n8-active wf-inter-n9-active wf-cabin-n4-active wf-cabin-n7-active wf-cabin-n8-active wf-cabin-n9-active wf-cabin-n5-active wf-cabin-n6-active wf-clashgroteskmedium-n4-inactive wf-clashgroteskmedium-n5-inactive wf-clashgroteskmedium-n6-inactive wf-clashgroteskmedium-n7-inactive wf-clashgroteskmedium-n8-inactive wf-clashgroteskmedium-n9-inactive wf-inactive"
+}

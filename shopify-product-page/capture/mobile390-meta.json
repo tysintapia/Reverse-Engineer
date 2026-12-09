@@ -1,0 +1,666 @@
+{
+  "title": "Lymphoria Drainage Drops: Herbal Support for your Lymphatic Health.",
+  "fonts": [
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-Light.woff\") format(\"woff\")",
+      "weight": "300",
+      "style": "normal"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-LightIta.woff\") format(\"woff\")",
+      "weight": "300",
+      "style": "italic"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-Regular.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "normal"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-RegIta.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "italic"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-Medium.woff\") format(\"woff\")",
+      "weight": "500",
+      "style": "normal"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-MedIta.woff\") format(\"woff\")",
+      "weight": "500",
+      "style": "italic"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-Bold.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "normal"
+    },
+    {
+      "family": "Helvetica Now Display",
+      "src": "url(\"/cdn/shop/files/HelveticaNowDisplay-BoldIta.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "italic"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-light.woff\") format(\"woff\")",
+      "weight": "300",
+      "style": "normal"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-light-italic.woff\") format(\"woff\")",
+      "weight": "300",
+      "style": "italic"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-regular.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "normal"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-italic.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "italic"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-medium.woff\") format(\"woff\")",
+      "weight": "500",
+      "style": "normal"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-medium-italic.woff\") format(\"woff\")",
+      "weight": "500",
+      "style": "italic"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-bold.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "normal"
+    },
+    {
+      "family": "ABC Diatype",
+      "src": "url(\"/cdn/shop/files/abc-diatype-bold-italic.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "italic"
+    },
+    {
+      "family": "JudgemeStar",
+      "src": "url(\"data:application/x-font-woff;charset=utf-8;base64,d09GRgABAAAAAAScAA0AAAAABrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGRlRNAAAEgAAAABoAAAAcbyQ+3kdERUYAAARgAAAAHgAAACAAMwAGT1MvMgAAAZgAAABGAAAAVi+vS9xjbWFwAAAB8AAAAEAAAAFKwBMjvmdhc3AAAARYAAAACAAAA",
+      "weight": "normal",
+      "style": "normal"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"//lymphoria.co/cdn/fonts/inter/inter_n4.b2a3f24c19b4de56e8871f609e73ca7f6d2e2bb9.woff2\") format(\"woff2\"), url(\"//lymphoria.co/cdn/fonts/inter/inter_n4.af8052d517e0c9ffac7b814872cecc27ae1fa132.woff\") format(\"woff\")",
+      "weight": "400",
+      "style": "normal"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"//lymphoria.co/cdn/fonts/inter/inter_n6.771af0474a71b3797eb38f3487d6fb79d43b6877.woff2\") format(\"woff2\"), url(\"//lymphoria.co/cdn/fonts/inter/inter_n6.88c903d8f9e157d48b73b7777d0642925bcecde7.woff\") format(\"woff\")",
+      "weight": "600",
+      "style": "normal"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"//lymphoria.co/cdn/fonts/inter/inter_n7.02711e6b374660cfc7915d1afc1c204e633421e4.woff2\") format(\"woff2\"), url(\"//lymphoria.co/cdn/fonts/inter/inter_n7.6dab87426f6b8813070abd79972ceaf2f8d3b012.woff\") format(\"woff\")",
+      "weight": "700",
+      "style": "normal"
+    },
+    {
+      "family": "Clash Grotesk",
+      "src": "url(\"https://cdn.shopify.com/s/files/1/0688/5782/3371/files/ClashGrotesk-Medium_12891c96-5d08-42a7-b5a4-e927d9a48100.woff?v=1781510007\") format(\"woff\")",
+      "weight": "500",
+      "style": "normal"
+    }
+  ],
+  "computedFonts": [
+    {
+      "tag": "BODY",
+      "className": "pdp_body lp-offer-2 mac-os",
+      "fontFamily": "\"ABC Diatype\"",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "ninja-cd__title",
+      "fontFamily": "\"ABC Diatype\"",
+      "fontSize": "24px",
+      "fontWeight": "400",
+      "lineHeight": "31.2px",
+      "color": "rgb(247, 242, 232)"
+    },
+    {
+      "tag": "H1",
+      "className": "rich-text__heading inline-richtext product_title_lp h1",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "31.36px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "H1",
+      "className": "rich-text__heading inline-richtext product_title_lp split-test split-test-heading h1",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "31.36px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "P",
+      "className": "ninja-offer__title",
+      "fontFamily": "\"Instrument Sans\", Arial, sans-serif",
+      "fontSize": "12.8px",
+      "fontWeight": "500",
+      "lineHeight": "14.08px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "P",
+      "className": "ninja-offer__title",
+      "fontFamily": "\"Instrument Sans\", Arial, sans-serif",
+      "fontSize": "12.8px",
+      "fontWeight": "500",
+      "lineHeight": "14.08px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "P",
+      "className": "ninja-offer__title",
+      "fontFamily": "\"Instrument Sans\", Arial, sans-serif",
+      "fontSize": "12.8px",
+      "fontWeight": "500",
+      "lineHeight": "14.08px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "H2",
+      "className": "tmtabs__title",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "tmtabs__title",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "tmtabs__reviews-title",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "23px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "nv2__h",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(13, 47, 31)"
+    },
+    {
+      "tag": "H2",
+      "className": "nv2__h nv2__h--center",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "ninja-pdpimg__title",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "30.3333px",
+      "fontWeight": "400",
+      "lineHeight": "35.75px",
+      "color": "rgb(13, 47, 31)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text__heading  inline-richtext h1 lp_heading",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "flow-ritual__heading",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "29.95px",
+      "fontWeight": "400",
+      "lineHeight": "34.95px",
+      "color": "rgb(13, 47, 31)"
+    },
+    {
+      "tag": "H2",
+      "className": "ninja-pp__headline",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "30px",
+      "fontWeight": "400",
+      "lineHeight": "33px",
+      "color": "rgb(21, 75, 50)"
+    },
+    {
+      "tag": "H2",
+      "className": "nv2__h",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "nv2__h nv2__h--center",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "29.4px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "h1 ninja-os__title",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "30px",
+      "fontWeight": "400",
+      "lineHeight": "35px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "P",
+      "className": "ninja-offer__title",
+      "fontFamily": "\"Instrument Sans\", \"ABC Diatype\", Arial, sans-serif",
+      "fontSize": "12.8px",
+      "fontWeight": "500",
+      "lineHeight": "14.08px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "P",
+      "className": "ninja-offer__title",
+      "fontFamily": "\"Instrument Sans\", \"ABC Diatype\", Arial, sans-serif",
+      "fontSize": "12.8px",
+      "fontWeight": "500",
+      "lineHeight": "14.08px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "P",
+      "className": "ninja-offer__title",
+      "fontFamily": "\"Instrument Sans\", \"ABC Diatype\", Arial, sans-serif",
+      "fontSize": "12.8px",
+      "fontWeight": "500",
+      "lineHeight": "14.08px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "H2",
+      "className": "ninja-fc__heading",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28.1667px",
+      "fontWeight": "400",
+      "lineHeight": "32.5px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "nv2__h nv2__h--center",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "31.64px",
+      "color": "rgb(8, 84, 49)"
+    },
+    {
+      "tag": "H2",
+      "className": "nv2__h",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "nv2__h nv2__h--center",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(0, 0, 0)"
+    },
+    {
+      "tag": "H2",
+      "className": "cmp-wbz__heading",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "30px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(13, 45, 30)"
+    },
+    {
+      "tag": "H2",
+      "className": "rich-text__heading  inline-richtext h1",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "30px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "H2",
+      "className": "nv2__h nv2__h--center",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "30px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(18, 63, 41)"
+    },
+    {
+      "tag": "H2",
+      "className": "nutrition-popup__title",
+      "fontFamily": "Castoro, Georgia, serif",
+      "fontSize": "24px",
+      "fontWeight": "400",
+      "lineHeight": "28.8px",
+      "color": "rgb(13, 47, 31)"
+    },
+    {
+      "tag": "H2",
+      "className": "sd-popup__heading",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "25px",
+      "fontWeight": "600",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)"
+    }
+  ],
+  "scripts": [
+    "https://cdn.laireviews.com/js/frontend/version-14/reviews-scripttag.min.js?version=8",
+    "https://j.northbeam.io/vendor/nb-sp.min.js",
+    "https://scripts.clarity.ms/0.8.78/clarity.js",
+    "https://www.googletagmanager.com/gtag/js?id=GT-MRMWV9DM&cx=c&gtm=4e6c80",
+    "https://www.googletagmanager.com/gtag/js?id=AW-16613471636&cx=c&gtm=4e6c80",
+    "https://www.clarity.ms/tag/tnk6dlr0h2?ref=shopify",
+    "https://www.googletagmanager.com/gtag/js?id=G-4V4SJJ7423&cx=c&gtm=4e6c80",
+    "https://www.googletagmanager.com/gtm.js?id=GTM-MC3BRV46",
+    "https://lymphoria.co/cdn/shopifycloud/storefront/assets/storefront/autosizes-84416378.js",
+    "https://j.northbeam.io/ota-sp/c3479f17-427a-42c4-af01-437e20e62aa1.js",
+    "https://lymphoria.co/cdn/wpm/b517eed15w99d63b05pbbd1414fm5ce255ddm.js",
+    "https://lymphoria.co/web-pixels@517eed15w99d63b05pbbd1414fm5ce255dd/app/web-pixel-1601208459@a3321ca85cf5aaf6b57585fcd8d67b3a~2/pixel.modern.js",
+    "https://lymphoria.co/web-pixels@517eed15w99d63b05pbbd1414fm5ce255dd/app/web-pixel-1056538763@a6ce8061732bdfe2a46c8bf6249c8175~2/pixel.modern.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.1.3/swiper-bundle.min.js",
+    "https://lymphoria.co/cdn/shopifycloud/consent-tracking-api/v1.0/consent-tracking-api.js",
+    "https://backend.alia-prod.com/public/launcher/dxj0et-4p.myshopify.com.js",
+    "https://cdn.shopify.com/extensions/01a22e93-ac87-76a4-bc7e-01464189c495/applovin-shop-integration-105/assets/app-embed.js",
+    "https://cs.gandalf.ee/moneybag/sms/popup/zobi-popup.js?brand=lymphatic_cleanse_detox_2&v=2fd6a190c054",
+    "https://lymphoria.co/cdn/shopifycloud/storefront/assets/storefront/webmcp-698053e7.js",
+    "https://static-tracking.klaviyo.com/onsite/js/fender_analytics.7879768d3c0f7.js?cb=2",
+    "https://static-tracking.klaviyo.com/onsite/js/static.9ccd7583a0f34.js?cb=2",
+    "https://static.klaviyo.com/onsite/js/runtime.f79fb23117d7e.js?cb=2",
+    "https://static.klaviyo.com/onsite/js/vendors~atlas~reviews~telemetry~static~in_app_forms~signup_forms~fender_analytics~post_identification_sync~web_personalization~~client_identity~server_side_cookies.92bcc7431d7fe.js?cb=2",
+    "https://static-tracking.klaviyo.com/onsite/js/post_identification_sync.060724981540b.js?cb=2",
+    "https://static.klaviyo.com/onsite/js/event_adapter.0d429ea74df0e.js?cb=2",
+    "https://backend.alia-prod.com/public/app.js?tag=v4.1.74",
+    "https://lymphoria.co/cdn/shop/t/26/assets/components.js?v=170505488207854068321774610612",
+    "https://lymphoria.co/checkouts/internal/preloads.js?locale=en-US&default_configuration_id=8365703307",
+    "https://shop.app/checkouts/internal/preloads.js?locale=en-US&default_configuration_id=8365703307&shop_id=68857823371",
+    "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js",
+    "https://lymphoria.co/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js",
+    "https://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-6af5f5e9.js",
+    "https://lymphoria.co/cdn/shopifycloud/privacy-banner/privacy-banner.js",
+    "https://lymphoria.co/cdn/shop/t/26/assets/components.js?v=170505488207854068321774610612",
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js",
+    "https://lymphoria.co/cdn/shop/t/26/assets/lp_pdp.js?v=153195892153402908871774610615",
+    "https://cdn.intelligems.io/esm/a5154cd17968/bundle.js",
+    "https://static.klaviyo.com/onsite/js/XDdUYz/klaviyo.js?company_id=XDdUYz",
+    "https://cdn.shopify.com/extensions/01a25485-9ed0-7b86-9eb1-20dd1a74976b/powerful-form-builder-374/assets/globo.formbuilder.index.js",
+    "https://cdn.shopify.com/extensions/01a25af0-2591-72b7-82ba-c8bf3bbb438c/kaching-bundles-2553/assets/loader.js",
+    "https://cdn.shopify.com/extensions/01a2588b-3e2e-75b8-9f24-7bab9a4aa566/ryviu-221/assets/ryviu.min.js",
+    "https://cdn.shopify.com/extensions/01a2588b-3e2e-75b8-9f24-7bab9a4aa566/ryviu-221/assets/reward-button.js",
+    "https://cdn.shopify.com/extensions/01a25c6a-d336-7a8a-99be-727c9aa02fdb/aftersell-1445/assets/aftersell-utm-triggers.js",
+    "https://cdn.shopify.com/extensions/01a25ae1-2f7e-7d42-827c-1c62d868e5b4/judgeme-896/assets/loader.js",
+    "https://lymphoria.co/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.17.1.min.js",
+    "https://lymphoria.co/cdn/shop/t/26/assets/custom_header.js?v=46644579981056004381774610613",
+    "https://www.googletagmanager.com/gtag/js?id=G-4V4SJJ7423",
+    "https://www.googletagmanager.com/gtag/js?id=AW-16613471636",
+    "https://www.googletagmanager.com/gtag/js?id=GT-MRMWV9DM",
+    "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js",
+    "https://insurance-widget.parcelwill.com/ins-theme-app.js",
+    "https://cdn.shopify.com/extensions/01a1f962-a6c7-75ca-9d13-176ca47481d6/zobi-37/assets/zobi-popup-embed.js",
+    "https://cdn.shopify.com/storefront/standard-actions.js"
+  ],
+  "apps": [
+    "Alia",
+    "Intelligems",
+    "Yotpo",
+    "Judge.me",
+    "Okendo",
+    "Klaviyo",
+    "Clarity",
+    "Google Analytics/GTM",
+    "Meta Pixel",
+    "Ninja / offer"
+  ],
+  "sections": [
+    {
+      "id": "shopify-section-sections--24826188660875__v2_announcement",
+      "className": "shopify-section shopify-section-group-header_group_lp_v2 section-countdown-banner",
+      "top": 0,
+      "height": 28,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-sections--24826188660875__v2_header",
+      "className": "shopify-section shopify-section-group-header_group_lp_v2",
+      "top": 28,
+      "height": 47,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_style",
+      "className": "shopify-section",
+      "top": 75,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__product_lp_czeKee",
+      "className": "shopify-section ninja-stock-on",
+      "top": 75,
+      "height": 2541,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__product_info_tabs_cWqEhm",
+      "className": "shopify-section section",
+      "top": 2616,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_made_with_care",
+      "className": "shopify-section",
+      "top": 2616,
+      "height": 757,
+      "childClass": "nv2 nv2--cream nv2-mwc nv2-mwc--mbg "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_natural_way",
+      "className": "shopify-section",
+      "top": 3345,
+      "height": 478,
+      "childClass": "nv2 nv2--dark nv2--panel nv2-nw "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__milk_thistle_callouts_DftLb4",
+      "className": "shopify-section ninja-pdpimg-section",
+      "top": 3795,
+      "height": 639,
+      "childClass": "ninja-pdpimg-wrap "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__without_tabs_reviews_section_GCmmDx",
+      "className": "shopify-section",
+      "top": 4406,
+      "height": 481,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__how_to_use_3dJXDN",
+      "className": "shopify-section section-flow-ritual",
+      "top": 4860,
+      "height": 629,
+      "childClass": "flowwomen-test1  js_copy_test_flow_ritual"
+    },
+    {
+      "id": "shopify-section-template--21587422380171__custom_perfect_pair_z3XDGQ",
+      "className": "shopify-section custom-perfect-pair",
+      "top": 5489,
+      "height": 1160,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_clocks_out",
+      "className": "shopify-section",
+      "top": 6621,
+      "height": 629,
+      "childClass": "nv2 nv2--dark nv2--panel nv2-co "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_why_trust",
+      "className": "shopify-section",
+      "top": 7250,
+      "height": 518,
+      "childClass": "nv2 nv2--dark nv2-wt "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__ninja_offer_section",
+      "className": "shopify-section ninja-offer-section",
+      "top": 7740,
+      "height": 1006,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__new_formulae_callouts_JgQg6K",
+      "className": "shopify-section section",
+      "top": 8719,
+      "height": 619,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_when_flow",
+      "className": "shopify-section",
+      "top": 9309,
+      "height": 815,
+      "childClass": "nv2 nv2--cream nv2--panel nv2-wf "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_reset",
+      "className": "shopify-section",
+      "top": 10096,
+      "height": 1039,
+      "childClass": "nv2 nv2--dark nv2--panel nv2-rs "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_reasons",
+      "className": "shopify-section",
+      "top": 11106,
+      "height": 582,
+      "childClass": "nv2 nv2--cream nv2--panel nv2-rn "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__custom_comparison_section_b8tDhb",
+      "className": "shopify-section section-cmp-wbz",
+      "top": 11688,
+      "height": 710,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__faq_lp_eYUp6n",
+      "className": "shopify-section",
+      "top": 12370,
+      "height": 754,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__v2_guarantee",
+      "className": "shopify-section",
+      "top": 13096,
+      "height": 667,
+      "childClass": "nv2 nv2--cream nv2--panel nv2-gu "
+    },
+    {
+      "id": "shopify-section-template--21587422380171__popup_new_VEetKp",
+      "className": "shopify-section",
+      "top": 13723,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__popup_bought_DaYQX6",
+      "className": "shopify-section",
+      "top": 13723,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__custom_time_based_popup_pEjFUJ",
+      "className": "shopify-section section-still-deciding-popup",
+      "top": 0,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-template--21587422380171__updating_sticky_form_77bNDz",
+      "className": "shopify-section",
+      "top": 13723,
+      "height": 0,
+      "childClass": ""
+    },
+    {
+      "id": "shopify-section-sections--20177149788299__ninja_ms_footer_c4wTEW",
+      "className": "shopify-section shopify-section-group-footer_group_lp",
+      "top": 13723,
+      "height": 1092,
+      "childClass": ""
+    }
+  ],
+  "bodyClass": "pdp_body lp-offer-2 mac-os",
+  "htmlClass": "js ninja-pdp-v2"
+}

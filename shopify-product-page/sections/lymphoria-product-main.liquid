@@ -1,185 +1,356 @@
+{%- liquid
+  assign lym_product = product
+  if section.settings.product != blank
+    assign lym_product = section.settings.product
+  endif
+  assign product = lym_product
+
+  assign display_font = section.settings.font_display
+  assign body_font = section.settings.font_body
+  assign ui_font = section.settings.font_ui
+
+  assign title_text = section.settings.title
+  if title_text == blank and product != blank
+    assign title_text = product.title
+  endif
+  if title_text == blank
+    assign title_text = 'Product'
+  endif
+
+  assign subtitle_text = section.settings.subtitle
+  if subtitle_text == blank and product != blank and product.description != blank and section.settings.use_description_as_subtitle
+    assign subtitle_text = product.description | strip_html | truncate: 160
+  endif
+
+  assign save_variant = blank
+  if product != blank
+    assign save_variant = product.selected_or_first_available_variant
+    for variant in product.variants
+      assign down = variant.option1 | default: variant.title | downcase
+      if down contains 'two' or down contains '2'
+        assign save_variant = variant
+        break
+      endif
+    endfor
+  endif
+  assign overlay_save = 0
+  if section.settings.show_save_overlay and save_variant != blank and save_variant.compare_at_price > save_variant.price
+    assign overlay_save = save_variant.compare_at_price | minus: save_variant.price
+  endif
+-%}
+
+{{ display_font | font_face: font_display: 'swap' }}
+{{ body_font | font_face: font_display: 'swap' }}
+{{ ui_font | font_face: font_display: 'swap' }}
+{%- assign _dfm = display_font | font_modify: 'weight', '500' -%}
+{%- if _dfm -%}{{ _dfm | font_face: font_display: 'swap' }}{%- endif -%}
+{%- assign _dfb = display_font | font_modify: 'weight', '700' -%}
+{%- if _dfb -%}{{ _dfb | font_face: font_display: 'swap' }}{%- endif -%}
+{%- assign _bfm = body_font | font_modify: 'weight', '500' -%}
+{%- if _bfm -%}{{ _bfm | font_face: font_display: 'swap' }}{%- endif -%}
+{%- assign _bfb = body_font | font_modify: 'weight', '700' -%}
+{%- if _bfb -%}{{ _bfb | font_face: font_display: 'swap' }}{%- endif -%}
+{%- assign _ufm = ui_font | font_modify: 'weight', '500' -%}
+{%- if _ufm -%}{{ _ufm | font_face: font_display: 'swap' }}{%- endif -%}
+{%- assign _ufb = ui_font | font_modify: 'weight', '600' -%}
+{%- if _ufb -%}{{ _ufb | font_face: font_display: 'swap' }}{%- endif -%}
+
+{{ 'lymphoria-ported.css' | asset_url | stylesheet_tag }}
 {{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'lymphoria-product.js' | asset_url }}" defer></script>
 
-{%- comment -%}
-  On product templates, Shopify exposes `product`. A section product picker
-  overrides that when set so the buy box can also live on non-product pages.
-{%- endcomment -%}
-{%- assign lym_product = product -%}
-{%- if section.settings.product != blank -%}
-  {%- assign lym_product = section.settings.product -%}
-{%- endif -%}
-{%- assign product = lym_product -%}
+<style>
+  #shopify-section-{{ section.id }} .lym-pdp {
+    --lym-font-display: {{ display_font.family }}, {{ display_font.fallback_families }};
+    --lym-font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --lym-font-ui: {{ ui_font.family }}, {{ ui_font.fallback_families }};
+  }
+</style>
 
-<div class="lym-pdp" data-lym-root>
-  <section class="lym-buy" id="lym-buy" data-lym-buy>
-    <div class="lym-width lym-buy__panel">
-      <div class="lym-gallery">
-        <div class="lym-gallery__main" data-lym-gallery-main>
-          {%- if product != blank and product.featured_media -%}
-            {{
-              product.featured_media
-              | image_url: width: 1200
-              | image_tag:
-                loading: 'eager',
-                widths: '400,800,1200',
-                sizes: '(min-width: 900px) 45vw, 100vw',
-                alt: product.featured_media.alt
-            }}
-          {%- elsif section.settings.fallback_image != blank -%}
-            {{
-              section.settings.fallback_image
-              | image_url: width: 1200
-              | image_tag: loading: 'eager', alt: section.settings.fallback_image.alt
-            }}
-          {%- else -%}
-            <div class="lym-placeholder" aria-hidden="true">Product image</div>
-          {%- endif -%}
-          {%- if section.settings.show_gallery_rail -%}
-            <div class="lym-gallery__rail" aria-hidden="true">
-              {%- for block in section.blocks -%}
-                {%- if block.type == 'rail_label' -%}
-                  <div {{ block.shopify_attributes }}>{{ block.settings.label | newline_to_br }}</div>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-          {%- endif -%}
-        </div>
-        {%- if product != blank and product.media.size > 1 -%}
-          <div class="lym-gallery__thumbs" role="list">
-            {%- for media in product.media limit: 8 -%}
-              {%- if media.media_type == 'image' -%}
-                <button
-                  type="button"
-                  role="listitem"
-                  {% if forloop.first %}class="is-active"{% endif %}
-                  data-lym-thumb
-                  data-src="{{ media | image_url: width: 1200 }}"
-                  data-srcset="{{ media | image_url: width: 400 }} 400w, {{ media | image_url: width: 800 }} 800w, {{ media | image_url: width: 1200 }} 1200w"
-                  aria-label="{{ media.alt | default: product.title | escape }}"
-                >
-                  {{ media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
-                </button>
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
+<div class="lym-pdp ninja-stock-on" data-lym-root id="LymphoriaProduct-{{ section.id }}">
+  {%- if section.settings.show_announcement -%}
+    <div class="lym-announce announcment_bar_lp" data-lym-announce {% if section.settings.countdown_hours > 0 %}data-lym-countdown-hours="{{ section.settings.countdown_hours }}"{% endif %}>
+      <div class="lym-announce__inner">
+        <span class="lym-announce__text">{{ section.settings.announcement_text }}</span>
+        {%- if section.settings.countdown_hours > 0 -%}
+          <span class="lym-announce__timer" data-lym-countdown aria-live="polite">
+            <span data-lym-cd="h">00</span><small>HRS</small>
+            <span data-lym-cd="m">00</span><small>MINS</small>
+            <span data-lym-cd="s">00</span><small>SECS</small>
+          </span>
         {%- endif -%}
       </div>
+    </div>
+  {%- endif -%}
 
-      <div>
-        <h1 class="lym-buy__title lym-display">
-          {%- if section.settings.title != blank -%}
-            {{ section.settings.title }}
-          {%- elsif product != blank -%}
-            {{ product.title }}
-          {%- else -%}
-            Product
-          {%- endif -%}
-        </h1>
-        {%- if section.settings.subtitle != blank -%}
-          <p class="lym-buy__sub">{{ section.settings.subtitle }}</p>
-        {%- elsif product != blank and product.description != blank and section.settings.use_description_as_subtitle -%}
-          <p class="lym-buy__sub">{{ product.description | strip_html | truncate: 160 }}</p>
-        {%- endif -%}
-        {%- if section.settings.rating_text != blank -%}
-          <p class="lym-buy__rating">
-            <span class="lym-stars" aria-hidden="true">★★★★★</span>
-            {{ section.settings.rating_text }}
-          </p>
-        {%- endif -%}
+  <section class="lym-buy landing_page_product" id="lym-buy" data-lym-buy data-offer-state="2">
+    <div class="lym-width ninja-v2-container isolate">
+      <div class="landing_product_flex">
+        {%- comment -%} MEDIA COLUMN {%- endcomment -%}
+        <div class="landing_product_media custom_thumbs_position_text lym-gallery">
+          <div class="mobile-view-test lym-buy__intro--mobile">
+            <h1 class="rich-text__heading inline-richtext product_title_lp h1 lym-buy__title">{{ title_text }}</h1>
+            {%- if section.settings.rating_value != blank or section.settings.rating_count != blank -%}
+              <div class="rich-text__text product_rating_lp" style="margin:15px 0 20px">
+                <div class="reviews_rating_html">
+                  <a class="lym-buy__rating" href="#lym-reviews">
+                    <span class="lym-stars" aria-hidden="true">★★★★★</span>
+                    <span>
+                      Rated {{ section.settings.rating_value }}
+                      {%- if section.settings.rating_adjective != blank -%}
+                        '<strong>{{ section.settings.rating_adjective }}</strong>'
+                      {%- endif -%}
+                      {%- if section.settings.rating_count != blank -%}
+                        | <em>{{ section.settings.rating_count }}</em>
+                      {%- endif -%}
+                    </span>
+                  </a>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
 
-        {%- if product != blank -%}
-          <script type="application/json" data-lym-product-json>
-            {{ product | json }}
-          </script>
+          <div class="lym-gallery__stage media-gallery">
+            <div class="lym-gallery__main media-gallery__main" data-lym-gallery-main>
+              {%- if product != blank and product.featured_media -%}
+                {{
+                  product.featured_media
+                  | image_url: width: 1200
+                  | image_tag:
+                    loading: 'eager',
+                    class: 'media-gallery__image',
+                    widths: '400,800,1200',
+                    sizes: '(min-width: 916px) 45vw, 78vw',
+                    alt: product.featured_media.alt
+                }}
+              {%- elsif section.settings.fallback_image != blank -%}
+                {{
+                  section.settings.fallback_image
+                  | image_url: width: 1200
+                  | image_tag: loading: 'eager', class: 'media-gallery__image', alt: section.settings.fallback_image.alt
+                }}
+              {%- else -%}
+                <div class="lym-placeholder" aria-hidden="true">Product image</div>
+              {%- endif -%}
+              {%- if overlay_save > 0 -%}
+                <span class="lym-gallery__save">SAVE {{ overlay_save | money }}</span>
+              {%- endif -%}
+              {%- if section.settings.show_gallery_rail -%}
+                <div class="lym-gallery__rail lym-desktop-only" aria-hidden="true">
+                  {%- for block in section.blocks -%}
+                    {%- if block.type == 'rail_label' -%}
+                      <div {{ block.shopify_attributes }}>{{ block.settings.label | newline_to_br }}</div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
 
-          <div class="lym-offers" data-lym-offers role="radiogroup" aria-label="Bundle options">
-            {%- assign offer_index = 0 -%}
-            {%- for variant in product.variants -%}
-              {%- liquid
-                assign label = variant.option1 | default: variant.title
-                assign show_variant = true
-                if section.settings.bundle_filter
-                  assign down = label | downcase
-                  unless down contains 'buy' or down contains 'pack' or down contains 'bottle' or down contains 'one' or down contains 'two' or down contains 'three' or down contains '1' or down contains '2' or down contains '3'
-                    if product.variants.size > 6
-                      assign show_variant = false
-                    endif
-                  endunless
-                endif
-              -%}
-              {%- if show_variant -%}
-                {%- liquid
-                  assign badge = ''
-                  assign is_default = false
-                  assign down = label | downcase
-                  if down contains 'two' or down contains '2'
-                    assign badge = section.settings.badge_two
-                    assign is_default = true
-                  elsif down contains 'three' or down contains '3'
-                    assign badge = section.settings.badge_three
-                  endif
-                  if section.settings.default_variant_id != blank and variant.id == section.settings.default_variant_id
-                    assign is_default = true
-                  endif
-                -%}
-                <button
-                  type="button"
-                  class="lym-offer{% if is_default %} is-selected{% endif %}"
-                  role="radio"
-                  aria-checked="{% if is_default %}true{% else %}false{% endif %}"
-                  data-option="{{ label | escape }}"
-                  data-variant-id="{{ variant.id }}"
-                  data-index="{{ offer_index }}"
-                  {% if is_default %}data-default="true"{% endif %}
-                  {% unless variant.available %}disabled{% endunless %}
-                >
-                  {%- if badge != blank -%}
-                    <span class="lym-offer__badge">{{ badge }}</span>
+            {%- if product != blank and product.media.size > 1 -%}
+              <div class="lym-gallery__thumbs media-gallery__thumbs" role="list" data-lym-thumbs>
+                {%- for media in product.media limit: 8 -%}
+                  {%- if media.media_type == 'image' -%}
+                    <button
+                      type="button"
+                      role="listitem"
+                      class="lym-gallery__thumb media-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+                      data-lym-thumb
+                      data-src="{{ media | image_url: width: 1200 }}"
+                      data-srcset="{{ media | image_url: width: 400 }} 400w, {{ media | image_url: width: 800 }} 800w, {{ media | image_url: width: 1200 }} 1200w"
+                      aria-label="{{ media.alt | default: product.title | escape }}"
+                    >
+                      {{ media | image_url: width: 160 | image_tag: loading: 'lazy', class: 'media-gallery__thumb-img', alt: '' }}
+                    </button>
                   {%- endif -%}
-                  <div class="lym-offer__row">
-                    <div class="lym-offer__left">
-                      <span class="lym-offer__radio" aria-hidden="true"></span>
-                      <div>
-                        <div class="lym-offer__name">
-                          {{ label }}
-                          {%- unless variant.available -%}
-                            <span class="lym-offer__meta">Sold out</span>
-                          {%- endunless -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.show_sold_bar or section.settings.secondary_btn_label != blank -%}
+            <div class="split-test1 bar-test-1 lym-gallery__meta" style="gap:10px">
+              {%- if section.settings.show_sold_bar -%}
+                <div class="low-stock-container lym-sold">
+                  <div class="progress-row" style="display:flex;align-items:center;gap:8px;width:100%">
+                    <div class="progress-bar-track lym-sold__track">
+                      <div class="progress-bar-fill lym-sold__fill" style="width:{{ section.settings.sold_percent }}%"></div>
+                    </div>
+                    <span class="progress-percentage lym-sold__label">{{ section.settings.sold_percent }}% Sold</span>
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.secondary_btn_label != blank -%}
+                <a
+                  class="nutrition-popup__trigger lym-nutrition"
+                  href="{{ section.settings.secondary_btn_link | default: '#lym-ingredients' }}"
+                >
+                  <span class="lym-nutrition__icon" aria-hidden="true">🍃</span>
+                  <span>{{ section.settings.secondary_btn_label }}</span>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- assign has_icon_benefits = false -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'icon_benefit' -%}
+              {%- assign has_icon_benefits = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if has_icon_benefits -%}
+            <ul class="lym-icon-benefits">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'icon_benefit' -%}
+                  <li class="lym-icon-benefit" {{ block.shopify_attributes }}>
+                    <span class="lym-icon-benefit__icon" aria-hidden="true">
+                      {%- if block.settings.icon != blank -%}
+                        {{ block.settings.icon | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}
+                      {%- else -%}
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.5"/>
+                          <path d="M8 14.5l4 4 8-9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      {%- endif -%}
+                    </span>
+                    <span class="lym-icon-benefit__copy">
+                      <strong>{{ block.settings.title }}</strong>
+                      {%- if block.settings.subline != blank -%}
+                        <span>{{ block.settings.subline }}</span>
+                      {%- endif -%}
+                    </span>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} INFO COLUMN {%- endcomment -%}
+        <div class="landing_product_info left lym-buy__aside">
+          <div class="lym-buy__intro--desktop">
+            {%- if section.settings.rating_value != blank or section.settings.rating_count != blank -%}
+              <div class="rich-text__text product_rating_lp review-split-test">
+                <div class="reviews_rating_html">
+                  <a class="lym-buy__rating" href="#lym-reviews">
+                    <span class="lym-stars" aria-hidden="true">★★★★★</span>
+                    <span>
+                      Rated {{ section.settings.rating_value }}
+                      {%- if section.settings.rating_adjective != blank -%}
+                        '<strong>{{ section.settings.rating_adjective }}</strong>'
+                      {%- endif -%}
+                      {%- if section.settings.rating_count != blank -%}
+                        | <em>{{ section.settings.rating_count }}</em>
+                      {%- endif -%}
+                    </span>
+                  </a>
+                </div>
+              </div>
+            {%- endif -%}
+            <h1 class="rich-text__heading inline-richtext product_title_lp split-test-heading h1 lym-buy__title">{{ title_text }}</h1>
+            {%- if subtitle_text != blank -%}
+              <div class="custom-subheading-below-title main lym-buy__sub">{{ subtitle_text }}</div>
+            {%- endif -%}
+          </div>
+
+          {%- if product != blank -%}
+            <script type="application/json" data-lym-product-json>
+              {{ product | json }}
+            </script>
+
+            <div id="ninja-offer-ninja_offer_main" data-lym-offers data-mode="one" data-selected="2">
+              <div class="ninja-offer__cards lym-offers" role="radiogroup" aria-label="Bundle options">
+                {%- assign offer_index = 0 -%}
+                {%- for variant in product.variants -%}
+                  {%- liquid
+                    assign label = variant.option1 | default: variant.title
+                    assign show_variant = true
+                    if section.settings.bundle_filter
+                      assign down = label | downcase
+                      unless down contains 'buy' or down contains 'pack' or down contains 'bottle' or down contains 'one' or down contains 'two' or down contains 'three' or down contains '1' or down contains '2' or down contains '3'
+                        if product.variants.size > 6
+                          assign show_variant = false
+                        endif
+                      endunless
+                    endif
+                  -%}
+                  {%- if show_variant -%}
+                    {%- liquid
+                      assign badge = ''
+                      assign is_default = false
+                      assign down = label | downcase
+                      if down contains 'two' or down contains '2'
+                        assign badge = section.settings.badge_two
+                        assign is_default = true
+                      elsif down contains 'three' or down contains '3'
+                        assign badge = section.settings.badge_three
+                      endif
+                      if section.settings.default_variant_id != blank and variant.id == section.settings.default_variant_id
+                        assign is_default = true
+                      endif
+                      assign save_cents = 0
+                      if variant.compare_at_price > variant.price
+                        assign save_cents = variant.compare_at_price | minus: variant.price
+                      endif
+                      assign vimg = variant.featured_media
+                      if vimg == blank
+                        assign vimg = product.featured_media
+                      endif
+                      assign offer_index = offer_index | plus: 1
+                    -%}
+                    <div
+                      class="ninja-offer__card lym-offer{% if is_default %} is-active is-selected{% endif %}"
+                      role="radio"
+                      tabindex="0"
+                      aria-checked="{% if is_default %}true{% else %}false{% endif %}"
+                      data-index="{{ offer_index }}"
+                      data-option="{{ label | escape }}"
+                      data-variant-id="{{ variant.id }}"
+                      {% if is_default %}data-default="true"{% endif %}
+                      {% unless variant.available %}aria-disabled="true"{% endunless %}
+                    >
+                      {%- if badge != blank -%}
+                        <span class="ninja-offer__badge lym-offer__badge">{{ badge }}</span>
+                      {%- endif -%}
+                      <div class="ninja-offer__head lym-offer__head">
+                        <div class="ninja-offer__media lym-offer__media">
+                          {%- if vimg -%}
+                            {{ vimg | image_url: width: 200 | image_tag: loading: 'lazy', class: 'ninja-offer__img lym-offer__img', alt: '', widths: '100,200' }}
+                          {%- else -%}
+                            <span class="lym-offer__img-ph" aria-hidden="true"></span>
+                          {%- endif -%}
+                        </div>
+                        <div class="ninja-offer__info lym-offer__info">
+                          <p class="ninja-offer__title lym-offer__name">{{ label }}</p>
+                          {%- if save_cents > 0 -%}
+                            <p class="ninja-offer__save lym-offer__save">
+                              <span class="ninja-one">You save {{ save_cents | money }}</span>
+                            </p>
+                          {%- endif -%}
+                        </div>
+                        <div class="ninja-offer__prices lym-offer__prices">
+                          <span class="ninja-offer__price ninja-one lym-offer__price">{{ variant.price | money }}</span>
+                          {%- if variant.compare_at_price > variant.price -%}
+                            <s class="ninja-offer__compare ninja-one lym-offer__compare">{{ variant.compare_at_price | money }}</s>
+                          {%- endif -%}
                         </div>
                       </div>
                     </div>
-                    <div class="lym-offer__price">
-                      {%- if variant.compare_at_price > variant.price -%}
-                        <span class="lym-offer__compare">{{ variant.compare_at_price | money }}</span>
-                      {%- endif -%}
-                      {{ variant.price | money }}
-                      {%- if variant.compare_at_price > variant.price -%}
-                        {%- assign save_cents = variant.compare_at_price | minus: variant.price -%}
-                        <span class="lym-offer__save">You save {{ save_cents | money }}</span>
-                      {%- endif -%}
-                    </div>
-                  </div>
-                  {%- if is_default and section.settings.selected_extras != blank -%}
-                    <div class="lym-offer__extras">{{ section.settings.selected_extras }}</div>
                   {%- endif -%}
-                </button>
-                {%- assign offer_index = offer_index | plus: 1 -%}
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
+                {%- endfor -%}
+              </div>
+            </div>
 
-          {%- assign has_plans = false -%}
-          {%- if product.selling_plan_groups.size > 0 -%}
-            {%- assign has_plans = true -%}
-          {%- endif -%}
+            {%- assign has_plans = false -%}
+            {%- if product.selling_plan_groups.size > 0 -%}
+              {%- assign has_plans = true -%}
+            {%- endif -%}
 
-          <div class="lym-plans" data-lym-plans {% unless has_plans %}hidden{% endunless %}>
-            <button type="button" class="lym-plan is-selected" data-plan="onetime">
-              <div class="lym-offer__left">
+            <div class="lym-plans ninja-offer__purchase" data-lym-plans {% unless has_plans %}hidden{% endunless %}>
+              <button type="button" class="lym-plan ninja-offer__purchase-opt is-selected is-active" data-plan="onetime">
                 <span class="lym-offer__radio" aria-hidden="true"></span>
                 <div>
-                  <div class="lym-plan__title">{{ section.settings.plan_onetime_title }}</div>
+                  <div class="lym-plan__title ninja-offer__purchase-title">{{ section.settings.plan_onetime_title }}</div>
                   <div class="lym-plan__price" data-lym-plan-price="onetime">
                     {%- if product.selected_or_first_available_variant -%}
                       {{ product.selected_or_first_available_variant.price | money }}
@@ -191,90 +362,88 @@
                     <li class="bad">✗ {{ section.settings.plan_onetime_bullet_3 }}</li>
                   </ul>
                 </div>
-              </div>
-            </button>
-            <button type="button" class="lym-plan" data-plan="subscribe" data-lym-subscribe-only>
-              <div class="lym-offer__left">
+              </button>
+              <button type="button" class="lym-plan ninja-offer__purchase-opt" data-plan="subscribe" data-lym-subscribe-only>
                 <span class="lym-offer__radio" aria-hidden="true"></span>
                 <div>
-                  <div class="lym-plan__title">{{ section.settings.plan_subscribe_title }}</div>
+                  <div class="lym-plan__title ninja-offer__purchase-title">{{ section.settings.plan_subscribe_title }}</div>
                   <div class="lym-plan__price" data-lym-plan-price="subscribe">—</div>
                   <ul>
                     <li class="ok">✓ {{ section.settings.plan_subscribe_bullet_1 }}</li>
                     <li class="ok">✓ {{ section.settings.plan_subscribe_bullet_2 }}</li>
                   </ul>
                 </div>
+              </button>
+            </div>
+
+            <div
+              class="lym-gifts ninja-offer__gifts is-locked"
+              data-lym-gifts
+              data-lym-subscribe-only
+              {% unless has_plans %}hidden{% endunless %}
+            >
+              <span class="lym-gifts__label ninja-offer__gifts-heading">{{ section.settings.gifts_label }}</span>
+              <div class="lym-gifts__grid">
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'gift' -%}
+                    <div {{ block.shopify_attributes }}>
+                      <div aria-hidden="true">▣</div>
+                      <div>{{ block.settings.title }}</div>
+                      <div class="lym-gifts__free">{{ section.settings.free_label }}</div>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
               </div>
-            </button>
-          </div>
-
-          <div
-            class="lym-gifts is-locked"
-            data-lym-gifts
-            data-lym-subscribe-only
-            {% unless has_plans %}hidden{% endunless %}
-          >
-            <span class="lym-gifts__label">{{ section.settings.gifts_label }}</span>
-            <div class="lym-gifts__grid">
-              {%- for block in section.blocks -%}
-                {%- if block.type == 'gift' -%}
-                  <div {{ block.shopify_attributes }}>
-                    <div aria-hidden="true">▣</div>
-                    <div>{{ block.settings.title }}</div>
-                    <div class="lym-gifts__free">{{ section.settings.free_label }}</div>
-                  </div>
-                {%- endif -%}
-              {%- endfor -%}
             </div>
-          </div>
 
-          <div class="lym-buy__atc">
-            <button type="button" class="lym-btn" data-lym-atc>
-              {{ section.settings.atc_label }}
-              <span class="lym-buy__guarantee">✓ {{ section.settings.guarantee_line }}</span>
-            </button>
-          </div>
-          <p
-            class="lym-buy__fine"
-            data-lym-fine
-            data-onetime-copy="{{ section.settings.fine_onetime | escape }}"
-            data-subscribe-copy="{{ section.settings.fine_subscribe | escape }}"
-            data-subscribe-fallback="{{ section.settings.fine_subscribe_fallback | escape }}"
-            data-refund-label="{{ section.settings.refund_label | escape }}"
-            data-refund-url="{{ routes.root_url }}policies/refund-policy"
-          >
-            {{ section.settings.fine_onetime }}
-            ·
-            <a href="{{ routes.root_url }}policies/refund-policy">{{ section.settings.refund_label }}</a>
-          </p>
-
-          {%- if section.blocks.size > 0 -%}
-            <div class="lym-buy__trust">
-              {%- for block in section.blocks -%}
-                {%- if block.type == 'trust' -%}
-                  <span {{ block.shopify_attributes }}>✓ {{ block.settings.text }}</span>
-                {%- endif -%}
-              {%- endfor -%}
+            <div class="lym-buy__atc">
+              <button type="button" class="lym-btn lym-btn--atc custom_hk_button fldr" data-lym-atc>
+                {{ section.settings.atc_label }}
+                <span class="lym-buy__guarantee guarantee-inline">
+                  <span class="guarantee-inline__text">✓ {{ section.settings.guarantee_line }}</span>
+                </span>
+              </button>
             </div>
+            <p
+              class="lym-buy__fine"
+              data-lym-fine
+              data-onetime-copy="{{ section.settings.fine_onetime | escape }}"
+              data-subscribe-copy="{{ section.settings.fine_subscribe | escape }}"
+              data-subscribe-fallback="{{ section.settings.fine_subscribe_fallback | escape }}"
+              data-refund-label="{{ section.settings.refund_label | escape }}"
+              data-refund-url="{{ routes.root_url }}policies/refund-policy"
+            >
+              {{ section.settings.fine_onetime }}
+              ·
+              <a href="{{ routes.root_url }}policies/refund-policy">{{ section.settings.refund_label }}</a>
+            </p>
+
+            {%- assign has_trust = false -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'trust' -%}{%- assign has_trust = true -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+            {%- if has_trust -%}
+              <div class="lym-buy__trust">
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'trust' -%}
+                    <span {{ block.shopify_attributes }}>✓ {{ block.settings.text }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            <p class="lym-buy__empty">Assign this template to a product, or pick a product in the section settings.</p>
           {%- endif -%}
-        {%- else -%}
-          <p style="margin-top:1.5rem">Assign this template to a product, or pick a product in the section settings.</p>
-        {%- endif -%}
+        </div>
       </div>
     </div>
   </section>
 
   {%- if section.settings.show_sticky_atc -%}
-    <div class="lym-sticky" data-lym-sticky aria-hidden="true">
+    <div class="lym-sticky updating_sticky_form" data-lym-sticky aria-hidden="true">
       <div class="lym-sticky__inner">
         <div class="lym-sticky__info">
-          <div data-lym-sticky-title>
-            {%- if section.settings.title != blank -%}
-              {{ section.settings.title }}
-            {%- elsif product != blank -%}
-              {{ product.title }}
-            {%- endif -%}
-          </div>
+          <div data-lym-sticky-title>{{ title_text }}</div>
           <div class="lym-sticky__price" data-lym-sticky-price>
             {%- if product != blank -%}{{ product.price | money }}{%- endif -%}
           </div>
@@ -291,197 +460,94 @@
   "tag": "section",
   "class": "lym-section-product-main",
   "settings": [
+    { "type": "header", "content": "Typography (Shopify stand-ins)" },
     {
-      "type": "product",
-      "id": "product",
-      "label": "Product override",
-      "info": "Leave blank on a product template to use the current product."
+      "type": "font_picker",
+      "id": "font_display",
+      "label": "Display (title) — closest to Castoro / Helvetica Now Display",
+      "default": "castoro_n4",
+      "info": "Lymphoria mobile titles use Castoro (Google, free). Desktop headings use Helvetica Now Display (Monotype, paid)."
     },
     {
-      "type": "image_picker",
-      "id": "fallback_image",
-      "label": "Fallback image"
+      "type": "font_picker",
+      "id": "font_body",
+      "label": "Body — closest to ABC Diatype",
+      "default": "assistant_n4",
+      "info": "Lymphoria body uses ABC Diatype (Dinamo, paid)."
     },
     {
-      "type": "text",
-      "id": "title",
-      "label": "Title override",
-      "info": "Leave blank to use the product title.",
-      "default": "Ayurvia® Sweep Capsules*"
+      "type": "font_picker",
+      "id": "font_ui",
+      "label": "UI / offers — closest to Instrument Sans",
+      "default": "assistant_n4",
+      "info": "Lymphoria offer UI uses Instrument Sans (Google, free). Clash Grotesk also appears (paid / Fontshare)."
     },
-    {
-      "type": "textarea",
-      "id": "subtitle",
-      "label": "Subtitle",
-      "default": "The daily three-fruit ritual that supports your gut’s natural sweep.*"
-    },
-    {
-      "type": "checkbox",
-      "id": "use_description_as_subtitle",
-      "label": "Use product description when subtitle is empty",
-      "default": false
-    },
-    {
-      "type": "text",
-      "id": "rating_text",
-      "label": "Rating text",
-      "default": "4.9 (128 reviews)"
-    },
-    {
-      "type": "checkbox",
-      "id": "bundle_filter",
-      "label": "Prefer Buy One / Two / Three style variants",
-      "default": true,
-      "info": "When a product has many variants, keep pack-style options. Otherwise all variants are shown."
-    },
-    {
-      "type": "text",
-      "id": "default_variant_id",
-      "label": "Default variant ID",
-      "info": "Optional. Otherwise Buy Two is preferred when present."
-    },
-    {
-      "type": "text",
-      "id": "badge_two",
-      "label": "Badge for Two / mid pack",
-      "default": "Most Popular"
-    },
-    {
-      "type": "text",
-      "id": "badge_three",
-      "label": "Badge for Three / large pack",
-      "default": "Free Shipping"
-    },
-    {
-      "type": "textarea",
-      "id": "selected_extras",
-      "label": "Extras under selected card",
-      "default": "Premium quality · Ships fast"
-    },
-    {
-      "type": "text",
-      "id": "plan_onetime_title",
-      "label": "One-time plan title",
-      "default": "One-Time Purchase"
-    },
-    {
-      "type": "text",
-      "id": "plan_onetime_bullet_1",
-      "label": "One-time bullet 1",
-      "default": "Free shipping on select packs"
-    },
-    {
-      "type": "text",
-      "id": "plan_onetime_bullet_2",
-      "label": "One-time bullet 2",
-      "default": "No free gifts"
-    },
-    {
-      "type": "text",
-      "id": "plan_onetime_bullet_3",
-      "label": "One-time bullet 3",
-      "default": "No member discount"
-    },
-    {
-      "type": "text",
-      "id": "plan_subscribe_title",
-      "label": "Subscribe plan title",
-      "default": "Subscribe & Save"
-    },
-    {
-      "type": "text",
-      "id": "plan_subscribe_bullet_1",
-      "label": "Subscribe bullet 1",
-      "default": "Member pricing"
-    },
-    {
-      "type": "text",
-      "id": "plan_subscribe_bullet_2",
-      "label": "Subscribe bullet 2",
-      "default": "Cancel anytime"
-    },
-    {
-      "type": "text",
-      "id": "gifts_label",
-      "label": "Gifts box label",
-      "default": "Subscribe & unlocked gifts"
-    },
-    {
-      "type": "text",
-      "id": "free_label",
-      "label": "Free label",
-      "default": "FREE"
-    },
-    {
-      "type": "text",
-      "id": "atc_label",
-      "label": "Add to cart label",
-      "default": "Add to Cart"
-    },
-    {
-      "type": "text",
-      "id": "guarantee_line",
-      "label": "Guarantee under ATC",
-      "default": "30-Day Money Back Guarantee"
-    },
-    {
-      "type": "text",
-      "id": "fine_onetime",
-      "label": "Fine print (one-time)",
-      "default": "One-time order, no subscription"
-    },
-    {
-      "type": "text",
-      "id": "fine_subscribe",
-      "label": "Fine print (subscribe)",
-      "default": "Subscription · cancel anytime"
-    },
-    {
-      "type": "text",
-      "id": "fine_subscribe_fallback",
-      "label": "Fine print when no selling plans",
-      "default": "Subscribe coming soon — adding as one-time for now"
-    },
-    {
-      "type": "text",
-      "id": "refund_label",
-      "label": "Refund link label",
-      "default": "Refund Terms"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_gallery_rail",
-      "label": "Show gallery text rail",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_sticky_atc",
-      "label": "Show sticky add to cart",
-      "default": true
-    }
+    { "type": "header", "content": "Announcement" },
+    { "type": "checkbox", "id": "show_announcement", "label": "Show announcement / countdown bar", "default": true },
+    { "type": "text", "id": "announcement_text", "label": "Announcement text", "default": "Limited offer — shop the ritual" },
+    { "type": "range", "id": "countdown_hours", "label": "Countdown hours (0 = hide)", "min": 0, "max": 72, "step": 1, "default": 2 },
+    { "type": "header", "content": "Product" },
+    { "type": "product", "id": "product", "label": "Product override" },
+    { "type": "image_picker", "id": "fallback_image", "label": "Fallback image" },
+    { "type": "text", "id": "title", "label": "Title override", "default": "Ayurvia® Sweep Capsules*" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "The daily three-fruit ritual that supports your gut’s natural sweep.*" },
+    { "type": "checkbox", "id": "use_description_as_subtitle", "label": "Use product description when subtitle empty", "default": false },
+    { "type": "text", "id": "rating_value", "label": "Rating value", "default": "4.9" },
+    { "type": "text", "id": "rating_adjective", "label": "Rating adjective", "default": "Excellent" },
+    { "type": "text", "id": "rating_count", "label": "Rating count label", "default": "128+ Reviews" },
+    { "type": "checkbox", "id": "show_save_overlay", "label": "Show SAVE overlay from compare-at", "default": true },
+    { "type": "checkbox", "id": "show_gallery_rail", "label": "Show desktop gallery text rail", "default": true },
+    { "type": "header", "content": "Sold bar & secondary CTA" },
+    { "type": "checkbox", "id": "show_sold_bar", "label": "Show sold progress bar", "default": true },
+    { "type": "range", "id": "sold_percent", "label": "Sold percent", "min": 1, "max": 99, "step": 1, "default": 93, "unit": "%" },
+    { "type": "text", "id": "secondary_btn_label", "label": "Secondary button label", "default": "See Nutrition Info" },
+    { "type": "url", "id": "secondary_btn_link", "label": "Secondary button link" },
+    { "type": "header", "content": "Bundles & plans" },
+    { "type": "checkbox", "id": "bundle_filter", "label": "Prefer Buy One / Two / Three style variants", "default": true },
+    { "type": "text", "id": "default_variant_id", "label": "Default variant ID" },
+    { "type": "text", "id": "badge_two", "label": "Badge for Two / mid pack", "default": "Most Popular" },
+    { "type": "text", "id": "badge_three", "label": "Badge for Three / large pack", "default": "Free Shipping" },
+    { "type": "text", "id": "plan_onetime_title", "label": "One-time plan title", "default": "One-Time Purchase" },
+    { "type": "text", "id": "plan_onetime_bullet_1", "label": "One-time bullet 1", "default": "Free shipping on select packs" },
+    { "type": "text", "id": "plan_onetime_bullet_2", "label": "One-time bullet 2", "default": "No free gifts" },
+    { "type": "text", "id": "plan_onetime_bullet_3", "label": "One-time bullet 3", "default": "No member discount" },
+    { "type": "text", "id": "plan_subscribe_title", "label": "Subscribe plan title", "default": "Subscribe & Save" },
+    { "type": "text", "id": "plan_subscribe_bullet_1", "label": "Subscribe bullet 1", "default": "Member pricing" },
+    { "type": "text", "id": "plan_subscribe_bullet_2", "label": "Subscribe bullet 2", "default": "Cancel anytime" },
+    { "type": "text", "id": "gifts_label", "label": "Gifts box label", "default": "Subscribe & unlocked gifts" },
+    { "type": "text", "id": "free_label", "label": "Free label", "default": "FREE" },
+    { "type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add to Cart" },
+    { "type": "text", "id": "guarantee_line", "label": "Guarantee under ATC", "default": "30-Day Money Back Guarantee" },
+    { "type": "text", "id": "fine_onetime", "label": "Fine print (one-time)", "default": "One-time order, no subscription" },
+    { "type": "text", "id": "fine_subscribe", "label": "Fine print (subscribe)", "default": "Subscription · cancel anytime" },
+    { "type": "text", "id": "fine_subscribe_fallback", "label": "Fine print when no selling plans", "default": "Subscribe coming soon — adding as one-time for now" },
+    { "type": "text", "id": "refund_label", "label": "Refund link label", "default": "Refund Terms" },
+    { "type": "checkbox", "id": "show_sticky_atc", "label": "Show sticky add to cart", "default": true }
   ],
   "blocks": [
     {
       "type": "rail_label",
       "name": "Gallery rail label",
+      "settings": [{ "type": "textarea", "id": "label", "label": "Label", "default": "Daily\nSweep*" }]
+    },
+    {
+      "type": "icon_benefit",
+      "name": "Icon benefit",
       "settings": [
-        { "type": "textarea", "id": "label", "label": "Label", "default": "Daily\nSweep*" }
+        { "type": "image_picker", "id": "icon", "label": "Icon image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Digestive flow support" },
+        { "type": "textarea", "id": "subline", "label": "Subline", "default": "Helps support your body’s natural digestive rhythm.*" }
       ]
     },
     {
       "type": "gift",
       "name": "Subscribe gift",
-      "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "Sweep Habit Tracker" }
-      ]
+      "settings": [{ "type": "text", "id": "title", "label": "Title", "default": "Sweep Habit Tracker" }]
     },
     {
       "type": "trust",
       "name": "Trust badge",
-      "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Plant-based formula" }
-      ]
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Plant-based formula" }]
     }
   ],
   "presets": [
@@ -491,6 +557,9 @@
         { "type": "rail_label", "settings": { "label": "Daily\nSweep*" } },
         { "type": "rail_label", "settings": { "label": "Three\nFruits" } },
         { "type": "rail_label", "settings": { "label": "Easy\nCapsules" } },
+        { "type": "icon_benefit", "settings": { "title": "Digestive flow support", "subline": "Helps support your body’s natural digestive rhythm.*" } },
+        { "type": "icon_benefit", "settings": { "title": "Everyday comfort", "subline": "Built for travel days, late shifts, and stalled routines.*" } },
+        { "type": "icon_benefit", "settings": { "title": "Easy capsules", "subline": "Two capsules with water — no bitter drops to work around." } },
         { "type": "gift", "settings": { "title": "Sweep Habit Tracker" } },
         { "type": "gift", "settings": { "title": "Morning Sweep Guide" } },
         { "type": "gift", "settings": { "title": "Free Shipping" } },

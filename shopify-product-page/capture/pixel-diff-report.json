@@ -1,0 +1,81 @@
+{
+  "fonts": {
+    "lymphoria": {
+      "headings_desktop": "Helvetica Now Display (Monotype — paid)",
+      "body": "ABC Diatype (Dinamo — paid)",
+      "ui_offers_mobile": "Instrument Sans (Google — free)",
+      "title_mobile": "Castoro (Google — free)",
+      "also": "Clash Grotesk (paid; Fontshare has a free license variant), Inter/Cabin on some Intelligems variants"
+    },
+    "pack_standins": {
+      "display_font_picker": "castoro_n4 (Shopify) / Castoro Google in preview",
+      "body_font_picker": "assistant_n4",
+      "ui_font_picker": "assistant_n4 (Instrument Sans loaded in preview via Google Fonts)"
+    }
+  },
+  "apps": [
+    "Alia (popup)",
+    "Intelligems (A/B / price testing)",
+    "Yotpo",
+    "Judge.me",
+    "Okendo",
+    "Klaviyo",
+    "Microsoft Clarity",
+    "Google Analytics/GTM",
+    "Meta Pixel",
+    "Ninja offer widget"
+  ],
+  "note": "Desktop Intelligems variant uses ninja_compliant_pdp; mobile uses classic product_lp + ninja-offer. Diffs include intentional image/copy/font substitutions.",
+  "mobile": {
+    "buy_box": {
+      "w": 390,
+      "h": 1117,
+      "mismatched": 145821,
+      "pct": 33.47,
+      "note": "includes image/copy/font pixels"
+    },
+    "above_fold_1800px": {
+      "w": 390,
+      "h": 1800,
+      "mismatched": 306697,
+      "pct": 43.69,
+      "note": "includes image/copy/font pixels"
+    },
+    "sections_captured": [
+      "buy",
+      "why",
+      "ingredients",
+      "howto",
+      "comparison",
+      "reviews",
+      "guarantee",
+      "faq"
+    ]
+  },
+  "desktop": {
+    "buy_box": {
+      "w": 1440,
+      "h": 1085,
+      "mismatched": 464900,
+      "pct": 29.76,
+      "note": "includes image/copy/font pixels"
+    },
+    "above_fold_1400px": {
+      "w": 1440,
+      "h": 1400,
+      "mismatched": 595412,
+      "pct": 29.53,
+      "note": "includes image/copy/font pixels"
+    },
+    "sections_captured": [
+      "buy",
+      "why",
+      "ingredients",
+      "howto",
+      "comparison",
+      "reviews",
+      "guarantee",
+      "faq"
+    ]
+  }
+}

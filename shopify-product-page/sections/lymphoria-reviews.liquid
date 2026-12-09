@@ -1,7 +1,7 @@
 {{ 'lymphoria-product.css' | asset_url | stylesheet_tag }}
 
 <div class="lym-pdp">
-  <section class="lym-section lym-section--forest" data-lym-reviews>
+  <section class="lym-section lym-section--forest" id="lym-reviews" data-lym-reviews>
     <div class="lym-width">
       <h2 class="lym-section__title lym-display" style="color:#fff">{{ section.settings.title }}</h2>
       {% if section.settings.note != blank %}
