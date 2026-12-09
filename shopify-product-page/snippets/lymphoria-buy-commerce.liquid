@@ -1,0 +1,423 @@
+{%- comment -%}
+  Buy-box commerce stack (offers → ATC → trust). Expects `product` and `section` in scope.
+{%- endcomment -%}
+
+<script type="application/json" data-lym-product-json>
+  {{ product | json }}
+</script>
+
+<div
+  id="ninja-offer-ninja_offer_main"
+  class="ninja-offer ninja-offer--design-v1"
+  data-lym-offers
+  data-mode="one"
+  data-selected="2"
+>
+  <div class="ninja-offer__cards lym-offers" role="radiogroup" aria-label="Bundle options">
+    {%- assign offer_index = 0 -%}
+    {%- for variant in product.variants -%}
+      {%- liquid
+        assign label = variant.option1 | default: variant.title
+        assign show_variant = true
+        if section.settings.bundle_filter
+          assign down = label | downcase
+          unless down contains 'buy' or down contains 'pack' or down contains 'bottle' or down contains 'one' or down contains 'two' or down contains 'three' or down contains '1' or down contains '2' or down contains '3'
+            if product.variants.size > 6
+              assign show_variant = false
+            endif
+          endunless
+        endif
+      -%}
+      {%- if show_variant -%}
+        {%- liquid
+          assign offer_index = offer_index | plus: 1
+          assign badge = ''
+          assign is_default = false
+          assign show_ship_tag = false
+          assign down = label | downcase
+          if down contains 'two' or down contains '2'
+            assign badge = section.settings.badge_two
+            assign is_default = true
+          elsif down contains 'three' or down contains '3'
+            assign badge = section.settings.badge_three
+            assign show_ship_tag = true
+          endif
+          if section.settings.default_variant_id != blank and variant.id == section.settings.default_variant_id
+            assign is_default = true
+          endif
+          assign save_cents = 0
+          if variant.compare_at_price > variant.price
+            assign save_cents = variant.compare_at_price | minus: variant.price
+          endif
+          assign vimg = variant.featured_media
+          if vimg == blank
+            assign vimg = product.featured_media
+          endif
+        -%}
+        <div
+          class="ninja-offer__card lym-offer{% if is_default %} is-active is-selected{% endif %}"
+          role="radio"
+          tabindex="0"
+          aria-checked="{% if is_default %}true{% else %}false{% endif %}"
+          data-index="{{ offer_index }}"
+          data-option="{{ label | escape }}"
+          data-variant-id="{{ variant.id }}"
+          data-price="{{ variant.price }}"
+          data-compare="{{ variant.compare_at_price | default: 0 }}"
+          {% if is_default %}data-default="true"{% endif %}
+          {% unless variant.available %}aria-disabled="true"{% endunless %}
+        >
+          {%- if badge != blank -%}
+            <span class="ninja-offer__badge">{{ badge }}</span>
+          {%- endif -%}
+          <div class="ninja-offer__head">
+            <div class="ninja-offer__media">
+              {%- if vimg -%}
+                {{
+                  vimg
+                  | image_url: width: 200
+                  | image_tag: loading: 'lazy', class: 'ninja-offer__img', alt: '', widths: '100,200'
+                }}
+              {%- else -%}
+                <span class="lym-offer__img-ph" aria-hidden="true"></span>
+              {%- endif -%}
+            </div>
+            <div class="ninja-offer__info">
+              <p class="ninja-offer__title">{{ label }}</p>
+              {%- if save_cents > 0 -%}
+                <p class="ninja-offer__save">
+                  <span class="ninja-one">You save {{ save_cents | money }}</span>
+                </p>
+              {%- endif -%}
+              {%- if show_ship_tag and section.settings.free_shipping_tag != blank -%}
+                <span class="ninja-offer__tag">{{ section.settings.free_shipping_tag }}</span>
+              {%- endif -%}
+            </div>
+            <div class="ninja-offer__prices">
+              <span class="ninja-offer__price ninja-one">{{ variant.price | money }}</span>
+              {%- if variant.compare_at_price > variant.price -%}
+                <s class="ninja-offer__compare ninja-one">{{ variant.compare_at_price | money }}</s>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- comment -%} Free-gift rows inside card (shown when selected via CSS) {%- endcomment -%}
+          {%- assign card_gifts = false -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'card_gift' and block.settings.offer_index == offer_index -%}
+              {%- assign card_gifts = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if card_gifts -%}
+            <div class="ninja-offer__gift-list">
+              <div class="ninja-offer__gift-inner">
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'card_gift' and block.settings.offer_index == offer_index -%}
+                    <div class="ninja-offer__gift-row" {{ block.shopify_attributes }}>
+                      <svg class="ninja-offer__check" width="14" height="15" viewBox="0 0 14 15" aria-hidden="true">
+                        <circle cx="7" cy="7.5" r="7" fill="#085431"></circle>
+                        <path d="M4 7.6l2 2 4-4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                      <div>
+                        <p class="ninja-offer__gift-title">{{ block.settings.title }}</p>
+                        {%- if block.settings.subline != blank -%}
+                          <p class="ninja-offer__gift-sub">{{ block.settings.subline }}</p>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} Good Choice nudge — one per offer index {%- endcomment -%}
+  <div class="ninja-offer__nudges" data-lym-nudges>
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'nudge' -%}
+        <div
+          class="ninja-offer__nudge"
+          data-nudge="{{ block.settings.offer_index }}"
+          {% unless block.settings.offer_index == 2 %}hidden{% endunless %}
+          {{ block.shopify_attributes }}
+        >
+          <p class="ninja-offer__nudge-title">{{ block.settings.title }}</p>
+          <p class="ninja-offer__nudge-text">{{ block.settings.body }}</p>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} GIFTS UNLOCKED tiered row {%- endcomment -%}
+  {%- assign has_tier_gifts = false -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'tier_gift' -%}{%- assign has_tier_gifts = true -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if has_tier_gifts -%}
+    <div class="ninja-offer__gifts" data-lym-tier-gifts>
+      <p class="ninja-offer__gifts-heading">{{ section.settings.gifts_label }}</p>
+      <div class="ninja-offer__gifts-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tier_gift' -%}
+            <div
+              class="ninja-gift{% if block.settings.unlock_at > 2 %} is-locked{% endif %}"
+              data-unlock="{{ block.settings.unlock_at }}"
+              {{ block.shopify_attributes }}
+            >
+              <div class="ninja-gift__content">
+                <div class="ninja-gift__media">
+                  {%- if block.settings.image != blank -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 160
+                      | image_tag: loading: 'lazy', class: 'ninja-gift__img', alt: block.settings.title
+                    }}
+                  {%- else -%}
+                    <span class="lym-offer__img-ph" style="width:46px;height:46px" aria-hidden="true"></span>
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.compare_price != blank -%}
+                  <p class="ninja-gift__price">{{ block.settings.compare_price }}</p>
+                {%- endif -%}
+                <p class="ninja-gift__name">
+                  <span class="free_item_label">FREE </span>
+                  {{ block.settings.title }}
+                </p>
+              </div>
+              <div class="ninja-gift__lock" aria-hidden="true">
+                <svg class="ninja-gift__lock-icon" width="24" height="33" viewBox="0 0 24 33" aria-hidden="true">
+                  <path d="M6 13V9a6 6 0 0 1 12 0v4" fill="none" stroke="#085431" stroke-width="2.6"></path>
+                  <rect x="1" y="13" width="22" height="19" rx="3" fill="#085431"></rect>
+                  <circle cx="12" cy="21" r="2.4" fill="#fff"></circle>
+                  <rect x="11" y="22" width="2" height="5" rx="1" fill="#fff"></rect>
+                </svg>
+                <span class="ninja-gift__lock-text">Locked</span>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{%- if section.settings.made_in_usa_text != blank -%}
+  <div class="formula-badge">
+    <svg class="formula-badge__flag" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true">
+      <rect width="22" height="15" fill="#fff"></rect>
+      <rect width="22" height="2" y="0" fill="#B22234"></rect>
+      <rect width="22" height="2" y="4" fill="#B22234"></rect>
+      <rect width="22" height="2" y="8" fill="#B22234"></rect>
+      <rect width="22" height="2" y="12" fill="#B22234"></rect>
+      <rect width="9" height="8" fill="#3C3B6E"></rect>
+    </svg>
+    <p class="formula-badge__text">{{ section.settings.made_in_usa_text }}</p>
+  </div>
+{%- endif -%}
+
+  <div class="ninja-offer__purchase lym-plans" data-lym-plans>
+    <button type="button" class="ninja-offer__purchase-opt lym-plan is-active is-selected" data-plan="onetime">
+      <span class="ninja-offer__purchase-title lym-plan__title">{{ section.settings.plan_onetime_title }}</span>
+      <span class="ninja-offer__purchase-sub lym-plan__price" data-lym-plan-price="onetime">
+        {%- if product.selected_or_first_available_variant -%}
+          {{ product.selected_or_first_available_variant.price | money }}
+        {%- endif -%}
+      </span>
+    </button>
+    <button type="button" class="ninja-offer__purchase-opt lym-plan" data-plan="subscribe">
+      <span class="ninja-offer__purchase-title lym-plan__title">{{ section.settings.plan_subscribe_title }}</span>
+      <span class="ninja-offer__purchase-sub lym-plan__price" data-lym-plan-price="subscribe">—</span>
+    </button>
+  </div>
+
+
+
+<div class="in_stock_text" data-lym-delivery data-offset-days="{{ section.settings.delivery_offset_days | default: 3 }}">
+  <span class="stock_outer"><span class="stock_inner"></span></span>
+  <p>
+    <span class="stock_text_prefix">Order now for delivery by:</span>
+    <span class="stock_date" data-lym-delivery-date>—</span>
+  </p>
+</div>
+
+<div class="ninja-atc" id="ninja-atc-main" data-lym-atc-wrap>
+  <button type="button" class="ninja-atc__btn custom_hk_button fldr" data-lym-atc data-lym-main-atc>
+    <span class="ninja-atc__label">
+      <span class="ninja-atc__price" data-lym-atc-label>
+        {{ section.settings.atc_label }}
+        {%- if product.selected_or_first_available_variant -%}
+          &nbsp;– {{ product.selected_or_first_available_variant.price | money }}
+          {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
+            <s data-lym-atc-compare>{{ product.selected_or_first_available_variant.compare_at_price | money }}</s>
+          {%- else -%}
+            <s data-lym-atc-compare hidden></s>
+          {%- endif -%}
+        {%- endif -%}
+      </span>
+    </span>
+    <span class="ninja-atc__note">
+      <span class="ninja-atc__note-text">✓ {{ section.settings.guarantee_line }}</span>
+    </span>
+  </button>
+</div>
+
+<div
+  class="croo-cdt__bar lym-atc-countdown"
+  data-lym-atc-countdown
+  data-lym-countdown-hours="{{ section.settings.atc_countdown_hours }}"
+>
+  <span class="croo-cdt__title">{{ section.settings.atc_countdown_text }}</span>
+  <div class="croo-cdt__timer">
+    <div class="croo-cdt__unit"><span class="croo-cdt__value" data-lym-cd="h">00</span><span class="croo-cdt__label">HRS</span></div>
+    <div class="croo-cdt__unit"><span class="croo-cdt__value" data-lym-cd="m">00</span><span class="croo-cdt__label">MINS</span></div>
+    <div class="croo-cdt__unit"><span class="croo-cdt__value" data-lym-cd="s">00</span><span class="croo-cdt__label">SECS</span></div>
+  </div>
+</div>
+
+{%- comment -%} Lymphoria shows this strip under ATC in the captured A/B even on one-time. {%- endcomment -%}
+<div class="two-icons-text-block">
+  <div class="two-icons-text-block__item">
+    <span class="two-icons-text-block__text">{{ section.settings.refills_text }}</span>
+  </div>
+  <span class="two-icons-text-block__separator" aria-hidden="true">|</span>
+  <div class="two-icons-text-block__item">
+    <span class="two-icons-text-block__text">{{ section.settings.cancel_text }}</span>
+  </div>
+</div>
+
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <div class="payment_iocns_pdp payicon lym-payment-icons">
+    {%- for type in shop.enabled_payment_types -%}
+      {{ type | payment_type_svg_tag }}
+    {%- endfor -%}
+  </div>
+{%- else -%}
+  <div class="payment_iocns_pdp payicon lym-payment-icons lym-payment-icons--placeholder" aria-hidden="true">
+    <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Shop Pay</span><span>PayPal</span>
+  </div>
+{%- endif -%}
+
+{%- if section.settings.guarantee_card_title != blank -%}
+  <div class="guarantee-wbz">
+    <div class="guarantee-wbz__icon" aria-hidden="true">
+      {%- if section.settings.guarantee_card_image != blank -%}
+        {{
+          section.settings.guarantee_card_image
+          | image_url: width: 138
+          | image_tag: loading: 'lazy', alt: ''
+        }}
+      {%- else -%}
+        <div class="lym-offer__img-ph" style="width:69px;height:69px;border-radius:50%"></div>
+      {%- endif -%}
+    </div>
+    <div class="guarantee-wbz__content">
+      <p class="guarantee-wbz__heading">{{ section.settings.guarantee_card_title }}</p>
+      <p class="guarantee-wbz__text">{{ section.settings.guarantee_card_body }}</p>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- assign has_carousel = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'carousel_review' -%}{%- assign has_carousel = true -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if has_carousel -%}
+  <div class="review-card-slider-wrap" data-lym-review-carousel>
+    <button type="button" class="lym-carousel__prev" data-lym-carousel-prev aria-label="Previous review">‹</button>
+    <div class="lym-carousel__track">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'carousel_review' -%}
+          <article class="review-card{% unless forloop.first %} is-hidden{% endunless %}" data-lym-carousel-slide {{ block.shopify_attributes }}>
+            <div class="review-card__content">
+              <div class="review-card__top">
+                <span class="review-card__rating">{{ block.settings.rating }}</span>
+                <div class="review-card__stars" aria-hidden="true">★★★★★</div>
+              </div>
+              <p class="review-card__text">{{ block.settings.body }}</p>
+              <p class="review-card__name">{{ block.settings.name }}</p>
+              {%- if block.settings.tag != blank -%}
+                <span class="review-card__tag">{{ block.settings.tag }}</span>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <button type="button" class="lym-carousel__next" data-lym-carousel-next aria-label="Next review">›</button>
+  </div>
+{%- endif -%}
+
+{%- comment -%} Tabbed FAQs / What To Expect / Reviews {%- endcomment -%}
+{%- assign has_tabs = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'tab_faq' or block.type == 'tab_expect' or block.type == 'tab_review' -%}
+    {%- assign has_tabs = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if has_tabs -%}
+  <div class="tmtabs" data-lym-tabs>
+    <div class="tmtabs__tabs" role="tablist">
+      <button type="button" class="tmtabs__tab" data-tab-trigger="faq" aria-selected="true">FAQS</button>
+      <button type="button" class="tmtabs__tab" data-tab-trigger="expect" aria-selected="false">What To Expect</button>
+      <button type="button" class="tmtabs__tab" data-tab-trigger="reviews" aria-selected="false">Reviews</button>
+    </div>
+    <div class="tmtabs__card">
+      <div class="tmtabs__panel is-active" data-tab-panel="faq" data-lym-faq>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tab_faq' -%}
+            <div class="lym-faq-item tmtabs__faq{% if forloop.first %} is-open{% endif %}" data-lym-faq-item {{ block.shopify_attributes }}>
+              <button type="button" class="lym-faq-item__q" data-lym-faq-toggle>
+                {{ block.settings.question }} <span>+</span>
+              </button>
+              <div class="lym-faq-item__a" data-lym-faq-answer {% unless forloop.first %}hidden{% endunless %}>
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="tmtabs__panel" data-tab-panel="expect" hidden>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tab_expect' -%}
+            <article class="tmtabs__step" {{ block.shopify_attributes }}>
+              <h3 class="tmtabs__step-title">{{ block.settings.title }}</h3>
+              <p class="tmtabs__step-body">{{ block.settings.body }}</p>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="tmtabs__panel" data-tab-panel="reviews" hidden>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tab_review' -%}
+            <article class="tmtabs__review" {{ block.shopify_attributes }}>
+              <div aria-hidden="true">★★★★★</div>
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.body }}</p>
+              <p class="tmtabs__review-name">{{ block.settings.name }}</p>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+<p
+  class="lym-buy__fine"
+  data-lym-fine
+  data-onetime-copy="{{ section.settings.fine_onetime | escape }}"
+  data-subscribe-copy="{{ section.settings.fine_subscribe | escape }}"
+  data-subscribe-fallback="Subscribe coming soon — adding as one-time for now"
+  data-refund-label="Refund Terms"
+  data-refund-url="{{ routes.root_url }}policies/refund-policy"
+>
+  {{ section.settings.fine_onetime }}
+  ·
+  <a href="{{ routes.root_url }}policies/refund-policy">Refund Terms</a>
+</p>

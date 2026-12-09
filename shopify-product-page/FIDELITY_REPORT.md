@@ -1,54 +1,47 @@
-# Fidelity pass — DOM/CSS capture + pixelmatch
+# Fidelity pass — buy-box below-fold + sticky fix
 
 **Date:** 2026-12-09  
 **Source:** https://lymphoria.co/products/natures-sunrise-lymphatic-drainage-supplement  
-**Method:** Playwright (Mac UA desktop 1440 / iPhone UA mobile 390), wait for JS, hide Alia/OneTrust overlays, dump DOM + stylesheets + computed styles, then port class structure under `.lym-pdp`.
+**Method:** Ported Lymphoria DOM/CSS under `.lym-pdp`, static `preview/index.html`, Playwright screenshots, `pixelmatch` (raw + photo-masked).
 
-## Fonts
+## This pass
 
-| Role on Lymphoria | Font | License |
-|-------------------|------|---------|
-| Body | **ABC Diatype** | Dinamo — **paid** |
-| Desktop headings | **Helvetica Now Display** | Monotype — **paid** |
-| Mobile product title | **Castoro** | Google Fonts — **free** |
-| Offer / UI (mobile ninja-offer) | **Instrument Sans** | Google Fonts — **free** |
-| Also seen | Clash Grotesk; Inter/Cabin on some Intelligems variants | Clash paid (Fontshare free variant exists) |
+1. **Sticky ATC** — observes main ATC (`[data-lym-main-atc]`) via scroll position; shows only after ATC scrolls fully above the viewport (no mid-bundle overlay). Verified: top/mid hidden, bottom visible.
+2. **Bundle cards** — variant image, title, You save, selected-card gift rows, Most Popular / Best Deal badges, compare-at strike, Free Shipping tag (settings + `card_gift` blocks).
+3. **Buy-box stack** — Good Choice nudges, GIFTS UNLOCKED tiers, Made in USA, delivery-by date (offset setting), ATC with price + strike + guarantee, countdown under ATC, Refills|Cancel, payment icons / placeholders, guarantee card, review carousel, tabbed FAQ / What To Expect / Reviews.
+4. **One-time / subscribe** — ninja `purchase-opt` grid after Made in USA (Lymphoria `subscription_landing` slot); JS syncs `data-mode` + plan prices.
+5. **Below-fold** — existing why / ingredients / how-to / comparison / reviews / guarantee / FAQ sections retained; full-page side-by-sides regenerated at 390 and 1440.
 
-**Pack stand-ins (font_picker):** `castoro_n4` (display), `assistant_n4` (body + UI). Preview also loads Google **Castoro** + **Instrument Sans**.
+## Theme check
 
-## Third-party apps detected
+`shopify theme check` — **no offenses**.
 
-Alia (discount popup), **Intelligems** (A/B / price testing — desktop served `ninja_compliant_pdp`, mobile served classic `product_lp` + ninja-offer), Yotpo, Judge.me, Okendo, Klaviyo, Microsoft Clarity, Google Analytics/GTM, Meta Pixel, Ninja offer widget.
-
-## Pixelmatch (raw, includes photos/copy/fonts)
+## Pixelmatch
 
 | Viewport | Region | Diff % | Artifact |
 |----------|--------|--------|----------|
-| Mobile 390 | Buy box | **26.86%** | `artifacts/diff-mobile390-buy.png` |
-| Mobile 390 | Above-fold ~1800px | **31.95%** | `artifacts/diff-mobile390-abovefold.png` |
-| Desktop 1440 | Buy box | **31.56%** | `artifacts/diff-desktop1440-buy.png` |
-| Desktop 1440 | Above-fold ~1400px | **38.08%** | `artifacts/diff-desktop1440-abovefold.png` |
-| Mobile 390 | Buy box, photo zones masked | **14.72%** | `artifacts/diff-mobile390-buy-masked.png` |
-| Desktop 1440 | Buy box, photo zones masked | **7.81%** | `artifacts/diff-desktop1440-buy-masked.png` |
+| Mobile 390 | Buy box | **34.64%** | `artifacts/diff-mobile390-buy.png` |
+| Mobile 390 | Above-fold ~1800px | **30.38%** | `artifacts/diff-mobile390-abovefold.png` |
+| Desktop 1440 | Buy box | **23.12%** | `artifacts/diff-desktop1440-buy.png` |
+| Desktop 1440 | Above-fold ~1400px | **26.51%** | `artifacts/diff-desktop1440-abovefold.png` |
+| Mobile 390 | Buy box, photo-masked | **31.79%** | `artifacts/diff-mobile390-buy-masked.png` |
+| Desktop 1440 | Buy box, photo-masked | **21.29%** | `artifacts/diff-desktop1440-buy-masked.png` |
 
-Side-by-sides: `artifacts/compare-mobile-390.png`, `compare-desktop-1440.png`, `compare-mobile-buy.png`, `compare-desktop-buy.png` (also under `/opt/cursor/artifacts/`).
+Side-by-sides: `artifacts/compare-mobile-buy.png`, `compare-desktop-buy.png`, `compare-mobile-390.png`, `compare-desktop-1440.png` (also under `/opt/cursor/artifacts/`).
 
-## What still differs (expected vs gaps)
+### Reading the numbers
 
-**Expected / intentional**
+- Raw diffs still include **photos → placeholders**, **Lymphoria copy/prices/Cyber Week chrome**, **paid fonts → Castoro / Instrument Sans / Assistant**, and desktop **Intelligems `ninja_compliant_pdp` ≠ mobile `product_lp`** structure.
+- Mobile buy % rose vs the prior incomplete buy-box crop because this pass adds the full below-ATC stack (toggle, gifts, tabs) while Lymphoria gift/review imagery still differs; desktop buy improved (**31.56% → 23.12%**).
+- Sticky regression check is behavioral (not in pixel %): mid-bundle overlay fixed.
 
-- Photos → placeholders; Lymphoria copy/prices/review counts → Ayurvia settings defaults  
-- Paid fonts → Castoro / Instrument Sans / Assistant  
-- Site header, logo, cart icon, Cyber Week theme chrome  
-- Alia toast, delivery-estimate apps, review-widget chrome  
+## Sticky verification
 
-**Structural / interactive remaining**
+| Viewport | At top | ATC centered | Past ATC (page bottom) |
+|----------|--------|--------------|------------------------|
+| Mobile | hidden | hidden | visible |
+| Desktop | hidden | hidden | visible |
 
-- Desktop Intelligems variant is a different section (`ninja_compliant_pdp`) than the mobile `product_lp` we primarily ported; desktop 1:1 to *that* A/B would need a second alternate template or runtime switch  
-- Some Lymphoria gift-row / subscribe-mode price dual display (`ninja-sub` vs `ninja-one`) is only partially mirrored  
-- Icon benefit SVGs are generic stand-ins (merchant should upload icons)  
-- Sticky ATC + accordion + gallery thumbs + bundle cards + sold bar + countdown are implemented; exact pixel spacing still drifts where ported CSS fights host theme resets  
+## Fonts / apps
 
-## Capture files
-
-`capture/mobile390-meta.json`, `desktop1440-meta.json`, `*-computed.json`, plus `/tmp/lymphoria-dom-capture/*` (DOM HTML, focused CSS, full CSS dumps).
+Unchanged from prior report (Castoro / Instrument Sans / Assistant stand-ins; Alia, Intelligems, Yotpo, etc. on Lymphoria).

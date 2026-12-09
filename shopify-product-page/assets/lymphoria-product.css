@@ -642,3 +642,49 @@
     line-height: 40px;
   }
 }
+
+
+/* Tier gifts lock/unlock */
+.lym-pdp .ninja-gift { position: relative; text-align: center; }
+.lym-pdp .ninja-gift__lock {
+  display: none;
+  position: absolute; inset: 0;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 4px;
+  background: rgba(254,249,242,.72);
+  backdrop-filter: blur(2px);
+  font-size: 11px; font-weight: 600; color: #123f29;
+}
+.lym-pdp .ninja-gift.is-locked .ninja-gift__lock { display: flex; }
+.lym-pdp .ninja-gift.is-locked .ninja-gift__content { filter: blur(1.5px); opacity: .55; }
+.lym-pdp .ninja-offer__tag {
+  display: inline-block; margin-top: 4px;
+  font-size: 11px; font-weight: 600; color: #199b62;
+}
+.lym-pdp .two-icons-text-block {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-top: 12px; font-size: 13px; color: #123f29;
+}
+.lym-pdp .croo-cdt__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 10px; padding: 10px 12px;
+  background: #f3ebe0; border-radius: 4px; font-size: 13px;
+}
+.lym-pdp .croo-cdt__timer { display: flex; gap: 8px; }
+.lym-pdp .croo-cdt__unit { text-align: center; }
+.lym-pdp .croo-cdt__value { display: block; font-weight: 700; font-size: 16px; }
+.lym-pdp .croo-cdt__label { font-size: 10px; letter-spacing: .04em; opacity: .7; }
+.lym-pdp .ninja-atc__btn {
+  width: 100%; border: 0; cursor: pointer;
+  background: linear-gradient(270deg, #061a10 0%, #154830 100%);
+  color: #fff; border-radius: 6px; padding: 16px 18px;
+  font: inherit; font-weight: 600;
+}
+.lym-pdp .formula-badge {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 18px; font-size: 13px; color: #123f29;
+}
+
+.lym-pdp .ninja-offer__purchase { margin: 16px 0 8px; }
+.lym-pdp .landing_product_info .ninja-offer__purchase { max-width: 100%; }
+

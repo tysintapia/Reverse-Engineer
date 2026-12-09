@@ -1,66 +1,66 @@
 {
-  "fonts": {
-    "lymphoria": {
-      "headings_desktop": "Helvetica Now Display (Monotype — paid)",
-      "body": "ABC Diatype (Dinamo — paid)",
-      "ui_offers_mobile": "Instrument Sans (Google — free)",
-      "title_mobile": "Castoro (Google — free)",
-      "also": "Clash Grotesk (paid; Fontshare has a free license variant), Inter/Cabin on some Intelligems variants"
+  "sticky": {
+    "mobile": {
+      "ok": true,
+      "midVisible": false,
+      "bottomVisible": true,
+      "topVisible": false
     },
-    "pack_standins": {
-      "display_font_picker": "castoro_n4 (Shopify) / Castoro Google in preview",
-      "body_font_picker": "assistant_n4",
-      "ui_font_picker": "assistant_n4 (Instrument Sans loaded in preview via Google Fonts)"
+    "desktop": {
+      "ok": true,
+      "midVisible": false,
+      "bottomVisible": true,
+      "topVisible": false
     }
   },
-  "apps": [
-    "Alia (popup)",
-    "Intelligems (A/B / price testing)",
-    "Yotpo",
-    "Judge.me",
-    "Okendo",
-    "Klaviyo",
-    "Microsoft Clarity",
-    "Google Analytics/GTM",
-    "Meta Pixel",
-    "Ninja offer widget"
-  ],
-  "note": "Desktop Intelligems variant uses ninja_compliant_pdp; mobile uses classic product_lp + ninja-offer. Diffs include intentional image/copy/font substitutions.",
-  "mobile": {
-    "buy_box": {
+  "diffs": {
+    "mobileBuy": {
+      "mismatched": 311133,
+      "pixels": 898170,
+      "pct": 34.64,
       "w": 390,
-      "h": 1519,
-      "mismatched": 159103,
-      "pct": 26.86
+      "h": 2303,
+      "outPath": "/workspace/shopify-product-page/artifacts/diff-mobile390-buy.png"
     },
-    "above_fold": {
+    "desktopBuy": {
+      "mismatched": 464782,
+      "pixels": 2010240,
+      "pct": 23.12,
+      "w": 1440,
+      "h": 1396,
+      "outPath": "/workspace/shopify-product-page/artifacts/diff-desktop1440-buy.png"
+    },
+    "mobileAboveFold": {
+      "mismatched": 213299,
+      "pixels": 702000,
+      "pct": 30.38,
       "w": 390,
       "h": 1800,
-      "mismatched": 224281,
-      "pct": 31.95
-    }
-  },
-  "desktop": {
-    "buy_box": {
-      "w": 1440,
-      "h": 916,
-      "mismatched": 416304,
-      "pct": 31.56
+      "outPath": "/workspace/shopify-product-page/artifacts/diff-mobile390-abovefold.png"
     },
-    "above_fold": {
+    "desktopAboveFold": {
+      "mismatched": 534491,
+      "pixels": 2016000,
+      "pct": 26.51,
       "w": 1440,
       "h": 1400,
-      "mismatched": 767782,
-      "pct": 38.08
+      "outPath": "/workspace/shopify-product-page/artifacts/diff-desktop1440-abovefold.png"
+    },
+    "mobileBuyMasked": {
+      "mismatched": 285505,
+      "pixels": 898170,
+      "pct": 31.79,
+      "w": 390,
+      "h": 2303,
+      "outPath": "/workspace/shopify-product-page/artifacts/diff-mobile390-buy-masked.png"
+    },
+    "desktopBuyMasked": {
+      "mismatched": 427970,
+      "pixels": 2010240,
+      "pct": 21.29,
+      "w": 1440,
+      "h": 1396,
+      "outPath": "/workspace/shopify-product-page/artifacts/diff-desktop1440-buy-masked.png"
     }
-  },
-  "remaining_diff_causes": [
-    "Product photography vs placeholders",
-    "Lymphoria copy/prices/review counts vs Ayurvia defaults",
-    "Proprietary fonts (Helvetica Now Display, ABC Diatype) vs Castoro/Instrument Sans/Assistant",
-    "Desktop Intelligems A/B (ninja_compliant_pdp) differs from mobile product_lp structure",
-    "Third-party widgets (Alia toast, Yotpo/Judge.me chrome, delivery estimate apps)",
-    "Header/logo/announcement theme chrome outside product template"
-  ],
-  "updated": "2026-12-09T20:37:28.629Z"
+  }
 }

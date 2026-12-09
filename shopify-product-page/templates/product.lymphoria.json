@@ -7,13 +7,12 @@
         "subtitle": "The daily three-fruit ritual that supports your gut\u2019s natural sweep.*",
         "bundle_filter": true,
         "badge_two": "Most Popular",
-        "badge_three": "Free Shipping",
+        "badge_three": "Best Deal",
         "plan_onetime_title": "One-Time Purchase",
         "plan_subscribe_title": "Subscribe & Save",
-        "atc_label": "Add to Cart",
+        "atc_label": "Add To Cart",
         "guarantee_line": "30-Day Money Back Guarantee",
         "show_sticky_atc": true,
-        "show_gallery_rail": true,
         "rating_value": "4.9",
         "rating_adjective": "Excellent",
         "rating_count": "128+ Reviews",
@@ -26,7 +25,17 @@
         "secondary_btn_label": "See Nutrition Info",
         "font_display": "castoro_n4",
         "font_body": "assistant_n4",
-        "font_ui": "assistant_n4"
+        "font_ui": "assistant_n4",
+        "free_shipping_tag": "Free Shipping",
+        "gifts_label": "GIFTS UNLOCKED",
+        "made_in_usa_text": "Made in USA With Globally Sourced Ingredients",
+        "delivery_offset_days": 3,
+        "atc_countdown_text": "Limited offer \u2014 ends soon",
+        "atc_countdown_hours": 4,
+        "refills_text": "Refills Ship Every 30 Days",
+        "cancel_text": "Cancel Anytime",
+        "guarantee_card_title": "30-Day Guarantee",
+        "guarantee_card_body": "Feel the difference within 30 days or we'll make it right."
       },
       "blocks": {
         "rail_1": {
@@ -45,24 +54,6 @@
           "type": "rail_label",
           "settings": {
             "label": "Easy\nCapsules"
-          }
-        },
-        "gift_1": {
-          "type": "gift",
-          "settings": {
-            "title": "Sweep Habit Tracker"
-          }
-        },
-        "gift_2": {
-          "type": "gift",
-          "settings": {
-            "title": "Morning Sweep Guide"
-          }
-        },
-        "gift_3": {
-          "type": "gift",
-          "settings": {
-            "title": "Free Shipping"
           }
         },
         "trust_1": {
@@ -103,6 +94,132 @@
             "title": "Easy capsules",
             "subline": "Two capsules with water \u2014 no bitter drops to work around."
           }
+        },
+        "cg2": {
+          "type": "card_gift",
+          "settings": {
+            "offer_index": 2,
+            "title": "FREE Sweep Habit Tracker",
+            "subline": "($14.99 value)"
+          }
+        },
+        "cg3a": {
+          "type": "card_gift",
+          "settings": {
+            "offer_index": 3,
+            "title": "Includes Buy Two gifts",
+            "subline": ""
+          }
+        },
+        "cg3b": {
+          "type": "card_gift",
+          "settings": {
+            "offer_index": 3,
+            "title": "FREE Morning Sweep Guide",
+            "subline": "($9.99 value)"
+          }
+        },
+        "cg3c": {
+          "type": "card_gift",
+          "settings": {
+            "offer_index": 3,
+            "title": "FREE Travel Tin",
+            "subline": "($12.99 value)"
+          }
+        },
+        "nudge2": {
+          "type": "nudge",
+          "settings": {
+            "offer_index": 2,
+            "title": "Good Choice!",
+            "body": "You save compared with buying individually."
+          }
+        },
+        "nudge3": {
+          "type": "nudge",
+          "settings": {
+            "offer_index": 3,
+            "title": "Best value!",
+            "body": "You save the most compared with buying individually."
+          }
+        },
+        "tg1": {
+          "type": "tier_gift",
+          "settings": {
+            "unlock_at": 2,
+            "title": "Sweep Habit Tracker",
+            "compare_price": "$14.99"
+          }
+        },
+        "tg2": {
+          "type": "tier_gift",
+          "settings": {
+            "unlock_at": 3,
+            "title": "Morning Sweep Guide",
+            "compare_price": "$9.99"
+          }
+        },
+        "tg3": {
+          "type": "tier_gift",
+          "settings": {
+            "unlock_at": 3,
+            "title": "Travel Tin",
+            "compare_price": "$12.99"
+          }
+        },
+        "cr1": {
+          "type": "carousel_review",
+          "settings": {
+            "rating": "5.0",
+            "body": "After a few weeks I can honestly say I'm really pleased with how light and regular I feel.*",
+            "name": "Rebecca H.",
+            "tag": "Money-Back Guarantee"
+          }
+        },
+        "cr2": {
+          "type": "carousel_review",
+          "settings": {
+            "rating": "5.0",
+            "body": "Easy capsules and a routine I can keep on busy weeks.*",
+            "name": "Sam T.",
+            "tag": "Fast Delivery"
+          }
+        },
+        "faq1": {
+          "type": "tab_faq",
+          "settings": {
+            "question": "What is Ayurvia Sweep?",
+            "answer": "A daily three-fruit capsule ritual designed to support your gut\u2019s natural sweep.*"
+          }
+        },
+        "faq2": {
+          "type": "tab_faq",
+          "settings": {
+            "question": "Is it easy to use?",
+            "answer": "Two capsules with water \u2014 no bitter drops to work around."
+          }
+        },
+        "ex1": {
+          "type": "tab_expect",
+          "settings": {
+            "title": "Week 1",
+            "body": "Settle into the ritual \u2014 two capsules with water each morning.*"
+          }
+        },
+        "ex2": {
+          "type": "tab_expect",
+          "settings": {
+            "title": "Week 2\u20134",
+            "body": "Stay consistent and notice how your routine feels day to day.*"
+          }
+        },
+        "tr1": {
+          "type": "tab_review",
+          "settings": {
+            "title": "Finally consistent",
+            "body": "Simple routine I can stick with on travel days.*",
+            "name": "Jordan M."
+          }
         }
       },
       "block_order": [
@@ -112,9 +229,22 @@
         "ib1",
         "ib2",
         "ib3",
-        "gift_1",
-        "gift_2",
-        "gift_3",
+        "cg2",
+        "cg3a",
+        "cg3b",
+        "cg3c",
+        "nudge2",
+        "nudge3",
+        "tg1",
+        "tg2",
+        "tg3",
+        "cr1",
+        "cr2",
+        "faq1",
+        "faq2",
+        "ex1",
+        "ex2",
+        "tr1",
         "trust_1",
         "trust_2",
         "trust_3"

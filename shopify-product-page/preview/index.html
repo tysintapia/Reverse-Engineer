@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Castoro:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/lymphoria-ported.css">
+<link rel="stylesheet" href="../assets/lymphoria-buybox-extra.css">
 <link rel="stylesheet" href="../assets/lymphoria-product.css">
 <style>
   body { margin: 0; background: #fef9f2; }
@@ -116,86 +117,232 @@
 
           <script type="application/json" data-lym-product-json>
             {"title":"Ayurvia® Sweep Capsules*","variants":[
-              {"id":1,"option1":"Buy One","price":3999,"compare_at_price":3999,"available":true},
-              {"id":2,"option1":"Buy Two","price":7999,"compare_at_price":7999,"available":true},
-              {"id":3,"option1":"Buy Three","price":9999,"compare_at_price":11997,"available":true}
+              {"id":1,"option1":"Buy One","price":3499,"compare_at_price":3999,"available":true},
+              {"id":2,"option1":"Buy Two","price":5499,"compare_at_price":8498,"available":true},
+              {"id":3,"option1":"Buy Three","price":7999,"compare_at_price":13496,"available":true}
             ],"selling_plan_groups":[{"selling_plans":[{"id":11,"price_adjustments":[{"value_type":"percentage","value":12}]}]}]}
           </script>
 
-          <div id="ninja-offer-ninja_offer_main" data-lym-offers data-mode="one" data-selected="2">
-            <div class="ninja-offer__cards lym-offers" role="radiogroup">
-              <div class="ninja-offer__card lym-offer" role="radio" tabindex="0" data-index="1" data-option="Buy One" data-variant-id="1">
-                <div class="ninja-offer__head lym-offer__head">
+          <div id="ninja-offer-ninja_offer_main" class="ninja-offer ninja-offer--design-v1" data-lym-offers data-mode="one" data-selected="2">
+            <div class="ninja-offer__cards lym-offers" role="radiogroup" aria-label="Bundle options">
+              <div class="ninja-offer__card lym-offer" role="radio" tabindex="0" aria-checked="false" data-index="1" data-option="Buy One" data-variant-id="1" data-price="3499" data-compare="3999">
+                <div class="ninja-offer__head">
                   <div class="ninja-offer__media"><span class="lym-offer__img-ph"></span></div>
-                  <div class="ninja-offer__info"><p class="ninja-offer__title">Buy One</p></div>
-                  <div class="ninja-offer__prices"><span class="ninja-offer__price ninja-one">$39.99</span></div>
+                  <div class="ninja-offer__info">
+                    <p class="ninja-offer__title">Buy One</p>
+                    <p class="ninja-offer__save"><span class="ninja-one">You save $5.00</span></p>
+                  </div>
+                  <div class="ninja-offer__prices">
+                    <span class="ninja-offer__price ninja-one">$34.99</span>
+                    <s class="ninja-offer__compare ninja-one">$39.99</s>
+                  </div>
                 </div>
               </div>
-              <div class="ninja-offer__card lym-offer is-active is-selected" role="radio" tabindex="0" data-index="2" data-option="Buy Two" data-variant-id="2" data-default="true">
+
+              <div class="ninja-offer__card lym-offer is-active is-selected" role="radio" tabindex="0" aria-checked="true" data-index="2" data-option="Buy Two" data-variant-id="2" data-price="5499" data-compare="8498" data-default="true">
                 <span class="ninja-offer__badge">Most Popular</span>
                 <div class="ninja-offer__head">
                   <div class="ninja-offer__media"><span class="lym-offer__img-ph"></span></div>
-                  <div class="ninja-offer__info"><p class="ninja-offer__title">Buy Two</p></div>
-                  <div class="ninja-offer__prices"><span class="ninja-offer__price ninja-one">$79.99</span></div>
+                  <div class="ninja-offer__info">
+                    <p class="ninja-offer__title">Buy Two</p>
+                    <p class="ninja-offer__save"><span class="ninja-one">You save $29.99</span></p>
+                  </div>
+                  <div class="ninja-offer__prices">
+                    <span class="ninja-offer__price ninja-one">$54.99</span>
+                    <s class="ninja-offer__compare ninja-one">$84.98</s>
+                  </div>
+                </div>
+                <div class="ninja-offer__gift-list">
+                  <div class="ninja-offer__gift-inner">
+                    <div class="ninja-offer__gift-row">
+                      <svg class="ninja-offer__check" width="14" height="15" viewBox="0 0 14 15" aria-hidden="true"><circle cx="7" cy="7.5" r="7" fill="#085431"></circle><path d="M4 7.6l2 2 4-4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                      <div>
+                        <p class="ninja-offer__gift-title">FREE Sweep Habit Tracker</p>
+                        <p class="ninja-offer__gift-sub">($14.99 value)</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="ninja-offer__card lym-offer" role="radio" tabindex="0" data-index="3" data-option="Buy Three" data-variant-id="3">
-                <span class="ninja-offer__badge">Free Shipping</span>
+
+              <div class="ninja-offer__card lym-offer" role="radio" tabindex="0" aria-checked="false" data-index="3" data-option="Buy Three" data-variant-id="3" data-price="7999" data-compare="13496">
+                <span class="ninja-offer__badge">Best Deal</span>
                 <div class="ninja-offer__head">
                   <div class="ninja-offer__media"><span class="lym-offer__img-ph"></span></div>
                   <div class="ninja-offer__info">
                     <p class="ninja-offer__title">Buy Three</p>
-                    <p class="ninja-offer__save"><span class="ninja-one">You save $19.98</span></p>
+                    <p class="ninja-offer__save"><span class="ninja-one">You save $54.97</span></p>
+                    <span class="ninja-offer__tag">Free Shipping</span>
                   </div>
                   <div class="ninja-offer__prices">
-                    <span class="ninja-offer__price ninja-one">$99.99</span>
-                    <s class="ninja-offer__compare ninja-one">$119.97</s>
+                    <span class="ninja-offer__price ninja-one">$79.99</span>
+                    <s class="ninja-offer__compare ninja-one">$134.96</s>
                   </div>
+                </div>
+                <div class="ninja-offer__gift-list">
+                  <div class="ninja-offer__gift-inner">
+                    <div class="ninja-offer__gift-row"><svg class="ninja-offer__check" width="14" height="15" viewBox="0 0 14 15" aria-hidden="true"><circle cx="7" cy="7.5" r="7" fill="#085431"></circle><path d="M4 7.6l2 2 4-4" fill="none" stroke="#fff" stroke-width="1.4"></path></svg><div><p class="ninja-offer__gift-title">Includes Buy Two gifts</p></div></div>
+                    <div class="ninja-offer__gift-row"><svg class="ninja-offer__check" width="14" height="15" viewBox="0 0 14 15" aria-hidden="true"><circle cx="7" cy="7.5" r="7" fill="#085431"></circle><path d="M4 7.6l2 2 4-4" fill="none" stroke="#fff" stroke-width="1.4"></path></svg><div><p class="ninja-offer__gift-title">FREE Morning Sweep Guide</p><p class="ninja-offer__gift-sub">($9.99 value)</p></div></div>
+                    <div class="ninja-offer__gift-row"><svg class="ninja-offer__check" width="14" height="15" viewBox="0 0 14 15" aria-hidden="true"><circle cx="7" cy="7.5" r="7" fill="#085431"></circle><path d="M4 7.6l2 2 4-4" fill="none" stroke="#fff" stroke-width="1.4"></path></svg><div><p class="ninja-offer__gift-title">FREE Travel Tin</p><p class="ninja-offer__gift-sub">($12.99 value)</p></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ninja-offer__nudges" data-lym-nudges>
+              <div class="ninja-offer__nudge" data-nudge="2">
+                <p class="ninja-offer__nudge-title">Good Choice!</p>
+                <p class="ninja-offer__nudge-text">You save $29.99 compared with buying individually.</p>
+              </div>
+              <div class="ninja-offer__nudge" data-nudge="3" hidden>
+                <p class="ninja-offer__nudge-title">Best value!</p>
+                <p class="ninja-offer__nudge-text">You save $54.97 compared with buying individually.</p>
+              </div>
+            </div>
+
+            <div class="ninja-offer__gifts" data-lym-tier-gifts>
+              <p class="ninja-offer__gifts-heading">GIFTS UNLOCKED</p>
+              <div class="ninja-offer__gifts-grid">
+                <div class="ninja-gift" data-unlock="2">
+                  <div class="ninja-gift__content">
+                    <div class="ninja-gift__media"><span class="lym-offer__img-ph" style="width:46px;height:46px"></span></div>
+                    <p class="ninja-gift__price">$14.99</p>
+                    <p class="ninja-gift__name"><span class="free_item_label">FREE </span>Sweep Habit Tracker</p>
+                  </div>
+                  <div class="ninja-gift__lock" aria-hidden="true"><span class="ninja-gift__lock-text">Locked</span></div>
+                </div>
+                <div class="ninja-gift is-locked" data-unlock="3">
+                  <div class="ninja-gift__content">
+                    <div class="ninja-gift__media"><span class="lym-offer__img-ph" style="width:46px;height:46px"></span></div>
+                    <p class="ninja-gift__price">$9.99</p>
+                    <p class="ninja-gift__name"><span class="free_item_label">FREE </span>Morning Sweep Guide</p>
+                  </div>
+                  <div class="ninja-gift__lock" aria-hidden="true"><span class="ninja-gift__lock-text">Locked</span></div>
+                </div>
+                <div class="ninja-gift is-locked" data-unlock="3">
+                  <div class="ninja-gift__content">
+                    <div class="ninja-gift__media"><span class="lym-offer__img-ph" style="width:46px;height:46px"></span></div>
+                    <p class="ninja-gift__price">$12.99</p>
+                    <p class="ninja-gift__name"><span class="free_item_label">FREE </span>Travel Tin</p>
+                  </div>
+                  <div class="ninja-gift__lock" aria-hidden="true"><span class="ninja-gift__lock-text">Locked</span></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="lym-plans ninja-offer__purchase" data-lym-plans>
-            <button type="button" class="lym-plan ninja-offer__purchase-opt is-selected is-active" data-plan="onetime">
-              <span class="lym-offer__radio"></span>
-              <div>
-                <div class="lym-plan__title">One-Time Purchase</div>
-                <div class="lym-plan__price" data-lym-plan-price="onetime">$79.99</div>
-                <ul><li class="ok">✓ Free shipping on select packs</li><li class="bad">✗ No free gifts</li><li class="bad">✗ No member discount</li></ul>
-              </div>
-            </button>
-            <button type="button" class="lym-plan ninja-offer__purchase-opt" data-plan="subscribe" data-lym-subscribe-only>
-              <span class="lym-offer__radio"></span>
-              <div>
-                <div class="lym-plan__title">Subscribe & Save</div>
-                <div class="lym-plan__price" data-lym-plan-price="subscribe">$70.39</div>
-                <ul><li class="ok">✓ Member pricing</li><li class="ok">✓ Cancel anytime</li></ul>
-              </div>
+          <div class="formula-badge">
+            <svg class="formula-badge__flag" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#fff"/><rect width="22" height="2" y="0" fill="#B22234"/><rect width="22" height="2" y="4" fill="#B22234"/><rect width="22" height="2" y="8" fill="#B22234"/><rect width="22" height="2" y="12" fill="#B22234"/><rect width="9" height="8" fill="#3C3B6E"/></svg>
+            <p class="formula-badge__text">Made in USA With Globally Sourced Ingredients</p>
+          </div>
+
+          <div class="ninja-offer__purchase lym-plans" data-lym-plans>
+              <button type="button" class="ninja-offer__purchase-opt lym-plan is-active is-selected" data-plan="onetime">
+                <span class="ninja-offer__purchase-title lym-plan__title">One-Time Purchase</span>
+                <span class="ninja-offer__purchase-sub lym-plan__price" data-lym-plan-price="onetime">$54.99</span>
+              </button>
+              <button type="button" class="ninja-offer__purchase-opt lym-plan" data-plan="subscribe">
+                <span class="ninja-offer__purchase-title lym-plan__title">Subscribe &amp; Save</span>
+                <span class="ninja-offer__purchase-sub lym-plan__price" data-lym-plan-price="subscribe">$48.39</span>
+              </button>
+            </div>
+
+            
+
+          <div class="in_stock_text" data-lym-delivery data-offset-days="3">
+            <span class="stock_outer"><span class="stock_inner"></span></span>
+            <p><span class="stock_text_prefix">Order now for delivery by:</span> <span class="stock_date" data-lym-delivery-date>—</span></p>
+          </div>
+
+          <div class="ninja-atc" id="ninja-atc-main" data-lym-atc-wrap>
+            <button type="button" class="ninja-atc__btn custom_hk_button fldr" data-lym-atc data-lym-main-atc>
+              <span class="ninja-atc__label">
+                <span class="ninja-atc__price" data-lym-atc-label>Add To Cart&nbsp;– $54.99 <s data-lym-atc-compare>$84.98</s></span>
+              </span>
+              <span class="ninja-atc__note"><span class="ninja-atc__note-text">✓ 30-Day Money Back Guarantee</span></span>
             </button>
           </div>
 
-          <div class="lym-gifts ninja-offer__gifts is-locked" data-lym-gifts data-lym-subscribe-only>
-            <span class="lym-gifts__label">Subscribe & unlocked gifts</span>
-            <div class="lym-gifts__grid">
-              <div><div>▣</div><div>Sweep Habit Tracker</div><div class="lym-gifts__free">FREE</div></div>
-              <div><div>▣</div><div>Morning Sweep Guide</div><div class="lym-gifts__free">FREE</div></div>
-              <div><div>▣</div><div>Free Shipping</div><div class="lym-gifts__free">FREE</div></div>
+          <div class="croo-cdt__bar lym-atc-countdown" data-lym-atc-countdown data-lym-countdown-hours="4">
+            <span class="croo-cdt__title">Limited offer — ends soon</span>
+            <div class="croo-cdt__timer">
+              <div class="croo-cdt__unit"><span class="croo-cdt__value" data-lym-cd="h">04</span><span class="croo-cdt__label">HRS</span></div>
+              <div class="croo-cdt__unit"><span class="croo-cdt__value" data-lym-cd="m">00</span><span class="croo-cdt__label">MINS</span></div>
+              <div class="croo-cdt__unit"><span class="croo-cdt__value" data-lym-cd="s">00</span><span class="croo-cdt__label">SECS</span></div>
             </div>
           </div>
 
-          <div class="lym-buy__atc">
-            <button type="button" class="lym-btn lym-btn--atc custom_hk_button fldr" data-lym-atc>
-              Add to Cart
-              <span class="lym-buy__guarantee guarantee-inline"><span class="guarantee-inline__text">✓ 30-Day Money Back Guarantee</span></span>
-            </button>
+          <div class="two-icons-text-block">
+            <div class="two-icons-text-block__item"><span class="two-icons-text-block__text">Refills Ship Every 30 Days</span></div>
+            <span class="two-icons-text-block__separator" aria-hidden="true">|</span>
+            <div class="two-icons-text-block__item"><span class="two-icons-text-block__text">Cancel Anytime</span></div>
           </div>
-          <p class="lym-buy__fine" data-lym-fine data-onetime-copy="One-time order, no subscription" data-subscribe-copy="Subscription · cancel anytime" data-refund-label="Refund Terms" data-refund-url="#">
+
+          <div class="payment_iocns_pdp payicon lym-payment-icons lym-payment-icons--placeholder" aria-hidden="true">
+            <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Shop Pay</span><span>PayPal</span>
+          </div>
+
+          <div class="guarantee-wbz">
+            <div class="guarantee-wbz__icon" aria-hidden="true"><div class="lym-offer__img-ph" style="width:69px;height:69px;border-radius:50%"></div></div>
+            <div class="guarantee-wbz__content">
+              <p class="guarantee-wbz__heading">30-Day Guarantee</p>
+              <p class="guarantee-wbz__text">Feel the difference within 30 days or we'll make it right.</p>
+            </div>
+          </div>
+
+          <div class="review-card-slider-wrap" data-lym-review-carousel>
+            <button type="button" class="lym-carousel__prev" data-lym-carousel-prev aria-label="Previous review">‹</button>
+            <div class="lym-carousel__track">
+              <article class="review-card" data-lym-carousel-slide>
+                <div class="review-card__content">
+                  <div class="review-card__top"><span class="review-card__rating">5.0</span><div class="review-card__stars" aria-hidden="true">★★★★★</div></div>
+                  <p class="review-card__text">After a few weeks I can honestly say I'm really pleased with how light and regular I feel.*</p>
+                  <p class="review-card__name">Rebecca H.</p>
+                  <span class="review-card__tag">Money-Back Guarantee</span>
+                </div>
+              </article>
+              <article class="review-card is-hidden" data-lym-carousel-slide>
+                <div class="review-card__content">
+                  <div class="review-card__top"><span class="review-card__rating">5.0</span><div class="review-card__stars" aria-hidden="true">★★★★★</div></div>
+                  <p class="review-card__text">Easy capsules and a routine I can keep on busy weeks.*</p>
+                  <p class="review-card__name">Sam T.</p>
+                  <span class="review-card__tag">Fast Delivery</span>
+                </div>
+              </article>
+            </div>
+            <button type="button" class="lym-carousel__next" data-lym-carousel-next aria-label="Next review">›</button>
+          </div>
+
+          <div class="tmtabs" data-lym-tabs>
+            <div class="tmtabs__tabs" role="tablist">
+              <button type="button" class="tmtabs__tab" data-tab-trigger="faq" aria-selected="true">FAQS</button>
+              <button type="button" class="tmtabs__tab" data-tab-trigger="expect" aria-selected="false">What To Expect</button>
+              <button type="button" class="tmtabs__tab" data-tab-trigger="reviews" aria-selected="false">Reviews</button>
+            </div>
+            <div class="tmtabs__card">
+              <div class="tmtabs__panel is-active" data-tab-panel="faq" data-lym-faq>
+                <div class="lym-faq-item tmtabs__faq is-open" data-lym-faq-item>
+                  <button type="button" class="lym-faq-item__q" data-lym-faq-toggle>What is Ayurvia Sweep? <span>–</span></button>
+                  <div class="lym-faq-item__a" data-lym-faq-answer>A daily three-fruit capsule ritual designed to support your gut’s natural sweep.*</div>
+                </div>
+                <div class="lym-faq-item tmtabs__faq" data-lym-faq-item>
+                  <button type="button" class="lym-faq-item__q" data-lym-faq-toggle>Is it easy to use? <span>+</span></button>
+                  <div class="lym-faq-item__a" data-lym-faq-answer hidden>Two capsules with water — no bitter drops to work around.</div>
+                </div>
+              </div>
+              <div class="tmtabs__panel" data-tab-panel="expect" hidden>
+                <article class="tmtabs__step"><h3 class="tmtabs__step-title">Week 1</h3><p class="tmtabs__step-body">Settle into the ritual — two capsules with water each morning.*</p></article>
+                <article class="tmtabs__step"><h3 class="tmtabs__step-title">Week 2–4</h3><p class="tmtabs__step-body">Stay consistent and notice how your routine feels day to day.*</p></article>
+              </div>
+              <div class="tmtabs__panel" data-tab-panel="reviews" hidden>
+                <article class="tmtabs__review"><div aria-hidden="true">★★★★★</div><h3>Finally consistent</h3><p>Simple routine I can stick with on travel days.*</p><p class="tmtabs__review-name">Jordan M.</p></article>
+              </div>
+            </div>
+          </div>
+
+          <p class="lym-buy__fine" data-lym-fine data-onetime-copy="One-time order, no subscription" data-subscribe-copy="Subscription · cancel anytime" data-subscribe-fallback="Subscribe coming soon" data-refund-label="Refund Terms" data-refund-url="#">
             One-time order, no subscription · <a href="#">Refund Terms</a>
           </p>
-          <div class="lym-buy__trust">
-            <span>✓ Plant-based formula</span><span>✓ Made in the USA*</span><span>✓ Third-party tested</span>
-          </div>
         </div>
       </div>
     </div>
@@ -298,7 +445,7 @@
     </div>
   </div>
 
-  <div class="lym-sticky" data-lym-sticky>
+  <div class="lym-sticky updating_sticky_form" data-lym-sticky aria-hidden="true" hidden>
     <div class="lym-sticky__inner">
       <div class="lym-sticky__info">
         <div data-lym-sticky-title>Ayurvia® Sweep Capsules*</div>
